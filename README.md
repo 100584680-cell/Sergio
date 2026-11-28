@@ -18,7 +18,7 @@
 
 ## ✨ Qué incluye
 
-| | |
+| Función | Descripción |
 |---|---|
 | 🎞️ **Portada** | Collage de fotos en movimiento con título grande |
 | 🖼️ **Galería** | Cuadrícula de fotos con visor a pantalla completa |
