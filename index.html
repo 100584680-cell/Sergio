@@ -668,10 +668,13 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       transform: rotate(-9deg) scale(1.05);
+      will-change: transform; /* v1.3: la capa girada se compone una sola vez */
+      contain: layout style;
     }
 
     .hero-bg .col {
       overflow: hidden;
+      contain: layout paint;
     }
 
     .hero-bg .col:nth-child(n+4) {
@@ -707,21 +710,21 @@
 
     @keyframes up {
       from {
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
       }
 
       to {
-        transform: translateY(calc(-50% - 6px));
+        transform: translate3d(0, calc(-50% - 6px), 0);
       }
     }
 
     @keyframes down {
       from {
-        transform: translateY(calc(-50% - 6px));
+        transform: translate3d(0, calc(-50% - 6px), 0);
       }
 
       to {
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
       }
     }
 
@@ -2324,7 +2327,7 @@
       }
 
       .hero-bg {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
         inset: -30% -10%;
       }
 
@@ -2890,7 +2893,7 @@
       (function buildHero() {
         const bg = $('#heroBg');
         const pool = shuffle(photos.slice()).slice(0, Math.min(CONFIG.heroFotos, photos.length));
-        const COLS = 4, PER_COL = 4; // v1.2: 4 columnas, fotos de 400 px
+        const COLS = 5, PER_COL = 4; // v1.3: 5 columnas como v1, fotos de 400 px
         for (let c = 0; c < COLS; c++) {
           const col = document.createElement('div'); col.className = 'col';
           const track = document.createElement('div'); track.className = 'track';
