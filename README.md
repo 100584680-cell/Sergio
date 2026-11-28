@@ -1,48 +1,72 @@
-# Sergio
+<div align="center">
 
-Web de una sola página (broma entre amigos), pensada para abrirse desde un código QR. Estática: HTML, CSS y JavaScript en un único `index.html`, sin dependencias ni paso de compilación.
+# 🔥 Sergio
 
-Publicada con GitHub Pages: https://100584680-cell.github.io/Sergio/
+**Una web de una sola página, hecha para abrirse desde un código QR.**
 
-## Qué incluye
+[![Ver web](https://img.shields.io/badge/🌐_Ver_la_web-ff3d6e?style=for-the-badge)](https://100584680-cell.github.io/Sergio/)
 
-- Portada con collage de fotos en movimiento.
-- Galería de fotos con visor.
-- Modo "match" (swipe) y un minijuego de fútbol.
-- Modo claro/oscuro.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
+![Sin dependencias](https://img.shields.io/badge/dependencias-0-2ea44f?style=flat-square)
 
-## Stack
+</div>
 
-- HTML5, CSS3 y JavaScript sin librerías.
-- Fuente Instrument Serif (Google Fonts); el resto, fuentes del sistema o incluidas en la página.
-- Fotos en WebP (dos tamaños por foto: `-400`, `-800` y `-1600` según el uso).
+---
 
-## Estructura
+## ✨ Qué incluye
 
+| | |
+|---|---|
+| 🎞️ **Portada** | Collage de fotos en movimiento con título grande |
+| 🖼️ **Galería** | Cuadrícula de fotos con visor a pantalla completa |
+| 💘 **Modo match** | Swipe de tarjetas, en móvil y en PC |
+| ⚽ **Minijuego** | Penaltis con portero |
+| 🌗 **Tema** | Modo claro y oscuro |
+| 📱 **Responsive** | Pensada primero para móvil, optimizada para PC |
+
+## 🧱 Stack
+
+- HTML, CSS y JavaScript puros en un único `index.html`: sin librerías, sin build.
+- Fuente *Instrument Serif* de Google Fonts.
+- Fotos en **WebP** con varios tamaños (`-400` portada, `-800` galería, `-1600` visor).
+
+## 📁 Estructura
+
+```text
+├── index.html      toda la web: estilos, scripts y configuración
+├── og.jpg          imagen de vista previa al compartir el enlace
+├── fotos/          fotos en WebP (-400, -800, -1600)
+├── viejo.html      versión anterior, sin uso
+└── foto*.jpeg      fotos antiguas de la raíz, sin uso
 ```
-index.html      toda la web (estilos, scripts y configuración)
-og.jpg          imagen de vista previa al compartir el enlace
-fotos/          fotos en WebP (-400 hero, -800 galería, -1600 visor)
-viejo.html      versión anterior, ya sin uso
-foto*.jpeg/jpg  fotos originales antiguas en la raíz, ya sin uso
-```
 
-Lo editable (enlaces, textos y pies de foto) está en el bloque `CONFIG` de `index.html`.
+Los enlaces, textos y pies de foto se editan en el bloque `CONFIG` de `index.html`.
 
-## Ejecutar en local
+## 🚀 Ejecutar en local
 
-```
+```bash
 python3 -m http.server 8000
 ```
 
-y abrir http://localhost:8000
+Después, abre <http://localhost:8000>.
 
-## Desplegar
+## 🌍 Desplegar
 
-Settings > Pages > "Deploy from a branch" > rama `main`, carpeta `/ (root)`. Cada push a `main` se publica solo en 1-2 minutos.
+1. **Settings → Pages**.
+2. *Deploy from a branch* → rama `main`, carpeta `/ (root)`.
+3. Cada `push` a `main` se publica solo en 1-2 minutos.
 
-## Añadir fotos
+## ➕ Añadir fotos
 
-1. Generar las versiones WebP (`-400`, `-800`, `-1600`) y copiarlas a `fotos/`.
-2. Añadir el nombre de la foto a la lista `FOTOS_BASE` en `index.html`.
-3. Hacer commit y push.
+1. Genera las versiones WebP (`-400`, `-800`, `-1600`) y cópialas a `fotos/`.
+2. Añade el nombre de la foto a la lista `FOTOS_BASE` de `index.html`.
+3. Haz commit y push.
+
+---
+
+<div align="center">
+<sub>Hecho por <a href="https://github.com/100584680-cell">Daniel</a></sub>
+</div>
