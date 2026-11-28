@@ -137,6 +137,13 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
+    /* v1.2: sin backdrop-filter en nav y hero (fondo en movimiento = blur recalculado cada frame) */
+    .logo, .pill-count, .icon-btn, .kicker, .chips li, #top .btn.ghost {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background-color: rgba(20, 20, 26, .62);
+    }
+
     /* ============ MINIJUEGO FÚTBOL (BOTÓN + POPUP) ============ */
     .soccer-cta-wrap {
       display: flex;
@@ -2317,7 +2324,7 @@
       }
 
       .hero-bg {
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         inset: -30% -10%;
       }
 
@@ -2883,7 +2890,7 @@
       (function buildHero() {
         const bg = $('#heroBg');
         const pool = shuffle(photos.slice()).slice(0, Math.min(CONFIG.heroFotos, photos.length));
-        const COLS = 5, PER_COL = 4;
+        const COLS = 4, PER_COL = 4; // v1.2: 4 columnas, fotos de 400 px
         for (let c = 0; c < COLS; c++) {
           const col = document.createElement('div'); col.className = 'col';
           const track = document.createElement('div'); track.className = 'track';
@@ -2895,7 +2902,7 @@
             if (c > 2 || idx >= PER_COL) img.loading = 'lazy';
             img.onload = () => img.classList.add('ok');
             img.onerror = () => { img.style.visibility = 'hidden'; };
-            img.src = p.src;
+            img.src = p.src.replace('-800.', '-400.');
             track.appendChild(img);
           });
           track.style.animationDelay = (-c * 7) + 's';
