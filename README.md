@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🔥 Sergio
+# Sergio
 
 **Una web de una sola página, hecha para abrirse desde un código QR.**
 
-[![Ver web](https://img.shields.io/badge/🌐_Ver_la_web-ff3d6e?style=for-the-badge)](https://100584680-cell.github.io/Sergio/)
+[![Ver web](https://img.shields.io/badge/Ver_la_web-ff3d6e?style=for-the-badge)](https://100584680-cell.github.io/Sergio/)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
@@ -16,24 +16,24 @@
 
 ---
 
-## ✨ Qué incluye
+## Qué incluye
 
 | Función | Descripción |
 |---|---|
-| 🎞️ **Portada** | Collage de fotos en movimiento con título grande |
-| 🖼️ **Galería** | Cuadrícula de fotos con visor a pantalla completa |
-| 💘 **Modo match** | Swipe de tarjetas, en móvil y en PC |
-| ⚽ **Minijuego** | Penaltis con portero |
-| 🌗 **Tema** | Modo claro y oscuro |
-| 📱 **Responsive** | Pensada primero para móvil, optimizada para PC |
+| **Portada** | Collage de fotos en movimiento con título grande |
+| **Galería** | Cuadrícula de fotos con visor a pantalla completa |
+| **Modo match** | Swipe de tarjetas, en móvil y en PC |
+| **Minijuego** | Penaltis con portero |
+| **Tema** | Modo claro y oscuro |
+| **Responsive** | Pensada primero para móvil, optimizada para PC |
 
-## 🧱 Stack
+## Stack
 
 - HTML, CSS y JavaScript puros en un único `index.html`: sin librerías, sin build.
 - Fuente *Instrument Serif* de Google Fonts.
 - Fotos en **WebP** con varios tamaños (`-400` portada, `-800` galería, `-1600` visor).
 
-## 📁 Estructura
+## Estructura
 
 ```text
 ├── index.html      toda la web: estilos, scripts y configuración
@@ -45,7 +45,7 @@
 
 Los enlaces, textos y pies de foto se editan en el bloque `CONFIG` de `index.html`.
 
-## 🚀 Ejecutar en local
+## Ejecutar en local
 
 ```bash
 python3 -m http.server 8000
@@ -53,13 +53,13 @@ python3 -m http.server 8000
 
 Después, abre <http://localhost:8000>.
 
-## 🌍 Desplegar
+## Desplegar
 
 1. **Settings → Pages**.
 2. *Deploy from a branch* → rama `main`, carpeta `/ (root)`.
 3. Cada `push` a `main` se publica solo en 1-2 minutos.
 
-## ➕ Añadir fotos
+## Añadir fotos
 
 1. Genera las versiones WebP (`-400`, `-800`, `-1600`) y cópialas a `fotos/`.
 2. Añade el nombre de la foto a la lista `FOTOS_BASE` de `index.html`.
