@@ -2518,6 +2518,7 @@
             <span class="lbl">Instagram · el camino rápido</span>
             <span class="val" id="igHandle">@sergio_magdaleno_08</span>
             <a class="btn" id="igLink" href="https://www.instagram.com/sergio_magdaleno_08/" target="_blank" rel="noopener">Abrir su Instagram →</a>
+            <button type="button" class="btn ghost" data-copy="@sergio_magdaleno_08" data-copied="Usuario copiado">Copiar usuario</button>
           </div>
           <div class="c-card reveal">
             <span class="lbl">Teléfono</span>
@@ -2532,6 +2533,7 @@
             <span class="lbl">Correo</span>
             <span class="val" id="mailTxt">sergio.magcub80@gmail.com</span>
             <a class="btn ghost" id="mailLink" href="mailto:sergio.magcub80@gmail.com">Escribirle un correo ✉️</a>
+            <button type="button" class="btn ghost" data-copy="sergio.magcub80@gmail.com" data-copied="Correo copiado">Copiar correo</button>
           </div>
         </div>
       </div>
@@ -2837,6 +2839,23 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => t.classList.remove('show'), ms);
       }
+
+      /* copiar al portapapeles */
+      document.addEventListener('click', async (e) => {
+        const b = e.target.closest('[data-copy]');
+        if (!b) return;
+        const v = b.dataset.copy;
+        try { await navigator.clipboard.writeText(v); }
+        catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = v; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (_) { }
+          ta.remove();
+        }
+        toast(b.dataset.copied || 'Copiado');
+      });
+
 
       /* ---------- Copiar al portapapeles ---------- */
       function fallbackCopy(text) {
