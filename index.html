@@ -2543,6 +2543,7 @@
   <footer>
     <p class="sig">Sergio Magdaleno</p>
     <p>18 · Cuéllar · sin chapa, solo pruebas.</p>
+    <p><button type="button" class="btn ghost" id="shareBtn">Compartir esta web</button></p>
   </footer>
 
   <!-- ============ DOCK ============ -->
@@ -2855,6 +2856,17 @@
         }
         toast(b.dataset.copied || 'Copiado');
       });
+
+      /* compartir */
+      $('#shareBtn').addEventListener('click', async () => {
+        const url = location.origin + location.pathname;
+        if (navigator.share) {
+          try { await navigator.share({ title: document.title, url }); return; } catch (_) { return; }
+        }
+        try { await navigator.clipboard.writeText(url); toast('Enlace copiado'); }
+        catch (_) { toast(url); }
+      });
+
 
 
       /* ---------- Copiar al portapapeles ---------- */
