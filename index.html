@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sergio Magdaleno · Las pruebas gráficas</title>
   <meta name="description" content="Sergio Magdaleno, 18, Cuéllar. Las pruebas gráficas que no cabían en el CV.">
-  <meta name="theme-color" content="#0a090b">
+  <meta name="theme-color" content="#0d0716">
   <meta property="og:title" content="Sergio Magdaleno · Las pruebas gráficas">
   <meta property="og:description" content="Ya has leído el papel. Ahora mira la realidad.">
   <meta property="og:image" content="https://100584680-cell.github.io/Sergio/og.jpg">
@@ -41,16 +41,16 @@
   <style>
     /* ============ TOKENS ============ */
     :root {
-      --bg: #0a090b;
-      --bg2: #141216;
-      --card: #19161b;
-      --ink: #f6f1ea;
-      --mute: rgba(246, 241, 234, .62);
-      --line: rgba(255, 255, 255, .1);
-      --glass: rgba(18, 16, 20, .58);
-      --a1: #ff3d6e;
-      --a2: #ff9a3c;
-      --a3: #ffd23f;
+      --bg: #0d0716;
+      --bg2: #170e26;
+      --card: #1c1230;
+      --ink: #f7f0fc;
+      --mute: rgba(247, 240, 252, .64);
+      --line: rgba(255, 255, 255, .11);
+      --glass: rgba(22, 11, 36, .6);
+      --a1: #a855f7;
+      --a2: #d946ef;
+      --a3: #f0abfc;
       --grad: linear-gradient(120deg, var(--a1), var(--a2));
       --radius: 22px;
       --shadow: 0 30px 80px -24px rgba(0, 0, 0, .7);
@@ -62,16 +62,16 @@
     }
 
     [data-theme="light"] {
-      --bg: #f3ede4;
-      --bg2: #e9e1d4;
-      --card: #fbf8f3;
-      --ink: #17110f;
-      --mute: rgba(23, 17, 15, .6);
-      --line: rgba(23, 17, 15, .12);
-      --glass: rgba(250, 246, 240, .72);
-      --a1: #e3204d;
-      --a2: #ea7417;
-      --shadow: 0 30px 60px -28px rgba(70, 35, 10, .38);
+      --bg: #f5eefb;
+      --bg2: #eadcf6;
+      --card: #fcf8ff;
+      --ink: #1c0f2e;
+      --mute: rgba(28, 15, 46, .62);
+      --line: rgba(28, 15, 46, .12);
+      --glass: rgba(250, 244, 255, .74);
+      --a1: #7e22ce;
+      --a2: #c026d3;
+      --shadow: 0 30px 60px -28px rgba(60, 20, 100, .38);
     }
 
     *,
@@ -138,42 +138,54 @@
 
     /* v1.2: sin backdrop-filter en nav y hero (fondo en movimiento = blur recalculado cada frame) */
     .logo, .pill-count, .icon-btn, .kicker, .chips li, #top .btn.ghost {
-      background-color: rgba(20, 20, 26, .62);
+      background-color: rgba(26, 12, 42, .62);
     }
 
     /* ============ SOBRE SERGIO ============ */
-    .about {
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .about li {
-      list-style: none;
-      padding: 18px 20px;
+    .about-card {
+      max-width: 760px;
+      padding: 28px;
       border-radius: var(--radius);
       background: var(--card);
       border: 1px solid var(--line);
       box-shadow: var(--shadow);
     }
 
-    .about b {
-      display: block;
-      margin-bottom: 4px;
-      font-family: 'Syne', system-ui, sans-serif;
-      font-size: 1.15rem;
+    .about-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
     }
 
-    .about span {
-      color: var(--mute);
+    .about-head svg {
+      width: 72px;
+      height: 78px;
+      flex: none;
+      color: var(--a1);
+    }
+
+    .about-head h3 {
+      margin: 0;
+      font-family: var(--f-display);
+      font-size: 1.5rem;
+      line-height: 1.1;
+    }
+
+    .about-card p {
+      margin: 0 0 12px;
+      line-height: 1.6;
+    }
+
+    .about-card .height {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--grad);
+      color: #fff;
+      font-weight: 700;
       font-size: .9rem;
-      line-height: 1.4;
-    }
-
-    @media (max-width: 700px) {
-      .about { grid-template-columns: 1fr; }
     }
 
     /* ============ COMPATIBILIDAD + FAQ ============ */
@@ -464,7 +476,7 @@
       inset: 0 auto 0 0;
       width: 0;
       border-radius: 99px;
-      background: linear-gradient(90deg, #ffd23f, #ff9a3c 70%, #ff3d6e);
+      background: linear-gradient(90deg, #f0abfc, #d946ef 70%, #a855f7);
     }
 
     .fb-pow.off {
@@ -672,6 +684,10 @@
       background: var(--glass);
       border: 1px solid var(--line);
     }
+
+    .logo { display: inline-flex; align-items: center; gap: 6px; }
+
+    .logo-mark { width: 20px; height: 22px; color: var(--a2); }
 
     .logo b {
       background: var(--grad);
@@ -886,7 +902,7 @@
     .name .l2 {
       display: block;
       font-size: clamp(1.6rem, min(8vw, 10svh), 6.8rem);
-      background: linear-gradient(100deg, #ff3d6e, #ff9a3c 55%, #ffd23f);
+      background: linear-gradient(100deg, #a855f7, #d946ef 55%, #f0abfc);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -904,7 +920,7 @@
     }
 
     .name .l2 .ch {
-      background-image: linear-gradient(100deg, #ff3d6e, #ff9a3c 55%, #ffd23f);
+      background-image: linear-gradient(100deg, #a855f7, #d946ef 55%, #f0abfc);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -984,12 +1000,12 @@
     .btn.primary {
       background: var(--grad);
       color: #fff;
-      box-shadow: 0 14px 40px -10px rgba(255, 61, 110, .65);
+      box-shadow: 0 14px 40px -10px rgba(168, 85, 247, .65);
     }
 
     .btn.primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 20px 50px -12px rgba(255, 61, 110, .8);
+      box-shadow: 0 20px 50px -12px rgba(168, 85, 247, .8);
     }
 
     .btn.ghost {
@@ -1060,7 +1076,7 @@
       background: var(--grad);
       color: #fff;
       transform: rotate(-2.2deg);
-      box-shadow: 0 20px 50px -20px rgba(255, 61, 110, .6);
+      box-shadow: 0 20px 50px -20px rgba(168, 85, 247, .6);
       overflow: hidden;
     }
 
@@ -1171,7 +1187,7 @@
       width: calc(50% - 5px);
       border-radius: 999px;
       background: var(--grad);
-      box-shadow: 0 8px 24px -8px rgba(255, 61, 110, .7);
+      box-shadow: 0 8px 24px -8px rgba(168, 85, 247, .7);
       transition: transform .5s var(--ease);
     }
 
@@ -1509,7 +1525,7 @@
 
     .stamp.nope {
       right: 20px;
-      color: #ff3d6e;
+      color: #a855f7;
       transform: rotate(16deg);
     }
 
@@ -1580,7 +1596,7 @@
     .act.nope {
       width: 62px;
       height: 62px;
-      color: #ff3d6e;
+      color: #a855f7;
       font-weight: 800;
       z-index: 6;
       will-change: transform;
@@ -1599,7 +1615,7 @@
       font-size: 1.9rem;
       background: var(--grad);
       border-color: transparent;
-      box-shadow: 0 16px 40px -12px rgba(255, 61, 110, .8);
+      box-shadow: 0 16px 40px -12px rgba(168, 85, 247, .8);
     }
 
     .act.nope .alt {
@@ -2086,7 +2102,7 @@
       padding: 24px;
       text-align: center;
       color: #fff;
-      background: radial-gradient(circle at 50% 30%, rgba(255, 61, 110, .55), rgba(10, 9, 11, .96) 70%);
+      background: radial-gradient(circle at 50% 30%, rgba(168, 85, 247, .55), rgba(14, 8, 23, .96) 70%);
       opacity: 0;
       transition: opacity .4s var(--ease);
     }
@@ -2113,11 +2129,11 @@
       font-weight: 400;
       font-size: clamp(3.4rem, 16vw, 6rem);
       line-height: .85;
-      background: linear-gradient(100deg, #fff, #ffd23f 40%, #ff9a3c 70%, #ff3d6e);
+      background: linear-gradient(100deg, #fff, #f0abfc 40%, #d946ef 70%, #a855f7);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 8px 30px rgba(255, 61, 110, .6));
+      filter: drop-shadow(0 8px 30px rgba(168, 85, 247, .6));
     }
 
     .match.open .match-title {
@@ -2451,7 +2467,7 @@
   <div class="progress" id="progress"></div>
 
   <header class="topbar">
-    <a href="#top" class="logo" aria-label="Inicio">S<b>M</b>.</a>
+    <a href="#top" class="logo" aria-label="Inicio"><svg class="logo-mark" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="7"/><path d="M12 16v8M8.5 20.5h7"/><g fill="currentColor" stroke="none"><rect x="8.6" y="7" width="6.8" height="5.2" rx="1.3"/><circle cx="9.6" cy="7" r="1"/><circle cx="11.2" cy="6.6" r="1"/><circle cx="12.8" cy="6.6" r="1"/><circle cx="14.4" cy="7" r="1"/><rect x="7.7" y="9" width="3.4" height="1.5" rx=".75"/></g></svg>S<b>M</b>.</a>
     <div class="top-right">
       <span class="pill-count">📸 <span data-count>0</span></span>
       <button class="icon-btn theme-btn" id="themeBtn" aria-label="Cambiar tema">
@@ -2553,14 +2569,19 @@
         <div class="sec-head reveal">
           <div>
             <p class="eyebrow">Sobre Sergio</p>
-            <h2 class="h2">Lo que <em>conviene saber</em></h2>
+            <h2 class="h2">Lo que <em>piensa</em></h2>
           </div>
         </div>
-        <ul class="about reveal">
-          <li><b>1,85 m</b><span>Mide 1,85 m, redondeando.</span></li>
-          <li><b>Feminista</b><span>Lo tiene claro.</span></li>
-          <li><b>Compresas gratis</b><span>Le gustaría que las compresas fueran gratis.</span></li>
-        </ul>
+        <article class="about-card reveal">
+          <div class="about-head">
+            <svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="7"/><path d="M12 16v8M8.5 20.5h7"/><g fill="currentColor" stroke="none"><rect x="8.6" y="7" width="6.8" height="5.2" rx="1.3"/><circle cx="9.6" cy="7" r="1"/><circle cx="11.2" cy="6.6" r="1"/><circle cx="12.8" cy="6.6" r="1"/><circle cx="14.4" cy="7" r="1"/><rect x="7.7" y="9" width="3.4" height="1.5" rx=".75"/></g></svg>
+            <h3>Soy Sergio</h3>
+          </div>
+          <p>Hace tiempo me di cuenta del patriarcado en el que vivimos y de que había que cambiar algo. Desde entonces intento identificarme como feminista: apoyar siempre a las mujeres y rechazar los micromachismos y los privilegios de los hombres.</p>
+          <p>Sé que a veces lo hago mal y que, por pura costumbre, caigo en la desigualdad que critico. Intento ser autocrítico y escuchar lo que me digan para mejorar.</p>
+          <p>Hay que luchar por las mujeres y por la igualdad: que se acabe el impuesto rosa y que haya compresas gratis para todas las que las necesiten.</p>
+          <span class="height">Mido 1,85 m (aproximadamente)</span>
+        </article>
       </div>
     </section>
 
@@ -2986,7 +3007,7 @@
       /* ---------- Tema ---------- */
       const root = document.documentElement;
       function applyThemeColor() {
-        $('meta[name="theme-color"]').setAttribute('content', root.dataset.theme === 'light' ? '#f3ede4' : '#0a090b');
+        $('meta[name="theme-color"]').setAttribute('content', root.dataset.theme === 'light' ? '#f5eefb' : '#0d0716');
       }
       applyThemeColor();
       $('#themeBtn').addEventListener('click', () => {
@@ -3750,7 +3771,7 @@
         /* ---------- física ---------- */
         // Unidades en metros. X lateral (0 = centro de la portería), Y altura, Z distancia desde el punto de tiro.
         const PXX = 260 / 7.32, PXY = 45, HALF = 3.66, BAR = 2.44, GRAV = 9.81, DRAG = 0.008, BALL_R = 0.11;
-        const REF_V = 26, FPS = 120, SLOW = .8, WALL_Z = 9.15, WALL_H = 1.8, WALL_HALF = 1.1;
+        const REF_V = 26, FPS = 120, SLOW = 1.3, WALL_Z = 9.15, WALL_H = 1.8, WALL_HALF = 1.1;
         let cam = { d0: 11 };
         function proj(X, Y, Z) {
           const k = (cam.d0 - Z) / cam.d0, sc = 1 + .3 * k;
@@ -3842,7 +3863,7 @@
             if ((still && t > .3) || Z > o.d0 + 14 || t > 3.2) break;
           }
           if (!outcome) { outcome = 'short'; ev = frames.length - 1; }
-          return { frames: frames.slice(0, Math.min(frames.length, ev + Math.round(1.3 * FPS))), outcome, ev, impact, wallX };
+          return { frames: frames.slice(0, Math.min(frames.length, ev + Math.round(1.0 * FPS))), outcome, ev, impact, wallX };
         }
         function planKeeper(o, impact, m) {
           const k = { x0: 0, y0: .6, tx: 0, ty: .6, rd: .2, v: 5.8 };
@@ -4137,7 +4158,7 @@
           if (state !== 'ready' && state !== 'charging') return;
           const t = now();
           const pr = 12 + Math.sin(t * 6) * 1.5;
-          g.strokeStyle = charging ? '#ffd23f' : 'rgba(255,255,255,.9)'; g.lineWidth = 2.5;
+          g.strokeStyle = charging ? '#f0abfc' : 'rgba(255,255,255,.9)'; g.lineWidth = 2.5;
           g.beginPath(); g.arc(aim.x, aim.y, pr, 0, 7); g.stroke();
           g.beginPath(); g.moveTo(aim.x - pr - 5, aim.y); g.lineTo(aim.x - pr + 5, aim.y);
           g.moveTo(aim.x + pr - 5, aim.y); g.lineTo(aim.x + pr + 5, aim.y);
@@ -4156,7 +4177,7 @@
           g.save(); g.globalAlpha = clamp(a, 0, 1);
           g.font = `800 ${sz}px Syne, system-ui, sans-serif`; g.textAlign = 'center';
           g.lineWidth = 6; g.strokeStyle = 'rgba(0,0,0,.55)'; g.strokeText(flash, 320, 62);
-          g.fillStyle = flash === 'GOOOL' || flash === 'A LA ESCUADRA' ? '#ffd23f' : '#ff6b8a'; g.fillText(flash, 320, 62);
+          g.fillStyle = flash === 'GOOOL' || flash === 'A LA ESCUADRA' ? '#ffd23f' : '#d8a2ff'; g.fillText(flash, 320, 62);
           g.restore();
         }
 
@@ -4263,7 +4284,7 @@
       function confetti(n) {
         if (reduceMotion) return;
         sizeCanvas();
-        const colors = ['#ff3d6e', '#ff9a3c', '#ffd23f', '#ffffff', '#7c5cff', '#2ee6a6'];
+        const colors = ['#a855f7', '#d946ef', '#f0abfc', '#ffffff', '#7c5cff', '#2ee6a6'];
         const sources = [[innerWidth / 2, innerHeight * 0.42], [0, innerHeight * 0.8], [innerWidth, innerHeight * 0.8]];
         for (let i = 0; i < n; i++) {
           const [ox, oy] = sources[i % 3];
