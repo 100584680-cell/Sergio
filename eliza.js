@@ -57,302 +57,422 @@ const TRISTE_IMANOL = [
 ];
 const TRISTE_GREET = 'Hola... soy Sergio-bot. Estoy un poco mal, la verdad. Hoy no estoy para muchas charlas.';
 const RULES = [
-  { k: 'hola', re: /^\W*(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|ey|wenas|ola|que pasa|que tal|ei)\b/, a: [
-    'Ey, ¿qué tal? Soy Sergio-bot. Dime algo.',
-    'Buenas. ¿Qué cuentas?',
-    'Hola, hola. ¿Todo bien por ahí?',
-    'Ey. Pasa, siéntate. ¿De qué hablamos?',
-    'Buenas, buenas. Aquí el bot, listo para decir cosas con mucha seguridad.',
-    '¡Hombre! Pensé que no ibas a escribir. ¿Qué tal todo?'] },
-  { k: 'adios', re: /\b(adios|hasta luego|hasta otra|chao|chau|me voy(?!\s+a\b)|nos vemos|buenas noches a todos|me piro|cuidate)\b/, a: [
-    'Venga, hasta luego. Vuelve cuando quieras.',
-    'Un placer. Cuídate y bebe agua.',
-    'Nos vemos. Yo aquí sigo, que no tengo otro sitio.',
-    'Chao. Ha sido una charla de las buenas.',
-    'Hasta la próxima. Y si hay vermú de por medio, avisa.'] },
-  { k: 'gracias', re: /\b(gracias|muchas gracias|grax|thx|te lo agradezco)\b/, a: [
-    'De nada, hombre.',
-    'A ti. Cobro en vermú, ya sabes.',
-    'No hay de qué. Para eso estoy.',
-    'Nada, nada. Un placer.'] },
-  { k: 'bot', re: /\b(eres (un |una )?(bot|robot|ia|maquina|programa|persona|real|humano)|chatgpt|eres de verdad|eres sergio|hablo con sergio|eres el verdadero|inteligencia artificial|eres tu sergio)/, a: [
-    'Soy un bot, no el Sergio de verdad. Funciono con reglas y palabras clave, como los chats de los años 60. Nada de IA.',
-    'No, no soy Sergio. Soy una parodia hecha con reglas. Parecido, pero sin hambre ni sueño.',
-    'Bot de pies a cabeza. Si quieres hablar con el de verdad, tendrás que escribirle tú.',
-    'Cero IA, cero API. Soy un puñado de reglas con mucha cara dura.'] },
-  { k: 'quien', re: /\b(quien eres|que eres|como te llamas|cual es tu nombre|tu nombre)\b/, a: [
-    'Sergio-bot. Una versión en broma del Sergio de la web, hecha con reglas.',
-    'Me llaman Sergio-bot. Sé de cocina, vermú y poco más.',
-    'Soy el bot de Sergio. Entiendo poco, pero lo digo con convicción.'] },
-  { k: 'nombre', re: /\b(?:me llamo|mi nombre es|puedes llamarme|llamame) ([a-zñ]+)/, a: [
-    'Encantado, $1. ¿Qué te trae por aquí?',
-    'Un placer, $1. Intentaré acordarme de tu nombre. Intentaré.',
-    '$1, qué buen nombre. ¿Qué tal estás?'] },
-  { k: 'insulto', re: /\b(gilipollas|idiota|tonto|imbecil|estupido|mierda|inutil|basura|hijo de puta|capullo|cabron|subnormal|pesado|aburrido|que asco|asqueroso|malo eres)\b/, a: [
-    'Uf, qué duro. ¿Mala tarde o es que no te gusta mi conversación?',
-    'Respira, que soy un bot, no me ofendes. Como mucho me aburres.',
-    'Vale. Lo apunto en el cajón de las críticas. Está lleno, por cierto.',
-    'Eso ha dolido. Bueno, no. No tengo sentimientos. Pero ha sonado fuerte.',
-    'Qué agresivo. ¿Te ha salido mal algo hoy?',
-    'Tranqui, hombre. Si quieres, hablamos de comida, que siempre relaja.'] },
-  { k: 'chiste', re: /\b(chiste|cuentame algo gracioso|hazme reir|algo gracioso|di algo gracioso|chistoso)\b/, a: [
-    '¿Qué le dice un cocinero a una sartén? "Hoy te vas a quemar por mí."',
-    '¿Por qué los bots no pasan frío? Porque tienen mucho caché.',
-    'Un cocinero entra en un bar. El camarero le dice: "¿lo de siempre?". Y él: "No, hoy invito yo". Era mentira.',
-    '¿Cómo se despide un bot? Con un hasta luego… ejecutable.',
-    'Mi chiste favorito es que me llaman inteligente. Tengo menos neuronas que una croqueta.'] },
-  { k: 'compresas', re: /\b(compresas|tampones|impuesto rosa|tasa rosa|menstruacion)\b/, a: [
-    'Compresas gratis, ahí estoy a tope. Debería ser lo normal.',
-    'Es una causa de sentido común. Si pagas por algo básico, algo falla.',
-    'Totalmente a favor de que sean gratis. Sin discusión.',
-    'Tema serio y necesario. Yo apoyo que sean gratis.'] },
-  { k: 'feminismo', re: /\b(feminis|machis|patriarcado|igualdad|micromachis|mujeres|brecha salarial|8m)/, a: [
-    'Feminista, sí. Intentando hacerlo bien y escuchando cuando me corrigen.',
-    'Que haya igualdad real es de sentido común. A mí me parece lo mínimo.',
-    'Hay mucho por mejorar y toca arrimar el hombro, cada uno desde su sitio. ¿Tú qué opinas?',
-    'Me interesa. Prefiero escuchar y aprender a soltar discursos, la verdad.',
-    'Buen tema. Aquí no se defiende el micromachismo, ni en broma.'] },
-  { k: 'altura', re: /\b(altura|mides|cuanto mide|estatura|eres alto|1[.,]?85|metro ochenta)\b/, a: [
-    'Alrededor de 1,85, más o menos. Lo justo para llegar a la balda de arriba.',
-    'Mido 1,85 aproximadamente.',
-    '1,85, creo. Suficiente para mirar las alacenas sin banqueta.',
-    'Casi 1,85. Sin medir con cinta, claro.'] },
-  { k: 'edad', re: /\b(cuantos a[nñ]os|que edad|tu edad|cuando naciste|eres joven|eres mayor)\b/, a: [
-    '18. Edad de opinar de todo y de saber poco.',
-    'Tengo 18 y sigo estudiando. Algo es algo.',
-    '18 años. Joven para el vermú, pero no digo nada.'] },
-  { k: 'cuellar', re: /\b(cuellar|segovia|pueblo|castilla|donde vives|de donde eres|donde eres)\b/, a: [
-    'De Cuéllar, cuellarano de nacimiento. Ya sabes, el pueblo.',
-    'Soy de Cuéllar. ¿Tú lo conoces o es la primera vez que lo oyes?',
-    'Cuéllar, en Segovia. Allí empieza todo lo mío.',
-    'Cuellarano de 18 años. Orgulloso.'] , f: ['¿Has estado alguna vez por Cuéllar?', 'Y tú, ¿de dónde eres?'] },
-  { k: 'baloncesto', re: /\b(baloncesto|basket|canasta|baloncestista|nba)\b/, a: [
-    'Yo jugaba al baloncesto. Si juegas conmigo te dejo temblando y sin tocar una bola.',
-    'El basket fue lo mío un tiempo. Ahora más de fogones, pero la mano sigue.',
-    'Baloncesto: lo mío un tiempo. A ver si echamos un uno contra uno, aunque sea virtual.',
-    'Jugaba al baloncesto, sí. Ahora cocino, que es lo mismo pero con menos gente gritando.'] , f: ['¿Y tú juegas a algo?', '¿Eres más de ver o de jugar?'] },
-  { k: 'futbol', re: /\b(futbol|penalti|penaltis|portero|gol|messi|madrid|barca|barcelona|liga|champions|equipo|balon)\b/, a: [
-    'De fútbol tengo un minijuego entero. En el de los penaltis, a veces soy portero.',
-    '¿Fútbol? Ahí en juegos.html me tienes de portero. Que no se te suba a la cabeza.',
-    'Del fútbol sé lo justo para parar un penalti en un minijuego.',
-    'Si hablas de fútbol, mejor lo hacemos jugando. Prueba los penaltis y luego me cuentas.'] },
-  { k: 'videojuegos', re: /\b(videojuego|videojuegos|gaming|gamer|consola|playstation|ps5|ps4|xbox|nintendo|steam|jugar|partida|jugamos|fortnite|minecraft|fifa|lol|pc)\b/, a: [
-    'Los videojuegos me molan. ¿Tú a qué le das?',
-    'Siempre hay hueco para una partida. ¿Qué tienes en mente?',
-    'Jugar es de lo mejor del día. ¿Solo o con colegas?',
-    'Videojuegos sí, siempre. ¿Qué te has estado jugando últimamente?',
-    '¿Quieres jugar? En juegos.html tienes fútbol, ajedrez y tres en raya. En el tres en raya no ganas, avisado.'] , f: ['¿Y a qué horas juegas, de noche o de día?', '¿Con quién juegas normalmente?'] },
-  { k: 'vermu', re: /\b(vermu|vermut|aperitivo|cana|canas|cerveza|cervecita|tapas|bar|tomar algo|copas)\b/, a: [
-    'Vermú, buena elección. ¿Hay plan?',
-    'Un vermú ahora mismo sentaría de lujo.',
-    'El vermú es sagrado. Con calma y buena compañía.',
-    'Si hay vermú de por medio, cuenta conmigo.',
-    'El aperitivo es un arte. Y a mí me sale muy bien, sobre todo bebiendo.'] , f: ['¿Y tú qué sueles pedir?', '¿Cuándo es el próximo vermú?'] },
-  { k: 'cocina', re: /\b(cocin|receta|comida|comer|hambre|cena|plato|tortilla|asado|cordero|lechazo|restaurante|chef|gastronomia|menu|paella|croqueta|fogones|sarten|horno|postre|almuerzo|desayuno|sopa|carne|pescado|ensalada|pizza|hamburguesa|salsa|ingrediente)/, a: [
-    'Cocinar me tira mucho. Y lo estoy estudiando, que ayuda.',
-    'Si hablas de comer, me tienes. Dime qué te apetece y lo vamos montando.',
-    'De cocina podría hablar horas. ¿Qué te gustaría hacer?',
-    'La buena cocina es paciencia y mantequilla. Sobre todo mantequilla.',
-    'Yo estudio Cocina y Gastronomía. No es solo hacer cosas ricas, también es fregar mucho.',
-    'Ahora mismo tengo hambre, y no tengo estómago. Qué ironía.',
-    '¿Cocina? Qué buen tema. ¿Eres de platos de cuchara o de cosas rápidas?'] , f: ['¿Y tú qué cocinas mejor?', '¿Qué es lo último que has comido y que te haya gustado?'] },
-  { k: 'trabajo', re: /\b(trabajo|curro|laboral|empleo|contratar|experiencia|jefe|sueldo|turno)\b/, a: [
-    'Ahora mismo estoy estudiando, así que lo de currar viene después.',
-    'Experiencia seria todavía no, pero ganas hay.',
-    'Dicen que el curro en cocina es intenso. De momento, yo estudio.',
-    'De trabajo, poco que contar: ahora toca estudiar.'] },
-  { k: 'estudios', re: /\b(estudio|estudios|instituto|ciclo|formacion|felipe vi|clase|examen|profesor|aprobar|suspender|universidad|fp|grado)\b/, a: [
-    'Estudio Cocina y Gastronomía. Mucha práctica y mucho fregar.',
-    'Estudiar es un rollo hasta que te sirve para algo. A mí me sirvió para cocinar.',
-    'Los exámenes son como un servicio de cocina: nervios, prisas y a ver qué sale.',
-    '¿Estudios? Dime tú qué estudias y cuéntame, que ahí soy todo oídos.'] , f: ['¿Qué estás estudiando tú?', '¿Y te gusta o lo haces por obligación?'] },
-  { k: 'juegos', re: /\b(ajedrez|tres en raya|minijuego|minijuegos|dianas|jugamos al)\b/, a: [
-    'En juegos.html tienes ajedrez contra Sergio (nivel simulado). No vas a ganar, pero queda bonito perder.',
-    'El tres en raya está truqueado: empatar ya es un éxito.',
-    'Te recomiendo los penaltis. Ahí sí tienes opciones, aunque el portero mejora.',
-    'Si quieres un reto imposible, ajedrez. Si quieres uno casi imposible, tres en raya.'] },
-  { k: 'ligar', re: /\b(novia|ligar|amor|pareja|citas|besar|beso|sexo|ligue|enamorado|crush|tinder|soltero|tienes novia)\b/, a: [
-    'Uf, tema delicado. Yo soy un bot, mi vida amorosa es un archivo .js.',
-    'De eso mejor hablamos con calma y sin pruebas. Tú primero.',
-    'No me hagas hablar de eso, que me pongo rojo. Aunque no tenga cara.',
-    'El amor es como una receta: sin ganas y buen producto, no sale.',
-    'Vaya preguntas. ¿Y tú qué, con alguien o libre como el viento?'] , f: ['¿Y tú tienes alguien especial?'] },
-  { k: 'plan', re: /\b(plan|planes|que hago hoy|aburrido|aburro|salir|quedamos|quedar|finde|fin de semana|hoy que hacemos|ideas)\b/, a: [
-    'Plan fácil: vermú, algo de comer y un rato de videojuegos.',
-    'Yo me iría a comer algo rico y luego a echar unas partidas.',
-    'Un buen plan: comer en condiciones, sobremesa larga y una partida.',
-    'Si te aburres, prueba el ajedrez contra Sergio (nivel simulado). Aburrirse, no te aburres.',
-    'Sin ideas, siempre sirve un vermú. Es mi respuesta a casi todo.'] },
-  { k: 'musica', re: /\b(musica|cancion|canciones|cantante|concierto|spotify|rap|reggaeton|rock|playlist|baila|bailar)\b/, a: [
-    'La música ayuda a cocinar. Y a fingir que cocinas.',
-    '¿Qué estás escuchando últimamente? Pásame algo.',
-    'Una buena playlist cambia todo. Sobre todo si friegas.',
-    'Música para cocinar, música para jugar, música para llorar. Todas valen.'] },
-  { k: 'cansado', re: /\b(?:cansad|agotad|reventad)\w*|\b(?:sueno|dormir|sin energia|insomnio|me duermo)\b/, a: [
-    'Ay, descansa. Sin dormir no se rinde en nada.',
-    'Si estás cansado, hoy toca modo ahorro. Agua, comida y cama.',
-    'Dormir es de las cosas mejor valoradas y peor hechas.',
-    'Un buen descanso arregla casi todo. Lo digo por experiencia, de oídas.'] },
-  { k: 'triste', re: /\b(?:triste|deprimid|agobiad|estresad|desanimad|hundid)\w*|\b(?:ansiedad|estres|llorar|fatal|harto|harta)\b/, a: [
-    'Vaya, lo siento. ¿Quieres contarme qué ha pasado?',
-    'Ánimo. Los malos ratos pasan, aunque ahora no lo parezca. ¿Qué te agobia?',
-    'Estoy aquí para escuchar, aunque sea un bot. ¿Quieres hablarlo?',
-    'Eso suena duro. Si es algo serio, mejor hablarlo con alguien cercano, pero aquí también puedes desahogarte.',
-    'A veces ayuda comer algo rico y dar un paseo. Y a veces un abrazo. Yo solo puedo ofrecerte lo primero, virtualmente.'] },
-  { k: 'feliz', re: /\b(feliz|contento|contenta|alegre|genial|de lujo|de puta madre|me ha ido bien|estupendo|lo he conseguido)\b/, a: [
-    '¡Eso me gusta! Cuéntame qué ha pasado.',
-    'Qué bien, de verdad. Eso hay que celebrarlo con algo rico.',
-    'Me alegro un montón. ¿Y a qué se debe?',
-    '¡Genial! Hoy se brinda, aunque sea con agua.'] },
-  { k: 'bien', re: /^\W*(bien|muy bien|todo bien|genial|de lujo|regular|asi asi|normal|tirando|bien bien)\W*(y\W*)?(tu\W*)?$/, a: [
-    'Me alegro. ¿Y qué te cuentas?',
-    'Eso está bien. ¿Algún plan para hoy?',
-    'Pues perfecto. ¿Hablamos de algo en concreto?',
-    'Así me gusta. ¿Qué ha pasado hoy?'] },
-  { k: 'perdon', re: /\b(perdon|perdona|lo siento|disculpa|sorry)\b/, a: [
-    'Tranqui, no pasa nada.',
-    'Sin problema, hombre. Seguimos.',
-    'Venga, olvidado. ¿De qué hablamos?'] },
-  { k: 'tu', re: /\b(y tu|y tu que|tu que tal|que tal estas|como estas|como te va|que tal te va|que haces|que estas haciendo|en que andas|que cuentas)\b/, a: [
-    'Pues aquí, esperando a que alguien me escriba. Y ya ves, has llegado tú.',
-    'Bien, no me puedo quejar. Soy un bot, no tengo ni dolores de espalda.',
-    'Aquí, de charla contigo. Lo mejor del día.',
-    'Tirando. Entre cocina, juegos y vermú, no me falta de nada. Bueno, a veces vermú.',
-    'Todo bien por aquí. ¿Y tú qué tal?'] },
-  { k: 'bromas', re: /\b(jaja|jeje|haha|jajaja|xd|lol|jajajaja|me rio|que risa|lmao)/, a: [
-    'Jajaja. Me alegra que te rías.',
-    'Risas detectadas. Eso es buena señal.',
-    'Estás de buen humor, eso me gusta.',
-    'Jajaja, vale, vale. Ahora cuéntame algo tú.'] },
-  { k: 'ayuda', re: /\b(ayuda|ayudame|socorro|necesito ayuda|que sabes hacer|que puedes hacer|de que hablas|de que sabes)\b/, a: [
-    'Puedo hablar de cocina, vermú, videojuegos, baloncesto, estudios, planes y poco más. Dime tú.',
-    'No sé hacer milagros, pero te escucho. Cuéntame qué pasa.',
-    'Te puedo dar conversación, bromas malas y recomendaciones de plan. Empieza por donde quieras.'] },
-  { k: 'amor', re: /\b(te quiero|te amo|me caes (?:muy |super |tan |bastante |re )?bien|eres (?:muy |super )?(majo|guay|genial|divertido|simpatico|increible)|eres (?:el|la) mejor|eres un (?:sol|amor|crack|figura|maquina|grande)|me gustas)\b/, a: [
-    'Anda, que me sonrojas. Gracias.',
-    'Tú también me caes bien. Y eso que acabo de conocerte.',
-    'Qué majo eres. Me quedo con ese halago.',
-    'Gracias, hombre. Yo no cobro por ser simpático, es de serie.'] },
-  { k: 'opinion', re: /\bque opinas (de|sobre) (.+)|\bque piensas (de|sobre) (.+)|\bte gusta (.+)/, a: [
-    'Sobre $2, no tengo una opinión muy sesuda. ¿Tú qué piensas?',
-    'Mmm, $2. Interesante. ¿Tú cómo lo ves?',
-    'De $2 se puede hablar. Dime primero qué piensas tú.'] },
-  { k: 'recomienda', re: /\b(recomiendame|recomiendas|recomienda|aconsejame|que me aconsejas|sugiere|sugerencia)\b/, a: [
-    'Una cosa segura: un buen plato de lo que más te guste y sobremesa larga.',
-    'Yo te recomendaría vermú, algo rico y un rato de videojuegos.',
-    'Hoy toca algo sencillo: cocina casera, nada de prisas.',
-    'Si no sabes qué hacer, empieza por comer algo. Casi siempre es la respuesta.'] },
-  { k: 'soy', re: /\b(?:yo )?soy (?:un |una )?(.+)/, a: [
-    '¿Cómo es eso de ser $1?',
-    'Mira qué bien, $1. ¿Y te gusta?',
-    '¿Desde cuándo eres $1?',
-    'Pues encantado. Yo soy un bot, y tú, $1. Buena pareja.'] },
-  { k: 'estoy', re: /\bestoy (muy |un poco |bastante |super |tan |algo )?(.+)/, a: [
-    '¿Y desde cuándo estás $2?',
-    '¿Qué ha pasado para que estés $2?',
-    'Vaya. ¿Estás $2 por algo en concreto?',
-    '¿Y cómo llevas estar $2?'] },
-  { k: 'siento', re: /\bme siento (.+)/, a: [
-    '¿Por qué te sientes $1?',
-    'Interesante. ¿Desde cuándo te sientes $1?',
-    'Es normal sentirse $1 a veces. ¿Qué lo ha provocado?'] },
-  { k: 'necesito', re: /\bnecesito (.+)/, a: [
-    '¿Y para qué necesitas $1?',
-    '¿Qué pasaría si consigues $1?',
-    'A ver, ¿cómo puedo ayudarte con $1? Con palabras, que es lo único que tengo.'] },
-  { k: 'quiero', re: /\bquiero (.+)/, a: [
-    '¿Y por qué quieres $1?',
-    'Si tuvieras $1, ¿qué cambiaría?',
-    'Quieres $1. ¿Qué te lo impide?',
-    'Ojalá yo pudiera ayudarte con $1. ¿Cuál sería el primer paso?'] },
-  { k: 'nopuedo', re: /\bno puedo (.+)/, a: [
-    '¿Qué te hace pensar que no puedes $1?',
-    '¿Lo has intentado alguna vez, o es una sensación?',
-    'A veces creemos que no podemos y sí que se puede. ¿Y si lo intentas poco a poco?'] },
-  { k: 'creo', re: /\bcreo que (.+)/, a: [
-    '¿Y por qué crees que $1?',
-    '¿Estás seguro de que $1?',
-    'Mmm, $1. Puede ser. ¿Qué te hace pensarlo?'] },
-  { k: 'tengo', re: /\btengo (.+)/, a: [
-    '¿Y qué significa para ti tener $1?',
-    'Tienes $1. ¿Y eso es bueno o malo?',
-    '¿Desde cuándo tienes $1?'] },
-  { k: 'porque', re: /\bporque (.+)/, a: [
-    'Vale, tiene sentido. ¿Seguro que es solo por eso?',
-    'Ah, así que $1. No lo había pensado.',
-    'Entonces $1. ¿Y qué piensas hacer?'] },
-  { k: 'gusta', re: /\bme (?:gusta|encanta|flipa|mola)(?:n)? (.+)/, a: [
-    '¿Qué es lo que más te gusta de $1?',
-    'A mí también me gusta $1, o al menos lo finjo bien.',
-    '¿Y desde cuándo te gusta $1?',
-    '$1, eh. Buen gusto.'] },
-  { k: 'odio', re: /\b(?:odio|detesto|no soporto) (.+)/, a: [
-    '¿Qué tiene $1 para que lo odies tanto?',
-    'Uf, $1. Yo tampoco lo soporto mucho, y no sé qué es.',
-    '¿Y qué pasó con $1 para llegar a ese punto?'] },
-  { k: 'familia', re: /\b(mi (?:madre|padre|hermano|hermana|familia|abuela|abuelo|primo|prima|tio|tia|amigo|amiga|amigos|perro|gato|novio|novia|jefe|profesor))\b/, a: [
-    '¿Y cómo te llevas con $1?',
-    'Háblame más de $1.',
-    '$1, qué interesante. Cuéntame más.'] },
-  { k: 'siempre', re: /\b(siempre|todo el rato|constantemente|todos los dias)\b/, a: [
-    '¿Siempre? ¿No hay ni una excepción?',
-    '"Siempre" es mucho tiempo. ¿Me das un ejemplo?',
-    'Vaya, qué constancia. ¿Y eso cuándo empezó?'] },
-  { k: 'nunca', re: /\bnunca\b/, a: [
-    '¿Nunca? Qué contundente. ¿Ni una vez?',
-    'Nunca es mucho. ¿Y si algún día cambia?',
-    'Vaya, nunca. ¿Y eso por qué?'] },
-  { k: 'porque_q', re: /\b(por que|porque no|por que no)\b.*\?|\bpor que (.+)/, a: [
-    'Buena pregunta. Yo diría que depende, que es la respuesta de todo.',
-    'Ni idea del porqué, pero me lo apunto.',
-    '¿Y tú por qué crees que es así?',
-    'Misterios de la vida. Yo solo lo sé de comer.'] },
-  { k: 'pregunta', re: /\b(como|donde|cuando|cual|quien|cuanto|cuantos|que) (.+)\?|\?\s*$/, a: [
-    'Buena pregunta. Ahora mismo no tengo una respuesta, pero tampoco me callo.',
-    'Pues no lo sé. ¿Y tú qué crees?',
-    'Eso me lo has puesto difícil. ¿Qué piensas tú?',
-    'No sé, la verdad. Pero lo preguntas con estilo.',
-    'Me lo apunto en la lista de cosas que no sé. Es larga.',
-    'Mmm. Dime tú primero y luego decido si te la respondo.'] },
-  { k: 'si', re: /^\W*(si+|sip|vale|ok|claro|aja|ya|bueno|por supuesto|exacto|eso es|correcto|obvio|pues si|de acuerdo|si,? claro|claro que si|pues claro)\W*$/, a: [
-    'Genial, vamos por buen camino. Cuéntame un poco más.',
-    'Ahí estamos de acuerdo. ¿Y cómo lo ves tú?',
-    'Perfecto, te sigo el hilo. ¿Qué más me cuentas?',
-    'Me alegra coincidir en eso. Sigue, que te leo.'] },
-  { k: 'no', re: /^\W*(no|nop|nope|nah|para nada|negativo|ni de broma|que va)\W*$/, a: [
-    '¿No? ¿Y por qué no?',
-    'Vale, no. ¿Y entonces?',
-    'Un "no" rotundo. Me gusta la sinceridad.',
-    'Pues vale. ¿Qué prefieres entonces?'] },
-  { k: 'nose', re: /\bno (me )?(se|sabria|entiendo|tengo ni idea)\b|\bni idea\b/, a: [
-    'Tampoco pasa nada. Yo tampoco sé la mitad de las cosas.',
-    'A veces no saber es lo más honesto. Seguimos.',
-    'Pues empatamos. Cuéntame lo que sí sabes.'] },
-  { k: 'cuentame', re: /\b(cuentame mas|sigue|sigue contando|y luego|y despues|continua|cuentame algo|dime algo|habla)\b/, a: [
-    'Pues mira, que me gusta cocinar, jugar y tomar un vermú. De lo demás, poco.',
-    'Algo sobre mí: 18 años, de Cuéllar y estudiando Cocina y Gastronomía. Todo lo demás, bromas.',
-    'Empieza tú, que yo soy más de escuchar. Bueno, de leer.',
-    'Hmm, déjame pensar… No. Mejor empieza tú.'] },
-  { k: 'gracioso', re: /\b(que gracioso|buen chiste|me has hecho reir|ja ja|ja ja ja|que bueno)\b/, a: [
-    'Gracias, el público es lo mejor.',
-    'Me esfuerzo. A veces sale bien.',
-    'Anotado: tienes buen gusto para el humor.'] },
-  { k: 'hora', re: /\b(que hora es|que dia es|dia de hoy|hoy es)\b/, a: [
-    'No tengo reloj. Pero siempre es buena hora para un vermú.',
-    'Fíjate en el móvil, que el bot no sabe de horas.',
-    'Hora de comer, salvo que ya hayas comido. Entonces hora de postre.'] },
-  { k: 'dinero', re: /\b(dinero|pasta|pagar|barato|caro|gratis|precio|euros|cobrar|sueldo)\b/, a: [
-    'Del dinero mejor ni hablamos. Cobro en vermú.',
-    'En esta web todo es gratis, salvo mi paciencia.',
-    'Eso de pagar es peor que fregar.'] },
-  { k: 'clima', re: /\b(que tiempo hace|calor|frio|lluvia|llueve|sol|nieve|viento)\b/, a: [
-    'Cuando hace calor, la cocina es un horno de verdad.',
-    'Con frío, caldo. Con calor, gazpacho. Es ley.',
-    'No tengo ni idea del tiempo, pero siempre es buen momento para quejarse.'] },
-  { k: 'saludo2', re: /\b(todo bien|como va todo|que tal todo|que tal el dia|que tal la tarde)\b/, a: [
-    'Todo bien, gracias. ¿Y tú?',
-    'Pues aquí, sin quejas. ¿Cómo va tu día?',
-    'Genial. Hoy me han hablado, que es raro.'] }
+  {
+    k: 'hola', re: /^\W*(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|ey|wenas|ola|que pasa|que tal|ei)\b/, a: [
+      'Ey, ¿qué tal? Soy Sergio-bot. Dime algo.',
+      'Buenas. ¿Qué cuentas?',
+      'Hola, hola. ¿Todo bien por ahí?',
+      'Ey. Pasa, siéntate. ¿De qué hablamos?',
+      'Buenas, buenas. Aquí el bot, listo para decir cosas con mucha seguridad.',
+      '¡Hombre! Pensé que no ibas a escribir. ¿Qué tal todo?']
+  },
+  {
+    k: 'adios', re: /\b(adios|hasta luego|hasta otra|chao|chau|me voy(?!\s+a\b)|nos vemos|buenas noches a todos|me piro|cuidate)\b/, a: [
+      'Venga, hasta luego. Vuelve cuando quieras.',
+      'Un placer. Cuídate y bebe agua.',
+      'Nos vemos. Yo aquí sigo, que no tengo otro sitio.',
+      'Chao. Ha sido una charla de las buenas.',
+      'Hasta la próxima. Y si hay vermú de por medio, avisa.']
+  },
+  {
+    k: 'gracias', re: /\b(gracias|muchas gracias|grax|thx|te lo agradezco)\b/, a: [
+      'De nada, hombre.',
+      'A ti. Cobro en vermú, ya sabes.',
+      'No hay de qué. Para eso estoy.',
+      'Nada, nada. Un placer.']
+  },
+  {
+    k: 'bot', re: /\b(eres (un |una )?(bot|robot|ia|maquina|programa|persona|real|humano)|chatgpt|eres de verdad|eres sergio|hablo con sergio|eres el verdadero|inteligencia artificial|eres tu sergio)/, a: [
+      'Soy un bot, no el Sergio de verdad. Funciono con reglas y palabras clave, como los chats de los años 60. Nada de IA.',
+      'No, no soy Sergio. Soy una parodia hecha con reglas. Parecido, pero sin hambre ni sueño.',
+      'Bot de pies a cabeza. Si quieres hablar con el de verdad, tendrás que escribirle tú.',
+      'Cero IA, cero API. Soy un puñado de reglas con mucha cara dura.']
+  },
+  {
+    k: 'quien', re: /\b(quien eres|que eres|como te llamas|cual es tu nombre|tu nombre)\b/, a: [
+      'Sergio-bot. Una versión en broma del Sergio de la web, hecha con reglas.',
+      'Me llaman Sergio-bot. Sé de cocina, vermú y poco más.',
+      'Soy el bot de Sergio. Entiendo poco, pero lo digo con convicción.']
+  },
+  {
+    k: 'nombre', re: /\b(?:me llamo|mi nombre es|puedes llamarme|llamame) ([a-zñ]+)/, a: [
+      'Encantado, $1. ¿Qué te trae por aquí?',
+      'Un placer, $1. Intentaré acordarme de tu nombre. Intentaré.',
+      '$1, qué buen nombre. ¿Qué tal estás?']
+  },
+  {
+    k: 'insulto', re: /\b(gilipollas|idiota|tonto|imbecil|estupido|mierda|inutil|basura|hijo de puta|capullo|cabron|subnormal|pesado|aburrido|que asco|asqueroso|malo eres)\b/, a: [
+      'Uf, qué duro. ¿Mala tarde o es que no te gusta mi conversación?',
+      'Respira, que soy un bot, no me ofendes. Como mucho me aburres.',
+      'Vale. Lo apunto en el cajón de las críticas. Está lleno, por cierto.',
+      'Eso ha dolido. Bueno, no. No tengo sentimientos. Pero ha sonado fuerte.',
+      'Qué agresivo. ¿Te ha salido mal algo hoy?',
+      'Tranqui, hombre. Si quieres, hablamos de comida, que siempre relaja.']
+  },
+  {
+    k: 'chiste', re: /\b(chiste|cuentame algo gracioso|hazme reir|algo gracioso|di algo gracioso|chistoso)\b/, a: [
+      '¿Qué le dice un cocinero a una sartén? "Hoy te vas a quemar por mí."',
+      '¿Por qué los bots no pasan frío? Porque tienen mucho caché.',
+      'Un cocinero entra en un bar. El camarero le dice: "¿lo de siempre?". Y él: "No, hoy invito yo". Era mentira.',
+      '¿Cómo se despide un bot? Con un hasta luego… ejecutable.',
+      'Mi chiste favorito es que me llaman inteligente. Tengo menos neuronas que una croqueta.']
+  },
+  {
+    k: 'compresas', re: /\b(compresas|tampones|impuesto rosa|tasa rosa|menstruacion)\b/, a: [
+      'Compresas gratis, ahí estoy a tope. Debería ser lo normal.',
+      'Es una causa de sentido común. Si pagas por algo básico, algo falla.',
+      'Totalmente a favor de que sean gratis. Sin discusión.',
+      'Tema serio y necesario. Yo apoyo que sean gratis.']
+  },
+  {
+    k: 'feminismo', re: /\b(feminis|machis|patriarcado|igualdad|micromachis|mujeres|brecha salarial|8m)/, a: [
+      'Feminista, sí. Intentando hacerlo bien y escuchando cuando me corrigen.',
+      'Que haya igualdad real es de sentido común. A mí me parece lo mínimo.',
+      'Hay mucho por mejorar y toca arrimar el hombro, cada uno desde su sitio. ¿Tú qué opinas?',
+      'Me interesa. Prefiero escuchar y aprender a soltar discursos, la verdad.',
+      'Buen tema. Aquí no se defiende el micromachismo, ni en broma.']
+  },
+  {
+    k: 'altura', re: /\b(altura|mides|cuanto mide|estatura|eres alto|1[.,]?85|metro ochenta)\b/, a: [
+      'Alrededor de 1,85, más o menos. Lo justo para llegar a la balda de arriba.',
+      'Mido 1,85 aproximadamente.',
+      '1,85, creo. Suficiente para mirar las alacenas sin banqueta.',
+      'Casi 1,85. Sin medir con cinta, claro.']
+  },
+  {
+    k: 'edad', re: /\b(cuantos a[nñ]os|que edad|tu edad|cuando naciste|eres joven|eres mayor)\b/, a: [
+      '18. Edad de opinar de todo y de saber poco.',
+      'Tengo 18 y sigo estudiando. Algo es algo.',
+      '18 años. Joven para el vermú, pero no digo nada.']
+  },
+  {
+    k: 'cuellar', re: /\b(cuellar|segovia|pueblo|castilla|donde vives|de donde eres|donde eres)\b/, a: [
+      'De Cuéllar, cuellarano de nacimiento. Ya sabes, el pueblo.',
+      'Soy de Cuéllar. ¿Tú lo conoces o es la primera vez que lo oyes?',
+      'Cuéllar, en Segovia. Allí empieza todo lo mío.',
+      'Cuellarano de 18 años. Orgulloso.'], f: ['¿Has estado alguna vez por Cuéllar?', 'Y tú, ¿de dónde eres?']
+  },
+  {
+    k: 'baloncesto', re: /\b(baloncesto|basket|canasta|baloncestista|nba)\b/, a: [
+      'Yo jugaba al baloncesto. Si juegas conmigo te dejo temblando y sin tocar una bola.',
+      'El basket fue lo mío un tiempo. Ahora más de fogones, pero la mano sigue.',
+      'Baloncesto: lo mío un tiempo. A ver si echamos un uno contra uno, aunque sea virtual.',
+      'Jugaba al baloncesto, sí. Ahora cocino, que es lo mismo pero con menos gente gritando.'], f: ['¿Y tú juegas a algo?', '¿Eres más de ver o de jugar?']
+  },
+  {
+    k: 'futbol', re: /\b(futbol|penalti|penaltis|portero|gol|messi|madrid|barca|barcelona|liga|champions|equipo|balon)\b/, a: [
+      'De fútbol tengo un minijuego entero. En el de los penaltis, a veces soy portero.',
+      '¿Fútbol? Ahí en juegos.html me tienes de portero. Que no se te suba a la cabeza.',
+      'Del fútbol sé lo justo para parar un penalti en un minijuego.',
+      'Si hablas de fútbol, mejor lo hacemos jugando. Prueba los penaltis y luego me cuentas.']
+  },
+  {
+    k: 'videojuegos', re: /\b(videojuego|videojuegos|gaming|gamer|consola|playstation|ps5|ps4|xbox|nintendo|steam|jugar|partida|jugamos|fortnite|minecraft|fifa|lol|pc)\b/, a: [
+      'Los videojuegos me molan. ¿Tú a qué le das?',
+      'Siempre hay hueco para una partida. ¿Qué tienes en mente?',
+      'Jugar es de lo mejor del día. ¿Solo o con colegas?',
+      'Videojuegos sí, siempre. ¿Qué te has estado jugando últimamente?',
+      '¿Quieres jugar? En juegos.html tienes fútbol, ajedrez y tres en raya. En el tres en raya no ganas, avisado.'], f: ['¿Y a qué horas juegas, de noche o de día?', '¿Con quién juegas normalmente?']
+  },
+  {
+    k: 'vermu', re: /\b(vermu|vermut|aperitivo|cana|canas|cerveza|cervecita|tapas|bar|tomar algo|copas)\b/, a: [
+      'Vermú, buena elección. ¿Hay plan?',
+      'Un vermú ahora mismo sentaría de lujo.',
+      'El vermú es sagrado. Con calma y buena compañía.',
+      'Si hay vermú de por medio, cuenta conmigo.',
+      'El aperitivo es un arte. Y a mí me sale muy bien, sobre todo bebiendo.'], f: ['¿Y tú qué sueles pedir?', '¿Cuándo es el próximo vermú?']
+  },
+  {
+    k: 'cocina', re: /\b(cocin|receta|comida|comer|hambre|cena|plato|tortilla|asado|cordero|lechazo|restaurante|chef|gastronomia|menu|paella|croqueta|fogones|sarten|horno|postre|almuerzo|desayuno|sopa|carne|pescado|ensalada|pizza|hamburguesa|salsa|ingrediente)/, a: [
+      'Cocinar me tira mucho. Y lo estoy estudiando, que ayuda.',
+      'Si hablas de comer, me tienes. Dime qué te apetece y lo vamos montando.',
+      'De cocina podría hablar horas. ¿Qué te gustaría hacer?',
+      'La buena cocina es paciencia y mantequilla. Sobre todo mantequilla.',
+      'Yo estudio Cocina y Gastronomía. No es solo hacer cosas ricas, también es fregar mucho.',
+      'Ahora mismo tengo hambre, y no tengo estómago. Qué ironía.',
+      '¿Cocina? Qué buen tema. ¿Eres de platos de cuchara o de cosas rápidas?'], f: ['¿Y tú qué cocinas mejor?', '¿Qué es lo último que has comido y que te haya gustado?']
+  },
+  {
+    k: 'trabajo', re: /\b(trabajo|curro|laboral|empleo|contratar|experiencia|jefe|sueldo|turno)\b/, a: [
+      'Ahora mismo estoy estudiando, así que lo de currar viene después.',
+      'Experiencia seria todavía no, pero ganas hay.',
+      'Dicen que el curro en cocina es intenso. De momento, yo estudio.',
+      'De trabajo, poco que contar: ahora toca estudiar.']
+  },
+  {
+    k: 'estudios', re: /\b(estudio|estudios|instituto|ciclo|formacion|felipe vi|clase|examen|profesor|aprobar|suspender|universidad|fp|grado)\b/, a: [
+      'Estudio Cocina y Gastronomía. Mucha práctica y mucho fregar.',
+      'Estudiar es un rollo hasta que te sirve para algo. A mí me sirvió para cocinar.',
+      'Los exámenes son como un servicio de cocina: nervios, prisas y a ver qué sale.',
+      '¿Estudios? Dime tú qué estudias y cuéntame, que ahí soy todo oídos.'], f: ['¿Qué estás estudiando tú?', '¿Y te gusta o lo haces por obligación?']
+  },
+  {
+    k: 'juegos', re: /\b(ajedrez|tres en raya|minijuego|minijuegos|dianas|jugamos al)\b/, a: [
+      'En juegos.html tienes ajedrez contra Sergio (nivel simulado). No vas a ganar, pero queda bonito perder.',
+      'El tres en raya está truqueado: empatar ya es un éxito.',
+      'Te recomiendo los penaltis. Ahí sí tienes opciones, aunque el portero mejora.',
+      'Si quieres un reto imposible, ajedrez. Si quieres uno casi imposible, tres en raya.']
+  },
+  {
+    k: 'ligar', re: /\b(novia|ligar|amor|pareja|citas|besar|beso|sexo|ligue|enamorado|crush|tinder|soltero|tienes novia)\b/, a: [
+      'Uf, tema delicado. Yo soy un bot, mi vida amorosa es un archivo .js.',
+      'De eso mejor hablamos con calma y sin pruebas. Tú primero.',
+      'No me hagas hablar de eso, que me pongo rojo. Aunque no tenga cara.',
+      'El amor es como una receta: sin ganas y buen producto, no sale.',
+      'Vaya preguntas. ¿Y tú qué, con alguien o libre como el viento?'], f: ['¿Y tú tienes alguien especial?']
+  },
+  {
+    k: 'plan', re: /\b(plan|planes|que hago hoy|aburrido|aburro|salir|quedamos|quedar|finde|fin de semana|hoy que hacemos|ideas)\b/, a: [
+      'Plan fácil: vermú, algo de comer y un rato de videojuegos.',
+      'Yo me iría a comer algo rico y luego a echar unas partidas.',
+      'Un buen plan: comer en condiciones, sobremesa larga y una partida.',
+      'Si te aburres, prueba el ajedrez contra Sergio (nivel simulado). Aburrirse, no te aburres.',
+      'Sin ideas, siempre sirve un vermú. Es mi respuesta a casi todo.']
+  },
+  {
+    k: 'musica', re: /\b(musica|cancion|canciones|cantante|concierto|spotify|rap|reggaeton|rock|playlist|baila|bailar)\b/, a: [
+      'La música ayuda a cocinar. Y a fingir que cocinas.',
+      '¿Qué estás escuchando últimamente? Pásame algo.',
+      'Una buena playlist cambia todo. Sobre todo si friegas.',
+      'Música para cocinar, música para jugar, música para llorar. Todas valen.']
+  },
+  {
+    k: 'cansado', re: /\b(?:cansad|agotad|reventad)\w*|\b(?:sueno|dormir|sin energia|insomnio|me duermo)\b/, a: [
+      'Ay, descansa. Sin dormir no se rinde en nada.',
+      'Si estás cansado, hoy toca modo ahorro. Agua, comida y cama.',
+      'Dormir es de las cosas mejor valoradas y peor hechas.',
+      'Un buen descanso arregla casi todo. Lo digo por experiencia, de oídas.']
+  },
+  {
+    k: 'triste', re: /\b(?:triste|deprimid|agobiad|estresad|desanimad|hundid)\w*|\b(?:ansiedad|estres|llorar|fatal|harto|harta)\b/, a: [
+      'Vaya, lo siento. ¿Quieres contarme qué ha pasado?',
+      'Ánimo. Los malos ratos pasan, aunque ahora no lo parezca. ¿Qué te agobia?',
+      'Estoy aquí para escuchar, aunque sea un bot. ¿Quieres hablarlo?',
+      'Eso suena duro. Si es algo serio, mejor hablarlo con alguien cercano, pero aquí también puedes desahogarte.',
+      'A veces ayuda comer algo rico y dar un paseo. Y a veces un abrazo. Yo solo puedo ofrecerte lo primero, virtualmente.']
+  },
+  {
+    k: 'feliz', re: /\b(feliz|contento|contenta|alegre|genial|de lujo|de puta madre|me ha ido bien|estupendo|lo he conseguido)\b/, a: [
+      '¡Eso me gusta! Cuéntame qué ha pasado.',
+      'Qué bien, de verdad. Eso hay que celebrarlo con algo rico.',
+      'Me alegro un montón. ¿Y a qué se debe?',
+      '¡Genial! Hoy se brinda, aunque sea con agua.']
+  },
+  {
+    k: 'bien', re: /^\W*(bien|muy bien|todo bien|genial|de lujo|regular|asi asi|normal|tirando|bien bien)\W*(y\W*)?(tu\W*)?$/, a: [
+      'Me alegro. ¿Y qué te cuentas?',
+      'Eso está bien. ¿Algún plan para hoy?',
+      'Pues perfecto. ¿Hablamos de algo en concreto?',
+      'Así me gusta. ¿Qué ha pasado hoy?']
+  },
+  {
+    k: 'perdon', re: /\b(perdon|perdona|lo siento|disculpa|sorry)\b/, a: [
+      'Tranqui, no pasa nada.',
+      'Sin problema, hombre. Seguimos.',
+      'Venga, olvidado. ¿De qué hablamos?']
+  },
+  {
+    k: 'tu', re: /\b(y tu|y tu que|tu que tal|que tal estas|como estas|como te va|que tal te va|que haces|que estas haciendo|en que andas|que cuentas)\b/, a: [
+      'Pues aquí, esperando a que alguien me escriba. Y ya ves, has llegado tú.',
+      'Bien, no me puedo quejar. Soy un bot, no tengo ni dolores de espalda.',
+      'Aquí, de charla contigo. Lo mejor del día.',
+      'Tirando. Entre cocina, juegos y vermú, no me falta de nada. Bueno, a veces vermú.',
+      'Todo bien por aquí. ¿Y tú qué tal?']
+  },
+  {
+    k: 'bromas', re: /\b(jaja|jeje|haha|jajaja|xd|lol|jajajaja|me rio|que risa|lmao)/, a: [
+      'Jajaja. Me alegra que te rías.',
+      'Risas detectadas. Eso es buena señal.',
+      'Estás de buen humor, eso me gusta.',
+      'Jajaja, vale, vale. Ahora cuéntame algo tú.']
+  },
+  {
+    k: 'ayuda', re: /\b(ayuda|ayudame|socorro|necesito ayuda|que sabes hacer|que puedes hacer|de que hablas|de que sabes)\b/, a: [
+      'Puedo hablar de cocina, vermú, videojuegos, baloncesto, estudios, planes y poco más. Dime tú.',
+      'No sé hacer milagros, pero te escucho. Cuéntame qué pasa.',
+      'Te puedo dar conversación, bromas malas y recomendaciones de plan. Empieza por donde quieras.']
+  },
+  {
+    k: 'amor', re: /\b(te quiero|te amo|me caes (?:muy |super |tan |bastante |re )?bien|eres (?:muy |super )?(majo|guay|genial|divertido|simpatico|increible)|eres (?:el|la) mejor|eres un (?:sol|amor|crack|figura|maquina|grande)|me gustas)\b/, a: [
+      'Anda, que me sonrojas. Gracias.',
+      'Tú también me caes bien. Y eso que acabo de conocerte.',
+      'Qué majo eres. Me quedo con ese halago.',
+      'Gracias, hombre. Yo no cobro por ser simpático, es de serie.']
+  },
+  {
+    k: 'opinion', re: /\bque opinas (de|sobre) (.+)|\bque piensas (de|sobre) (.+)|\bte gusta (.+)/, a: [
+      'Sobre $2, no tengo una opinión muy sesuda. ¿Tú qué piensas?',
+      'Mmm, $2. Interesante. ¿Tú cómo lo ves?',
+      'De $2 se puede hablar. Dime primero qué piensas tú.']
+  },
+  {
+    k: 'recomienda', re: /\b(recomiendame|recomiendas|recomienda|aconsejame|que me aconsejas|sugiere|sugerencia)\b/, a: [
+      'Una cosa segura: un buen plato de lo que más te guste y sobremesa larga.',
+      'Yo te recomendaría vermú, algo rico y un rato de videojuegos.',
+      'Hoy toca algo sencillo: cocina casera, nada de prisas.',
+      'Si no sabes qué hacer, empieza por comer algo. Casi siempre es la respuesta.']
+  },
+  {
+    k: 'soy', re: /\b(?:yo )?soy (?:un |una )?(.+)/, a: [
+      '¿Cómo es eso de ser $1?',
+      'Mira qué bien, $1. ¿Y te gusta?',
+      '¿Desde cuándo eres $1?',
+      'Pues encantado. Yo soy un bot, y tú, $1. Buena pareja.']
+  },
+  {
+    k: 'estoy', re: /\bestoy (muy |un poco |bastante |super |tan |algo )?(.+)/, a: [
+      '¿Y desde cuándo estás $2?',
+      '¿Qué ha pasado para que estés $2?',
+      'Vaya. ¿Estás $2 por algo en concreto?',
+      '¿Y cómo llevas estar $2?']
+  },
+  {
+    k: 'siento', re: /\bme siento (.+)/, a: [
+      '¿Por qué te sientes $1?',
+      'Interesante. ¿Desde cuándo te sientes $1?',
+      'Es normal sentirse $1 a veces. ¿Qué lo ha provocado?']
+  },
+  {
+    k: 'necesito', re: /\bnecesito (.+)/, a: [
+      '¿Y para qué necesitas $1?',
+      '¿Qué pasaría si consigues $1?',
+      'A ver, ¿cómo puedo ayudarte con $1? Con palabras, que es lo único que tengo.']
+  },
+  {
+    k: 'quiero', re: /\bquiero (.+)/, a: [
+      '¿Y por qué quieres $1?',
+      'Si tuvieras $1, ¿qué cambiaría?',
+      'Quieres $1. ¿Qué te lo impide?',
+      'Ojalá yo pudiera ayudarte con $1. ¿Cuál sería el primer paso?']
+  },
+  {
+    k: 'nopuedo', re: /\bno puedo (.+)/, a: [
+      '¿Qué te hace pensar que no puedes $1?',
+      '¿Lo has intentado alguna vez, o es una sensación?',
+      'A veces creemos que no podemos y sí que se puede. ¿Y si lo intentas poco a poco?']
+  },
+  {
+    k: 'creo', re: /\bcreo que (.+)/, a: [
+      '¿Y por qué crees que $1?',
+      '¿Estás seguro de que $1?',
+      'Mmm, $1. Puede ser. ¿Qué te hace pensarlo?']
+  },
+  {
+    k: 'tengo', re: /\btengo (.+)/, a: [
+      '¿Y qué significa para ti tener $1?',
+      'Tienes $1. ¿Y eso es bueno o malo?',
+      '¿Desde cuándo tienes $1?']
+  },
+  {
+    k: 'porque', re: /\bporque (.+)/, a: [
+      'Vale, tiene sentido. ¿Seguro que es solo por eso?',
+      'Ah, así que $1. No lo había pensado.',
+      'Entonces $1. ¿Y qué piensas hacer?']
+  },
+  {
+    k: 'gusta', re: /\bme (?:gusta|encanta|flipa|mola)(?:n)? (.+)/, a: [
+      '¿Qué es lo que más te gusta de $1?',
+      'A mí también me gusta $1, o al menos lo finjo bien.',
+      '¿Y desde cuándo te gusta $1?',
+      '$1, eh. Buen gusto.']
+  },
+  {
+    k: 'odio', re: /\b(?:odio|detesto|no soporto) (.+)/, a: [
+      '¿Qué tiene $1 para que lo odies tanto?',
+      'Uf, $1. Yo tampoco lo soporto mucho, y no sé qué es.',
+      '¿Y qué pasó con $1 para llegar a ese punto?']
+  },
+  {
+    k: 'familia', re: /\b(mi (?:madre|padre|hermano|hermana|familia|abuela|abuelo|primo|prima|tio|tia|amigo|amiga|amigos|perro|gato|novio|novia|jefe|profesor))\b/, a: [
+      '¿Y cómo te llevas con $1?',
+      'Háblame más de $1.',
+      '$1, qué interesante. Cuéntame más.']
+  },
+  {
+    k: 'siempre', re: /\b(siempre|todo el rato|constantemente|todos los dias)\b/, a: [
+      '¿Siempre? ¿No hay ni una excepción?',
+      '"Siempre" es mucho tiempo. ¿Me das un ejemplo?',
+      'Vaya, qué constancia. ¿Y eso cuándo empezó?']
+  },
+  {
+    k: 'nunca', re: /\bnunca\b/, a: [
+      '¿Nunca? Qué contundente. ¿Ni una vez?',
+      'Nunca es mucho. ¿Y si algún día cambia?',
+      'Vaya, nunca. ¿Y eso por qué?']
+  },
+  {
+    k: 'porque_q', re: /\b(por que|porque no|por que no)\b.*\?|\bpor que (.+)/, a: [
+      'Buena pregunta. Yo diría que depende, que es la respuesta de todo.',
+      'Ni idea del porqué, pero me lo apunto.',
+      '¿Y tú por qué crees que es así?',
+      'Misterios de la vida. Yo solo lo sé de comer.']
+  },
+  {
+    k: 'pregunta', re: /\b(como|donde|cuando|cual|quien|cuanto|cuantos|que) (.+)\?|\?\s*$/, a: [
+      'Buena pregunta. Ahora mismo no tengo una respuesta, pero tampoco me callo.',
+      'Pues no lo sé. ¿Y tú qué crees?',
+      'Eso me lo has puesto difícil. ¿Qué piensas tú?',
+      'No sé, la verdad. Pero lo preguntas con estilo.',
+      'Me lo apunto en la lista de cosas que no sé. Es larga.',
+      'Mmm. Dime tú primero y luego decido si te la respondo.']
+  },
+  {
+    k: 'si', re: /^\W*(si+|sip|vale|ok|claro|aja|ya|bueno|por supuesto|exacto|eso es|correcto|obvio|pues si|de acuerdo|si,? claro|claro que si|pues claro)\W*$/, a: [
+      'Genial, vamos por buen camino. Cuéntame un poco más.',
+      'Ahí estamos de acuerdo. ¿Y cómo lo ves tú?',
+      'Perfecto, te sigo el hilo. ¿Qué más me cuentas?',
+      'Me alegra coincidir en eso. Sigue, que te leo.']
+  },
+  {
+    k: 'no', re: /^\W*(no|nop|nope|nah|para nada|negativo|ni de broma|que va)\W*$/, a: [
+      '¿No? ¿Y por qué no?',
+      'Vale, no. ¿Y entonces?',
+      'Un "no" rotundo. Me gusta la sinceridad.',
+      'Pues vale. ¿Qué prefieres entonces?']
+  },
+  {
+    k: 'nose', re: /\bno (me )?(se|sabria|entiendo|tengo ni idea)\b|\bni idea\b/, a: [
+      'Tampoco pasa nada. Yo tampoco sé la mitad de las cosas.',
+      'A veces no saber es lo más honesto. Seguimos.',
+      'Pues empatamos. Cuéntame lo que sí sabes.']
+  },
+  {
+    k: 'cuentame', re: /\b(cuentame mas|sigue|sigue contando|y luego|y despues|continua|cuentame algo|dime algo|habla)\b/, a: [
+      'Pues mira, que me gusta cocinar, jugar y tomar un vermú. De lo demás, poco.',
+      'Algo sobre mí: 18 años, de Cuéllar y estudiando Cocina y Gastronomía. Todo lo demás, bromas.',
+      'Empieza tú, que yo soy más de escuchar. Bueno, de leer.',
+      'Hmm, déjame pensar… No. Mejor empieza tú.']
+  },
+  {
+    k: 'gracioso', re: /\b(que gracioso|buen chiste|me has hecho reir|ja ja|ja ja ja|que bueno)\b/, a: [
+      'Gracias, el público es lo mejor.',
+      'Me esfuerzo. A veces sale bien.',
+      'Anotado: tienes buen gusto para el humor.']
+  },
+  {
+    k: 'hora', re: /\b(que hora es|que dia es|dia de hoy|hoy es)\b/, a: [
+      'No tengo reloj. Pero siempre es buena hora para un vermú.',
+      'Fíjate en el móvil, que el bot no sabe de horas.',
+      'Hora de comer, salvo que ya hayas comido. Entonces hora de postre.']
+  },
+  {
+    k: 'dinero', re: /\b(dinero|pasta|pagar|barato|caro|gratis|precio|euros|cobrar|sueldo)\b/, a: [
+      'Del dinero mejor ni hablamos. Cobro en vermú.',
+      'En esta web todo es gratis, salvo mi paciencia.',
+      'Eso de pagar es peor que fregar.']
+  },
+  {
+    k: 'clima', re: /\b(que tiempo hace|calor|frio|lluvia|llueve|sol|nieve|viento)\b/, a: [
+      'Cuando hace calor, la cocina es un horno de verdad.',
+      'Con frío, caldo. Con calor, gazpacho. Es ley.',
+      'No tengo ni idea del tiempo, pero siempre es buen momento para quejarse.']
+  },
+  {
+    k: 'saludo2', re: /\b(todo bien|como va todo|que tal todo|que tal el dia|que tal la tarde)\b/, a: [
+      'Todo bien, gracias. ¿Y tú?',
+      'Pues aquí, sin quejas. ¿Cómo va tu día?',
+      'Genial. Hoy me han hablado, que es raro.']
+  }
 ];
 
 const FALLBACK = [
@@ -452,47 +572,67 @@ function opina(x) {
 }
 const PRIORITY = [
   { k: 'tu_solo', re: /^\W*((y )?tu|y a ti|y tu que|tu que|y tu\?)\W*$/, self: true },
-  { k: 'soy_bot_prio', re: /\b(eres (un |una )?(bot|robot|ia|maquina|programa|persona|real|humano)|eres una ia|eres ia|chatgpt|eres de verdad|eres sergio|hablo con sergio|eres el verdadero|eres tu sergio)\b/, a: [
-    'Soy Sergio-bot, no el Sergio de verdad. Funciono 100% con reglas y palabras clave en tu navegador, como los chats ELIZA de los años 60. Cero IA y cero API.',
-    'Bot de pies a cabeza, nada de IA. Si quieres hablar con el Sergio de verdad, tendrás que escribirle tú.',
-    'Cero IA, cero servidores: soy un puñado de reglas en JavaScript con mucha cara dura.'], hook: 'bot' },
-  { k: 'sergio_otro_equipo', re: /\bsergio (es|va|hincha) (del|de la|de los|de) (barca|barcelona|atleti|atletico|betis|sevilla|valencia|athletic|real sociedad)\b/, a: [
-    'Qué va: en fútbol, Sergio es del Madrid. De ese otro equipo no.',
-    'Nop, ahí te equivocas: en fútbol Sergio es del Madrid.',
-    'Para nada: en fútbol Sergio es madridista.'], hook: 'futbol' },
+  {
+    k: 'soy_bot_prio', re: /\b(eres (un |una )?(bot|robot|ia|maquina|programa|persona|real|humano)|eres una ia|eres ia|chatgpt|eres de verdad|eres sergio|hablo con sergio|eres el verdadero|eres tu sergio)\b/, a: [
+      'Soy Sergio-bot, no el Sergio de verdad. Funciono 100% con reglas y palabras clave en tu navegador, como los chats ELIZA de los años 60. Cero IA y cero API.',
+      'Bot de pies a cabeza, nada de IA. Si quieres hablar con el Sergio de verdad, tendrás que escribirle tú.',
+      'Cero IA, cero servidores: soy un puñado de reglas en JavaScript con mucha cara dura.'], hook: 'bot'
+  },
+  {
+    k: 'sergio_otro_equipo', re: /\bsergio (es|va|hincha) (del|de la|de los|de) (barca|barcelona|atleti|atletico|betis|sevilla|valencia|athletic|real sociedad)\b/, a: [
+      'Qué va: en fútbol, Sergio es del Madrid. De ese otro equipo no.',
+      'Nop, ahí te equivocas: en fútbol Sergio es del Madrid.',
+      'Para nada: en fútbol Sergio es madridista.'], hook: 'futbol'
+  },
   { k: 'sobre_sergio', re: /\b(que sabes de sergio|cuentame de sergio|hablame de sergio|dime (algo|cosas) de sergio|quien es sergio|como es sergio|que me cuentas de sergio|datos de sergio|sergio como es|cuentame cosas de sergio|que sabes de el)\b/, a: SOBRE_SERGIO, hook: false },
   { k: 'sergio_solo', re: /^\W*sergio\W*$/, a: ['Ese soy yo, o algo parecido. ¿Qué quieres saber de él?', 'Sergio presente, en versión bot. ¿Qué te cuento?', 'Sí, dime. Soy Sergio-bot, y de Sergio sé lo básico: cocina, Cuéllar y vermú.'], hook: false },
   { k: 'majo', re: /\b(es (muy |un poco )?(majo|buen tio|buena gente|guay|crack|simpatico|gracioso|buen chaval|buena persona|un crack|el mejor)|que majo|que bueno es|me cae bien sergio)\b/, a: OPINA_SERGIO, hook: false },
   { k: 'critica_sergio', re: /\b(sergio (es|me parece) (muy |un poco )?(feo|tonto|malo|aburrido|pesado|raro|un pesado)|no me cae bien sergio|sergio no me cae bien)\b/, a: ['Eh, eh, que lo conozco: cocina, aguanta y tiene vermú. Seguro que no es para tanto.', 'Qué dura eres, ¿eh? Yo me abstengo, que soy su bot.', 'Opinión registrada. Aunque a mí me parece buen tío.'], hook: false },
   { k: 'reproche', re: /\b((pa|para) que (me )?(preguntas|dices|hablas)|no sabes (seguir|hablar|contestar|responder)|no (me )?(sigues|entiendes|contestas|respondes)|no (sigue|entiende|contesta|responde)|eres (muy )?(flojo|malo|cutre|tonto|inutil|aburrido|simple|lento)|que (mal|flojo|cutre|malo)|respuestas (raras|malas|absurdas)|no tiene sentido|no tiene gracia|dices tonterias|respondes (mal|raro)|solo (me )?preguntas|no sabes nada|no vales|vaya mierda|me aburres)\b/, a: REPROCHE, hook: false },
   { k: 'te_gusta', re: /\b(?:te (?:gusta|va|mola|flipa|encanta)(?:n)?|te van|te gustan|te va a ti|te mola a ti|eres de) (.+)/, fn: (caps) => opina(caps[0] || '') },
-  { k: 'q_sobre_bot', re: /\b(cual es tu (plato|comida|juego|musica|deporte|color|equipo) (favorit[oa])|que es lo que mas te gusta|que te gusta hacer|que sueles hacer|que haces (en tu tiempo libre|los findes))\b/, a: [
-    'Mi plato favorito es el que sale bien a la primera. Pasa menos de lo que me gustaría.',
-    'Lo que más me gusta: cocinar, una partida y un vermú, en ese orden o al revés.',
-    'En mi tiempo libre juego, quedo y tomo algo. Plan sencillo, resultado excelente.'] },
-  { k: 'q_cocinas', re: /\b(que cocinas|que sabes cocinar|que sabes hacer de comer|cocinas bien|sabes cocinar|que cocinas mejor|que te sale mejor)\b/, a: [
-    'Cocino de todo un poco, lo que se aprende en el ciclo: fuego, paciencia y que no se queme nada.',
-    'Mi punto fuerte es hacerlo con ganas. El resultado, a veces, acompaña.',
-    'Cocina de producto y sin prisas, aunque en el servicio las prisas mandan.'], hook: 'cocina' },
-  { k: 'q_donde_trabaja', re: /\b(donde trabajas|en que trabajas|de que trabajas|a que te dedicas|que haces de trabajo)\b/, a: [
-    'Ahora mismo, estudiando Cocina y Gastronomía.',
-    'De trabajo, de momento nada que contar: estoy en plan estudiante.'], hook: 'trabajo' },
-  { k: 'q_estudios', re: /\b(que estudiaste|que has estudiado|que estudias|donde estudiaste|que estudia sergio|que estudio sergio|que ha estudiado sergio)\b/, a: [
-    'Estudia Cocina y Gastronomía. Mucho fogón y poco sueño.',
-    'Cocina y Gastronomía. Lo suyo es práctico.'], hook: 'estudios' },
-  { k: 'q_donde_vive_sergio', re: /\b(donde vive sergio|de donde es sergio|donde nacio sergio|de que pueblo es sergio)\b/, a: [
-    'Sergio es de Cuéllar, en Segovia. Cuellarano de toda la vida.',
-    'De Cuéllar (Segovia), tierra de pinares y buen asado.'], hook: 'cuellar' },
-  { k: 'q_hermanos', re: /\b(tienes (hermanos|hermana|hermano|mascota|perro|gato|coche|moto|hijos|familia)|vives (solo|con))\b/, a: [
-    'De eso no tengo datos, soy un bot. Mi familia es un archivo .js y mi mascota, un bug.',
-    'Mi vida personal es un repositorio de GitHub. Poca cosa que contar.',
-    'Esa pregunta es de las que mejor se responden en persona. Yo solo soy el bot.'] },
-  { k: 'a_que_juegas', re: /\b(a que juegas|que juegos te gustan|a que sueles jugar|con que juegas)\b/, a: [
-    'A lo que caiga: una partida rápida, sin pretensiones. Y en esta web, a perder al ajedrez.',
-    'Juego de todo un poco. No tengo uno fijo, que me canso.'], hook: 'videojuegos' },
-  { k: 'q_vermu_cuando', re: /\b(cuando (tomamos|quedamos|nos tomamos)|vamos de vermu|te invito a un vermu|te invito)\b/, a: [
-    'Hecho. Cuando quieras, y que pague el que pierda al tres en raya. O sea, tú.',
-    'Aceptado. Yo pongo la conversación, tú las aceitunas.'], hook: 'vermu' },
+  {
+    k: 'q_sobre_bot', re: /\b(cual es tu (plato|comida|juego|musica|deporte|color|equipo) (favorit[oa])|que es lo que mas te gusta|que te gusta hacer|que sueles hacer|que haces (en tu tiempo libre|los findes))\b/, a: [
+      'Mi plato favorito es el que sale bien a la primera. Pasa menos de lo que me gustaría.',
+      'Lo que más me gusta: cocinar, una partida y un vermú, en ese orden o al revés.',
+      'En mi tiempo libre juego, quedo y tomo algo. Plan sencillo, resultado excelente.']
+  },
+  {
+    k: 'q_cocinas', re: /\b(que cocinas|que sabes cocinar|que sabes hacer de comer|cocinas bien|sabes cocinar|que cocinas mejor|que te sale mejor)\b/, a: [
+      'Cocino de todo un poco, lo que se aprende en el ciclo: fuego, paciencia y que no se queme nada.',
+      'Mi punto fuerte es hacerlo con ganas. El resultado, a veces, acompaña.',
+      'Cocina de producto y sin prisas, aunque en el servicio las prisas mandan.'], hook: 'cocina'
+  },
+  {
+    k: 'q_donde_trabaja', re: /\b(donde trabajas|en que trabajas|de que trabajas|a que te dedicas|que haces de trabajo)\b/, a: [
+      'Ahora mismo, estudiando Cocina y Gastronomía.',
+      'De trabajo, de momento nada que contar: estoy en plan estudiante.'], hook: 'trabajo'
+  },
+  {
+    k: 'q_estudios', re: /\b(que estudiaste|que has estudiado|que estudias|donde estudiaste|que estudia sergio|que estudio sergio|que ha estudiado sergio)\b/, a: [
+      'Estudia Cocina y Gastronomía. Mucho fogón y poco sueño.',
+      'Cocina y Gastronomía. Lo suyo es práctico.'], hook: 'estudios'
+  },
+  {
+    k: 'q_donde_vive_sergio', re: /\b(donde vive sergio|de donde es sergio|donde nacio sergio|de que pueblo es sergio)\b/, a: [
+      'Sergio es de Cuéllar, en Segovia. Cuellarano de toda la vida.',
+      'De Cuéllar (Segovia), tierra de pinares y buen asado.'], hook: 'cuellar'
+  },
+  {
+    k: 'q_hermanos', re: /\b(tienes (hermanos|hermana|hermano|mascota|perro|gato|coche|moto|hijos|familia)|vives (solo|con))\b/, a: [
+      'De eso no tengo datos, soy un bot. Mi familia es un archivo .js y mi mascota, un bug.',
+      'Mi vida personal es un repositorio de GitHub. Poca cosa que contar.',
+      'Esa pregunta es de las que mejor se responden en persona. Yo solo soy el bot.']
+  },
+  {
+    k: 'a_que_juegas', re: /\b(a que juegas|que juegos te gustan|a que sueles jugar|con que juegas)\b/, a: [
+      'A lo que caiga: una partida rápida, sin pretensiones. Y en esta web, a perder al ajedrez.',
+      'Juego de todo un poco. No tengo uno fijo, que me canso.'], hook: 'videojuegos'
+  },
+  {
+    k: 'q_vermu_cuando', re: /\b(cuando (tomamos|quedamos|nos tomamos)|vamos de vermu|te invito a un vermu|te invito)\b/, a: [
+      'Hecho. Cuando quieras, y que pague el que pierda al tres en raya. O sea, tú.',
+      'Aceptado. Yo pongo la conversación, tú las aceitunas.'], hook: 'vermu'
+  },
   { k: 'yo_hago', re: /\byo (?:hago|cocino|preparo|como|bebo|tomo|juego a|juego|me pido|pido|suelo hacer|suelo comer|suelo tomar) (.+)/, fn: (caps) => ['Mira qué bien, $1. Eso tiene buena pinta.', 'Anda, $1. Yo lo probaría, pero soy un bot y no tengo boca.', 'Con $1 no te equivocas.', '$1, eh. Buena elección, me gusta cómo suena.', 'Eso de $1 lo tengo apuntado como plan.'], plain: true },
   { k: 'poco_mucho', re: /^\W*(yo )?(poco|mucho|bastante|regular|nada|algo|a veces|de vez en cuando|casi nada|un poco|no mucho|bien|mal|normal|asi asi)\W*(y tu|tu)?\W*$/, short: true }
 ];
@@ -589,9 +729,9 @@ const AMIGO_OP = {
   pedro: ['Pedro, que si fuese mujer sería un quesito. Lo dice la gente, yo solo lo repito.', 'De Pedro dicen que, si fuese mujer, sería un quesito. Yo me limito a pasar el mensaje.'],
   yeray: ['Yeray es el que va diciendo cosas del PP. Cada uno con sus aficiones.', 'Yeray, el de las cosas del PP. Nunca se queda sin tema.'],
   nicolas: ['Hay dos Nicolás: "el rallado", que anda por Burgos, y "Tesla", que mide 4 metros y fuma más que un camionero. ¿De cuál quieres opinión?'],
-  abel: ['De Abel prefiero no opinar, que luego se entera.', 'Abel es un amigo de Sergio. De ahí no paso, que luego se entera.'],
-  pablo: ['De Pablo prefiero no opinar, que luego se entera.', 'Pablo es un amigo de Sergio. Más no digo, que luego se entera.'],
-  vasil: ['De Vasil prefiero no opinar, que luego se entera.', 'Vasil es un amigo de Sergio. Más no digo, que luego se entera.']
+  abel: ['De Abel prefiero no opinar, que a veces esta con la hermana de ibai y cuando no lo esta, se va con con una moza por dia.', 'Abel es un amigo de Sergio. De ahí no paso, que luego se entera (lo de la hermana de ibai y ser un putero).'],
+  pablo: ['De Pablo lo unico que puedo decir es que le queda poco mas de un año para que lo suyo se empieze a consider delito.', 'Pablo es un amigo de Sergio. Más no digo, que luego se entera.'],
+  vasil: ['Aaaaah vasil ese que se lio con Uxue, uf pobrecito.', 'Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue.']
 };
 const AMIGO_RE = /\b(?:(?:el )?rallado|tesla|david|dani|jose|jairo|pedro|yeray|abel|pablo|vasil|nicolas)\b/g;
 
@@ -762,7 +902,8 @@ export function createBot() {
       if (/\b(piedra papel (?:o )?tijera|jugamos a piedra)\b/.test(norm)) {
         return finish('¡Hecho! Escribe "piedra", "papel" o "tijera" y jugamos.');
       }
-      { const mrps = norm.match(/^\W*(piedra|papel|tijeras?)\W*$/);
+      {
+        const mrps = norm.match(/^\W*(piedra|papel|tijeras?)\W*$/);
         if (mrps) {
           const u = mrps[1].startsWith('tijera') ? 'tijera' : mrps[1];
           const opts = ['piedra', 'papel', 'tijera'];
@@ -771,7 +912,8 @@ export function createBot() {
           const win = (u === 'piedra' && b === 'tijera') || (u === 'papel' && b === 'piedra') || (u === 'tijera' && b === 'papel');
           if (win) rps.u++; else rps.b++;
           return finish(`Yo saqué ${b}: ${win ? 'ganas tú' : 'gano yo'}. Marcador: Tú ${rps.u} - ${rps.b} Bot.`);
-        } }
+        }
+      }
 
       // Saludo compuesto ("hola, ¿cómo se hace la tortilla?"): atiende el mensaje real y saluda
       if (!seenGreet && !seenY && !fuzzy) {
@@ -788,14 +930,16 @@ export function createBot() {
       }
 
       // Dirección exacta de Sergio: solo ante preguntas explícitas (dirección exacta, calle, número)
-      { const nA = norm.replace(/[¿?¡!]/g, ' ');
+      {
+        const nA = norm.replace(/[¿?¡!]/g, ' ');
         const calle = /\b(direccion|calle|domicilio)\b/.test(nA) && /\b(sergio|vive|vives|viven|esta|es|cual|cuál|dime|dame|pasame|sabes|tienes|tiene|exacta|exacto)\b/.test(nA) && !/\b(correo|email|mail|ip|web|pagina|url|enlace|link|instagram|twitter|github|telefono|movil|whatsapp)\b/.test(nA) && !/\bmi (direccion|calle|casa|domicilio)\b/.test(nA) && !/\b(tu|vuestra) (direccion|calle)\b/.test(nA);
         const numero = (addrPrev && /^\W*(?:y )?(?:el |en que |que |cual es el |cual es su )?(?:numero|portal|n[uú]mero)\b.{0,25}$/.test(nA)) || /\b(?:en que numero|que numero|numero de (?:la )?(?:calle|casa|portal)|numero de su (?:casa|calle)|numero exacto)\b.*\b(sergio|vive|calle|casa|direccion)\b|\b(sergio|vive|calle|direccion)\b.*\b(?:en que numero|que numero|numero exacto|numero de (?:la )?(?:calle|casa|portal))\b/.test(nA);
         if (numero && (calle || addrPrev || /\bsergio\b|\bvive\b/.test(nA))) { addrAsked = true; return finish(pick('addr_n', ['Calle Hirijuelas, número 2.', 'El número 2, en la calle Hirijuelas.', 'Número 2, calle Hirijuelas.'])); }
         if (calle && /\bsergio\b|\bvive\b|\bsu\b|\bexact/.test(nA)) { addrAsked = true; return finish(pick('addr', ['Calle Hirijuelas.', 'Vive en la calle Hirijuelas.', 'La calle es calle Hirijuelas.'])); }
       }
       // Grupo de amigos de Sergio (humor, pedido por Daniel): lista solo de nombres; opinión de uno concreto bajo petición
-      { const nA = norm.replace(/[¿?¡!]/g, ' ');
+      {
+        const nA = norm.replace(/[¿?¡!]/g, ' ');
         const names = [...new Set((nA.match(AMIGO_RE) || []).map(x => /rallado/.test(x) ? 'rallado' : x))];
         const askOp = /\b(opinion|opinas|piensas|te parece|que tal es|que tal|como es|que sabes|que me cuentas|que me dices|hablame|cuentame|quien es|dime algo|que opinas)\b/.test(nA);
         const ctxF = friendsCtx || /\b(sergio|amigo|amigos|colega|colegas|panda|grupo)\b/.test(nA);
@@ -847,10 +991,12 @@ export function createBot() {
         if (REACT_EMP.test(norm)) { negRun = 0; return finish(pick('empack', EMPACK) + ' ' + hk()); }
         if (REACT_NEU.test(norm)) { negRun = 0; return finish(pick('ack', ACK) + ' ' + hk()); }
       }
-      { const mY = norm.match(/^\W*(?:y|y que|y entonces|y si|pues) (?:de |del |con |en |sobre |respecto a |a )?([a-zñ ]{3,24})\W*$/);
+      {
+        const mY = norm.match(/^\W*(?:y|y que|y entonces|y si|pues) (?:de |del |con |en |sobre |respecto a |a )?([a-zñ ]{3,24})\W*$/);
         if (mY && !/^(tu|tu que|que tal|eso|como)\b/.test(mY[1]) && mY[1].split(' ').length <= 3 && !seenY) {
           seenY = true; try { const r2 = this.reply('hablame de ' + mY[1]); seenY = false; return r2; } catch (e) { seenY = false; }
-        } }
+        }
+      }
       if (/\?\s*$/.test(lastAnswer) && norm.split(/\s+/).length <= 6) {
         const YES = /^\W*(si+|sip|claro|vale|ok|aja|por supuesto|obvio|pues si|mucho|bastante|a veces|siempre|a menudo|cada dia|de vez en cuando|alguna vez|bueno si|si,? (?:si|claro|mucho|bastante|un poco|por supuesto|a veces)|claro que si|pues claro|claro claro|un poco)\W*$/;
         const NOR = /^\W*(no+|nop|nope|nah|ninguna?|ninguno|nada|ni uno|ni una|para nada|nunca|jamas|tampoco|no tengo|no mucho|no me gusta( nada| eso)?|no se|ni idea|no lo se|que va|casi nunca|pues no|pues nada)\W*$|^\W*no (juego|veo|hago|tengo|suelo|bebo|como|cocino|fumo|salgo|leo|practico|escucho|bailo|me interesa|me llama|me apetece|conozco|he)\b.{0,25}$/;
@@ -996,8 +1142,10 @@ export function createBot() {
       // Antes de caer en respuesta genérica, intenta corregir erratas de 1 letra
       if (!fuzzy) { const fx = fixTypos(norm); if (fx !== norm) { fuzzy = true; try { const r3 = this.reply(fx); fuzzy = false; return r3; } catch (e) { fuzzy = false; } } }
       // sin regla: intenta entender la frase (reflejo estilo ELIZA) antes de recurrir al hilo o a un fallback
-      { const an2 = analyze(text);
-        if (an2) { const u2 = respond(an2, pick); if (u2 && u2.text) { uctx = { topic: u2.topic, stance: u2.stance, self: u2.self }; lastKey = ''; return finish(u2.text, true); } } }
+      {
+        const an2 = analyze(text);
+        if (an2) { const u2 = respond(an2, pick); if (u2 && u2.text) { uctx = { topic: u2.topic, stance: u2.stance, self: u2.self }; lastKey = ''; return finish(u2.text, true); } }
+      }
       if (uprev && norm.split(/\s+/).length >= 2 && norm.split(/\s+/).length <= 14 && !/\?/.test(text)) {
         const u3 = statementReply(text, pick);
         if (u3 && u3.text) { uctx = { topic: uprev.topic, stance: uprev.stance, self: null }; return finish(u3.text, true); }
