@@ -44,7 +44,7 @@ export const FOLLOW = {
 };
 /* Cuando responden que no / ninguna: acepta sin insistir y cambia de tema con una pregunta nueva */
 export const NEGACK = ['Vale, tampoco pasa nada.', 'Sin problema, cada uno a lo suyo.', 'Entendido. No hay que obligarse.', 'Vale, sin drama.', 'Anotado. Cambiamos de aires.', 'Pues nada, a otra cosa.'];
-export const YESACK = ['Ahí estamos de acuerdo.', 'Eso me gusta oír.', 'Buena señal.', 'Perfecto.', 'Vaya, qué bien.', 'Mola.'];
+export const YESACK = ['Ahí estamos de acuerdo, me gusta cómo piensas.', 'Eso me gusta oír, muy buena señal.', 'Vaya, qué bien, así da gusto.', 'Genial, coincidimos bastante en eso.', 'Qué bien suena eso.', 'Totalmente, me apunto a esa idea.'];
 export const MAYBEACK = ['Normal, depende del día.', 'Tiene sentido, no todo es blanco o negro.', 'Ya, ya. Es difícil decirlo.', 'Entiendo, a veces ni uno lo tiene claro.'];
 export const FALLBACK_Q = [
   'Buena pregunta, pero no tengo respuesta preparada. Pregúntame de Sergio, cocina, vermú, videojuegos, fútbol o planes.',
@@ -148,7 +148,7 @@ export const EXTRA2 = [
     'Colchonero, qué cosa. Sergio es del Madrid, así que el bot hace de árbitro. Pero sin VAR.',
     'Un atlético de los de aguantar y sufrir. Respeto, pero Sergio es del Madrid y no se cambia.',
     'Derbi madrileño en la web: tú del Atleti y Sergio del Madrid. Que gane el mejor, que ya sabes quién es.'], 'futbol'),
-  T('madrid', /\b(real madrid|madridista|merengue|merengues|bernabeu|hala madrid|vinicius|bellingham|mbappe|modric|kroos|benzema|courtois|carvajal|rodrygo|ancelotti|champions del madrid)\b/, [
+  T('madrid', /\b(real madrid|soy del madrid|del madrid|madridista|merengue|merengues|bernabeu|hala madrid|vinicius|bellingham|mbappe|modric|kroos|benzema|courtois|carvajal|rodrygo|ancelotti|champions del madrid)\b/, [
     'Hala Madrid. En fútbol, Sergio también es del Madrid, así que tenéis algo en común.',
     'Ahí coincidimos con Sergio, que es del Madrid en fútbol. ¡Hala Madrid!',
     'Del Madrid, buen bando. Sergio también, así que ya sois dos.',
@@ -169,10 +169,10 @@ export const EXTRA2 = [
     'Mi equipo es el de las reglas. Y tú, ¿de quién eres?'], 'futbol'),
   T('futbol_general', /\b(futbol|futbolero|partido de futbol|liga|la liga|champions|copa del rey|mundial|eurocopa|seleccion|la roja|gol|golazo|penalti|penalty|fuera de juego|var|arbitro|delantero|portero|defensa|centrocampista|entrenador|estadio|derbi|clasico|fichaje|fichajes|ultras|hinchada|aficion|pichichi|balon de oro)\b/, [
     'Fútbol: el deporte que más gente sabe de entrenar desde el sofá. Sergio, en fútbol, es del Madrid.',
-    'El fútbol da para todo: alegrías, enfados y discusiones eternas. ¿Tú vas con alguien?',
-    'Un buen partido con colegas y algo para picar es el plan perfecto.',
+    'El fútbol da para todo: alegrías, enfados y discusiones eternas. Sergio es del Madrid en fútbol.',
+    'Un buen partido de fútbol con colegas es planazo asegurado. Y si te animas, en esta web tienes el minijuego de penaltis.',
     'El árbitro siempre tiene la culpa. Es la ley no escrita del fútbol.',
-    'Si sale el VAR, ya sabemos: media hora más y la mitad enfadada.'], 'futbol'),
+    'Si sale el VAR, ya sabemos: media hora más de suspense y la mitad del estadio enfadada.'], 'futbol'),
   T('messi_cr7', /\b(messi|cristiano|cr7|ronaldo|maradona|pele|neymar|haaland|zidane|iniesta|xavi hernandez|casillas|ramos|raul|griezmann|morata|lamine yamal)\b/, [
     'Grandes del fútbol. El debate sobre quién es el mejor no se acaba nunca.',
     'Crack total. Eso sí, Sergio es del Madrid, así que cada uno con lo suyo.',

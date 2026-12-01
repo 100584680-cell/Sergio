@@ -92,7 +92,7 @@ const REC5 = [
 
 const T = (k, re, a, h) => ({ k, re, a, h });
 
-export const EXTRA5 = REC5.map(([dish, ans], i) => ({
+export const RECIPES5 = REC5.map(([dish, ans], i) => ({
   k: 'rec5_' + i,
   re: new RegExp('\\b' + ASK5 + '\\b.*\\b(?:' + dish + ')\\b'),
   a: [ans],
@@ -102,31 +102,36 @@ export const EXTRA5 = REC5.map(([dish, ans], i) => ({
   T('que_ceno', /\b(que ceno|que cenar|que como hoy|que cocinar hoy|no se que cenar|no se que comer|no se que cocinar|idea para cenar|ideas para cenar|dame una cena|sugiereme una cena|que hago de cenar|que hago de comer)\b/, ['$CENA']),
   T('bola8', /\b(bola 8|bola ocho|bola magica|magic 8|oraculo|dime si o no|deberia hacer|me ira bien)\b/, ['$BOLA8']),
   T('conversor', /(\d+(?:[.,]\d+)?)\s*(?:grados\s+|º\s*|°\s*)?(tazas?|cucharadas?|cucharaditas?|kg|kilos?|g|gramos?|lb|libras?|oz|onzas?|l|litros?|ml|km|kilometros?|millas?|m|metros?|cm|pulgadas?|c|celsius|centigrados|f|fahrenheit)\s*(?:a|en|son en|cuantos son en)\s*(?:grados\s+|º\s*|°\s*)?(tazas?|cucharadas?|cucharaditas?|kg|kilos?|g|gramos?|lb|libras?|oz|onzas?|l|litros?|ml|km|kilometros?|millas?|m|metros?|cm|pulgadas?|c|celsius|centigrados|f|fahrenheit)\b/, ['$CONV']),
+  T('ayuda_comandos', /\b(que juegos tienes en el chat|minijuegos del chat|trucos del bot|comandos|que puedo hacer (?:aqui|en este chat|contigo)|que puedes hacer (?:aqui|en este chat)|sorpresas|easter egg|huevo de pascua)\b/, [
+    'En este chat puedes: jugar a piedra, papel o tijera; jugar a adivinar un número del 1 al 20; pedirme un trivial; preguntarme qué cenar; convertir medidas de cocina (ej. "200 celsius a fahrenheit" o "2 tazas a ml"); hacer cuentas, tirar un dado o pedir recetas.'], 'bot')
+]);
+
+export const EXTRA5 = [
 
   /* ---------- Anime, manga y cultura friki ---------- */
-  T('anime', /\b(anime|manga|otaku|one piece|dragon ball|naruto|bleach|attack on titan|shingeki|jujutsu|kaisen|demon slayer|kimetsu|death note|fullmetal|chainsaw man|my hero|ghibli|miyazaki|evangelion|hunter x hunter|jojo|berserk|doraemon|shin chan|oliver y benji)\b/, [
+  T('anime', /\b(otaku|bleach|attack on titan|shingeki|jujutsu|kaisen|demon slayer|kimetsu|death note|fullmetal|chainsaw man|my hero|ghibli|miyazaki|evangelion|hunter x hunter|jojo|berserk|doraemon|shin chan|oliver y benji)\b/, [
     'El anime tiene historias brutales. Y algunas escenas de comida en Ghibli dan más hambre que un restaurante.',
     'Buen mundo el del anime. Empiezas un capítulo antes de dormir y te dan las tres de la mañana.',
     'One Piece dura más que una carrera universitaria, pero quien entra ya no sale.',
     'Manga y anime son un vicio sano. Lo difícil es elegir el siguiente cuando terminas uno bueno.'], 'anime'),
-  T('pokemon', /\b(pokemon|pikachu|charizard|pokedex|entrenador pokemon|digimon|yugioh)\b/, [
+  T('pokemon', /\b(pikachu|charizard|pokedex|entrenador pokemon|digimon|yugioh)\b/, [
     'Pokémon es patrimonio de la humanidad. La decisión más dura de la infancia siempre fue elegir el inicial.',
     'Fuego, agua o planta: dime cuál eliges y te digo quién eres.',
     'Da igual los años que pasen, una partida de Pokémon siempre entra bien.'], 'juego'),
 
   /* ---------- Videojuegos concretos ---------- */
-  T('juegos_concretos', /\b(zelda|super mario|mario kart|mario bros|gta|grand theft auto|elden ring|dark souls|valorant|counter strike|csgo|cs2|call of duty|cod|warzone|ea fc|fc24|fc25|brawl stars|clash royale|clash of clans|roblox|hollow knight|stardew valley|rocket league|among us|balatro|cyberpunk|red dead|the witcher|skyrim|god of war|the last of us|overwatch|apex|fall guys|animal crossing|tetris)\b/, [
+  T('juegos_concretos', /\b(super mario|mario kart|mario bros|grand theft auto|dark souls|counter strike|cs2|fc24|fc25|brawl stars|clash royale|clash of clans|hollow knight|stardew valley|balatro|cyberpunk|red dead|the witcher|skyrim|god of war|the last of us|fall guys|animal crossing|tetris)\b/, [
     'Juegazo. De esos que dices "una partida corta" y de repente ha amanecido.',
     'Ahí hay horas y horas de vicio. Y seguro que más de un enfado con el mando.',
     'Muy buena elección. Cada juego de esos tiene su propia comunidad y sus propias manías.',
     'Si te engancha ese, ya tienes plan para cualquier tarde de lluvia.'], 'juego'),
 
   /* ---------- Cine, series y plataformas ---------- */
-  T('plataformas_cine', /\b(netflix|hbo|max|prime video|amazon prime|disney plus|filmin|movistar plus|apple tv|crunchyroll|palomitas|spoiler|spoilers|estreno|taquilla|oscar|oscars|goya|goyas|director de cine)\b/, [
+  T('plataformas_cine', /\b(peli|pelis|disney plus|filmin|movistar plus|apple tv|crunchyroll|oscars|goya|goyas|director de cine)\b/, [
     'Lo más difícil de ver una serie en plataformas es pasar media hora eligiendo y acabar viendo la misma de siempre.',
     'Regla de oro de la convivencia: los spoilers sin avisar deberían estar multados.',
     'Una buena peli en el cine con palomitas tiene su magia, aunque en casa puedas pausar para ir a la nevera.'], 'cine'),
-  T('sagas_cine', /\b(star wars|guerra de las galaxias|marvel|vengadores|spiderman|batman|harry potter|hogwarts|senor de los anillos|el hobbit|juego de tronos|breaking bad|better call saul|la casa de papel|stranger things|the office|friends|como conoci a vuestra madre|los simpson|simpsons|futurama|rick y morty|peaky blinders|the bear)\b/, [
+  T('sagas_cine', /\b(guerra de las galaxias|vengadores|spiderman|batman|harry potter|hogwarts|senor de los anillos|el hobbit|better call saul|the office|friends|como conoci a vuestra madre|los simpson|simpsons|futurama|rick y morty|peaky blinders)\b/, [
     'Clasicazo absoluto. De esos que todo el mundo ha visto o tiene en la lista eterna.',
     'Si hablamos de The Bear, cualquier persona de cocina siente el estrés solo con el primer capítulo.',
     'Esas sagas unen generaciones. Y dan para debates de sobremesa de dos horas.',
@@ -137,48 +142,48 @@ export const EXTRA5 = REC5.map(([dish, ans], i) => ({
     'Regla clásica: blancos y frescos con pescado y marisco; tintos con carnes y guisos. Aunque la mejor regla es beber lo que te guste.',
     'Un buen maridaje suma, no tapa el plato. Y para el aperitivo, un vermú bien frío nunca falla.',
     'Con comida especiada o picante suelen ir genial las cervezas ligeras o blancos aromáticos.'], 'cocina'),
-  T('cafe_esp', /\b(espresso|expreso|capuchino|cappuccino|latte|flat white|cold brew|matcha|te matcha|cafe de especialidad|molinillo|barista|descafeinado|carajillo|bombon)\b/, [
+  T('cafe_esp', /\b(cappuccino|latte|flat white|cold brew|te matcha|cafe de especialidad|molinillo|barista|carajillo|bombon)\b/, [
     'El café de especialidad es un camino sin vuelta atrás: cuando pruebas uno bueno recién molido, cuesta volver.',
     'Un buen espresso con crema tiene su ciencia: molienda, presión y agua. Casi como cocinar.',
     'El matcha o te encanta o te sabe a césped. No hay término medio.',
     'El café de sobremesa es el que alarga las mejores conversaciones.'], 'cafe'),
-  T('chocolate_dulce', /\b(chocolate|chocolatina|churros|porras|helado|helados|horchata|granizado|gofre|crepe|donuts|palmera de chocolate|croissant|cruasan|magdalena|galletas|nutella|nocilla)\b/, [
+  T('chocolate_dulce', /\b(chocolatina|churros|porras|helados|horchata|granizado|donuts|palmera de chocolate|croissant|cruasan|magdalena|nocilla)\b/, [
     'Unos churros recién hechos con chocolate caliente arreglan cualquier mañana de invierno.',
     'El chocolate negro al 70% o más es otra liga. Aunque el dulce de toda la vida también tiene su hueco.',
     'En verano, una horchata bien fría o un buen helado artesanal son mano de santo.',
     'Soy un bot sin paladar, pero si pudiera probar algo, empezaría por un buen dulce casero.'], 'comida'),
-  T('desayuno_esp', /\b(tostada con tomate|pan con tomate|pa amb tomaquet|pincho de tortilla|bocadillo|bocata|calamares en bocadillo|zumo de naranja|colacao|nesquik)\b/, [
+  T('desayuno_esp', /\b(tostada con tomate|pa amb tomaquet|pincho de tortilla|calamares en bocadillo|zumo de naranja|colacao|nesquik)\b/, [
     'Tostada de buen pan con tomate rallado, aceite de oliva y sal: el desayuno campeón de España.',
     'El eterno debate: ¿ColaCao con grumitos o Nesquik? Yo no me mojo, que luego hay guerra.',
     'Un pincho de tortilla a media mañana te da energía para medio día.',
     'Un buen bocadillo bien hecho compite con muchos platos de carta.'], 'comida'),
 
   /* ---------- Vida cotidiana ---------- */
-  T('carnet', /\b(autoescuela|carnet de conducir|carne de conducir|examen practico|examen teorico|sacarme el carnet|me saque el carnet|aparcar|rotonda|rotondas|multa|radar|dgt|gasolina|gasolinera|itv)\b/, [
+  T('carnet', /\b(carnet de conducir|carne de conducir|examen practico|examen teorico|sacarme el carnet|me saque el carnet|rotonda|rotondas|multa|radar|dgt|gasolinera|itv)\b/, [
     'Las rotondas en España son un misterio que ni la DGT termina de resolver.',
     'El práctico del coche es mitad conducir y mitad controlar los nervios. Ánimo si estás en ello.',
     'Aparcar a la primera cuando te está mirando gente debería dar puntos extra en el carnet.',
     'Echar gasolina duele cada vez más. Menos mal que yo voy a base de kilobytes.'], 'transporte'),
-  T('transporte', /\b(metro|tren|renfe|ave|cercanias|autobus|bus|parada de bus|bici|bicicleta|patinete|atasco|trafico|blablacar|uber|cabify|taxi)\b/, [
+  T('transporte', /\b(metro|renfe|ave|cercanias|autobus|bus|parada de bus|patinete|trafico|blablacar|uber|cabify|taxi)\b/, [
     'El transporte público con auriculares y buena música es el mejor rato para desconectar.',
     'Los retrasos de tren y los atascos ponen a prueba la paciencia de cualquiera.',
     'Ir en bici o andando cuando hace buen tiempo despeja la cabeza muchísimo.'], 'transporte'),
-  T('gym', /\b(gym|gimnasio|entreno|entrenar|proteina|creatina|press banca|sentadilla|dominadas|agujetas|cardio|running|correr|salir a correr|volumen|definicion|hipertrofia|mancuernas)\b/, [
+  T('gym', /\b(entreno|proteina|creatina|press banca|sentadilla|dominadas|cardio|salir a correr|definicion|hipertrofia|mancuernas)\b/, [
     'La constancia en el gym vale más que matarse un día y no volver en dos semanas.',
     'Las agujetas del día siguiente son el recibo de haber entrenado bien. Sobre todo las de pierna.',
     'Comer bien, descansar y entrenar con técnica: la receta básica que nunca falla.',
     'Salir a correr despeja la mente una barbaridad. Los primeros diez minutos son los peores, luego fluye.'], 'entreno'),
-  T('idiomas_app', /\b(duolingo|aprender ingles|estudiar ingles|b1|b2|c1|cambridge|eoi|vocabulario|pronunciacion|acento|subtitulos|ver en version original)\b/, [
+  T('idiomas_app', /\b(duolingo|aprender ingles|estudiar ingles|b1|b2|c1|cambridge|eoi|vocabulario|pronunciacion|acento|ver en version original)\b/, [
     'Ver series en versión original con subtítulos ayuda muchísimo más de lo que parece.',
     'El búho de Duolingo no perdona una racha rota. Da más miedo que un jefe de cocina en hora punta.',
     'Aprender un idioma es perder la vergüenza a equivocarse hablando. El resto viene con práctica.'], 'estudios'),
-  T('resaca_sueno', /\b(resaca|tengo resaca|despertador|alarma|cinco minutos mas|trasnochar|trasnoche|me acoste tarde|no pegue ojo|desvelado|desvelada)\b/, [
+  T('resaca_sueno', /\b(resaca|tengo resaca|alarma|cinco minutos mas|trasnoche|me acoste tarde|no pegue ojo|desvelada)\b/, [
     'Para la resaca: agua, descanso y algo de comer suave. Los milagros no existen, aunque se vendan.',
     'El botón de "posponer 5 minutos" del despertador es la mayor trampa moderna.',
     'Trasnochar se disfruta a las dos de la mañana y se paga con intereses a las ocho.'], 'salud'),
 
   /* ---------- Logros, filosofía, refranes y absurdos ---------- */
-  T('logros', /\b(he aprobado|aprobe el|me han contratado|consegui el trabajo|he ganado|gane el partido|me saque el|lo he conseguido|lo consegui|me ha salido bien|estoy orgulloso|estoy orgullosa)\b/, [
+  T('logros', /\b(he aprobado|aprobe el|me han contratado|consegui el trabajo|gane el partido|me saque el|lo he conseguido|lo consegui|me ha salido bien|estoy orgulloso|estoy orgullosa)\b/, [
     '¡Enhorabuena! Eso hay que celebrarlo como se merece, mínimo con algo rico de comer.',
     '¡Ole ahí! Qué buena noticia. Todo el esfuerzo acaba dando fruto.',
     '¡Brutal! Me alegro muchísimo. Disfruta el momento, que te lo has ganado.'], 'vida'),
@@ -198,7 +203,5 @@ export const EXTRA5 = REC5.map(([dish, ans], i) => ({
     'Piña en la pizza: el debate que ha roto más amistades que el Monopoly. Cada uno que coma lo que le haga feliz.',
     'Primero fue el huevo, evolutivamente hablando. Y luego alguien lo frió y nació la civilización.',
     'La Tierra es redonda como una buena tortilla de patatas. Sin discusión.',
-    'Los debates absurdos de sobremesa son los mejores. Ahí no pierde nadie.'], 'default'),
-  T('ayuda_comandos', /\b(que juegos tienes en el chat|minijuegos del chat|trucos del bot|comandos|que puedo hacer (?:aqui|en este chat|contigo)|que puedes hacer (?:aqui|en este chat)|sorpresas|easter egg|huevo de pascua)\b/, [
-    'En este chat puedes: jugar a piedra, papel o tijera; jugar a adivinar un número del 1 al 20; pedirme un trivial; preguntarme qué cenar; convertir medidas de cocina (ej. "200 celsius a fahrenheit" o "2 tazas a ml"); hacer cuentas, tirar un dado o pedir recetas.'], 'bot')
-]);
+    'Los debates absurdos de sobremesa son los mejores. Ahí no pierde nadie.'], 'default')
+];

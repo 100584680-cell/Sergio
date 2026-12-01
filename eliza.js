@@ -6,8 +6,8 @@ import { EXTRA, HOOKS2 } from './eliza-temas.js';
 import { EXTRA2, HOOKS3, SELF3, FOLLOW, NEGACK, YESACK, MAYBEACK, FALLBACK_Q, FALLBACK_S } from './eliza-temas2.js';
 import { EXTRA3, HOOKS4, SELF4, FOLLOW2 } from './eliza-temas3.js';
 import { EXTRA4, PRIOR4, POSACK, EMPACK, REACT_POS, REACT_EMP, REACT_NEU } from './eliza-temas4.js';
-import { EXTRA5, HOOKS5, SELF5, FOLLOW5, TRIVIAL_Q, CENAS, BOLA8 } from './eliza-temas5.js';
-const ALLX = [...EXTRA4, ...EXTRA5, ...EXTRA2, ...EXTRA3, ...EXTRA];
+import { EXTRA5, RECIPES5, HOOKS5, SELF5, FOLLOW5, TRIVIAL_Q, CENAS, BOLA8 } from './eliza-temas5.js';
+const ALLX = [...EXTRA4, ...RECIPES5, ...EXTRA2, ...EXTRA3, ...EXTRA, ...EXTRA5];
 
 const strip = (s) => s.replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u').replace(/ç/g, 'c');
 
@@ -41,7 +41,7 @@ const RULES = [
     'Ey. Pasa, siéntate. ¿De qué hablamos?',
     'Buenas, buenas. Aquí el bot, listo para decir cosas con mucha seguridad.',
     '¡Hombre! Pensé que no ibas a escribir. ¿Qué tal todo?'] },
-  { k: 'adios', re: /\b(adios|hasta luego|hasta otra|chao|chau|me voy|nos vemos|buenas noches a todos|me piro|cuidate)\b/, a: [
+  { k: 'adios', re: /\b(adios|hasta luego|hasta otra|chao|chau|me voy(?!\s+a\b)|nos vemos|buenas noches a todos|me piro|cuidate)\b/, a: [
     'Venga, hasta luego. Vuelve cuando quieras.',
     'Un placer. Cuídate y bebe agua.',
     'Nos vemos. Yo aquí sigo, que no tengo otro sitio.',
@@ -291,11 +291,11 @@ const RULES = [
     'No sé, la verdad. Pero lo preguntas con estilo.',
     'Me lo apunto en la lista de cosas que no sé. Es larga.',
     'Mmm. Dime tú primero y luego decido si te la respondo.'] },
-  { k: 'si', re: /^\W*(si|sip|sii|vale|ok|claro|aja|ya|bueno|por supuesto|exacto|eso es|correcto|obvio|pues si|de acuerdo)\W*$/, a: [
-    'Vale. Cuéntame más.',
-    'Perfecto. ¿Y qué más?',
-    'Ya, ya. Sigue.',
-    'Te sigo. Continúa.'] },
+  { k: 'si', re: /^\W*(si+|sip|vale|ok|claro|aja|ya|bueno|por supuesto|exacto|eso es|correcto|obvio|pues si|de acuerdo|si,? claro|claro que si|pues claro)\W*$/, a: [
+    'Genial, vamos por buen camino. Cuéntame un poco más.',
+    'Ahí estamos de acuerdo. ¿Y cómo lo ves tú?',
+    'Perfecto, te sigo el hilo. ¿Qué más me cuentas?',
+    'Me alegra coincidir en eso. Sigue, que te leo.'] },
   { k: 'no', re: /^\W*(no|nop|nope|nah|para nada|negativo|ni de broma|que va)\W*$/, a: [
     '¿No? ¿Y por qué no?',
     'Vale, no. ¿Y entonces?',
@@ -577,10 +577,10 @@ export function createBot() {
     return s;
   };
   const hookFor = (key) => pick('h_' + key, HOOKS[key] || HOOKS.default);
-  const withHook = (ans, key) => ans.trim().endsWith('?') ? ans : ans + ' ' + hookFor(key);
+  const withHook = (ans, key) => ans.includes('?') ? ans : ans + ' ' + hookFor(key);
   const ACK = ['Ya veo.', 'Anda, mira.', 'Vale, vale.', 'Qué bien.', 'Te sigo.', 'Entendido.', 'Mola.'];
-  const NO_HOOK = new Set(['ok_cierre', 'callate', 'adios', 'buenasnoches']);
-  const UTILITY = new Set(['mates', 'porcentaje', 'raiz', 'aleatorio', 'moneda', 'horafecha', 'diafecha', 'elige', 'que_ceno', 'bola8', 'conversor']);
+  const NO_HOOK = new Set(['ok_cierre', 'callate', 'adios', 'buenasnoches', 'otrotema']);
+  const UTILITY = new Set(['mates', 'porcentaje', 'raiz', 'aleatorio', 'moneda', 'horafecha', 'diafecha', 'elige', 'que_ceno', 'bola8', 'conversor', 'secreto', 'sorprendeme', 'adivina']);
   const CATCHALL = new Set(['soy', 'estoy', 'siento', 'necesito', 'quiero', 'nopuedo', 'creo', 'tengo', 'porque', 'gusta', 'odio', 'pregunta']);
   const learnFrom = (text, norm) => {
     let m;

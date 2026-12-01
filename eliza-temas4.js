@@ -1,7 +1,7 @@
 /* Sergio-bot, ampliación 4: correcciones del usuario, veracidad, recetas básicas, reacciones cortas, negación.
    Datos de Sergio: solo los confirmados (18 años, de Cuéllar, estudia Cocina y Gastronomía, vermú, videojuegos, ex baloncesto,
    feminista, ~1,85 m, compresas gratis, del Madrid en fútbol). Nada de trabajo actual. */
-export const POSACK = ['Sí, ¿verdad? Me alegro de que te guste.', 'Pues sí, tiene su gracia.', 'Mola, mola.', 'Me alegra que te parezca así.', 'Eso me gusta oír.'];
+export const POSACK = ['¡Sí, verdad! Me alegra un montón que te guste.', 'Pues sí, tiene muchísima gracia la verdad.', '¡Qué bien que te mole! Da gusto hablar así.', 'Me alegra que te parezca así, vamos en la misma onda.', 'Eso da gusto oírlo, se nota el buen rollo.'];
 export const EMPACK = ['Ya ves, a veces pasa.', 'Qué se le va a hacer. Ánimo.', 'Se pasa, ya verás.', 'Vaya, lo siento. Poco a poco.'];
 export const REACT_POS = /^\W*(que )?(guay|bien|chulo|genial|mola|molon|bueno|bonito|flipante|brutal|top|increible|perfecto|estupendo|excelente|bravo|ole|toma ya|buenisimo|me gusta|que mola|bien hecho|que chulada|chulada|jolines|que maravilla|maravilla)\W*$/;
 export const REACT_EMP = /^\W*(uf+|buf+|buah+|ay+|jo+|jolin|que pena|que mal|que lastima|que rollo|que faena|ostras|que palo|vaya palo|lastima)\W*$/;
