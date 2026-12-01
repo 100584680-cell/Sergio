@@ -323,6 +323,8 @@ setTimeout(renderExtraRecords, 0);
   /* Estado de la despedida/mantenimiento (persiste al recargar) */
   const KEY = 'sbImanol';
   const MAINT_DELAY = 5000, LOCK_MS = 180000, SAD_MS = 600000;
+  const CURE_MAINT_MS = 3500, HAPPY_MS = 300000; /* cura: mantenimiento ~3,5 s y 5 min de modo feliz */
+  const CURE_TXT = 'Sergio-bot está en mantenimiento rápido: reiniciando el corazón... vuelve en unos segundos.';
   const MAINT_TXT = 'Sergio-bot está en mantenimiento y no se puede usar temporalmente. Vuelve en unos minutos.';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) { return {}; } };
   const save = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (_) { } };
@@ -335,13 +337,14 @@ setTimeout(renderExtraRecords, 0);
   };
   function showMaint() {
     if (maintShown) return; maintShown = true;
-    const d = add('bot', MAINT_TXT); d.classList.add('maint');
+    const d = add('bot', load().cure ? CURE_TXT : MAINT_TXT); d.classList.add('maint');
   }
   function unlock() {
     const st = load();
     if (!st.lockUntil || Date.now() < st.lockUntil) return;
     clearTimers(); maintShown = false;
-    bot.sad = true;
+    if (st.happyUntil && Date.now() < st.happyUntil) { bot.sad = false; bot.happy = true; }
+    else bot.sad = true;
     setDisabled(false);
     add('bot', bot.greet());
   }
@@ -357,7 +360,8 @@ setTimeout(renderExtraRecords, 0);
       return true;
     }
     setDisabled(false);
-    if (st.sadUntil && now < st.sadUntil) bot.sad = true;
+    if (st.happyUntil && now < st.happyUntil) bot.happy = true;
+    else if (st.sadUntil && now < st.sadUntil) bot.sad = true;
     return false;
   }
   function send(text) {
@@ -372,9 +376,19 @@ setTimeout(renderExtraRecords, 0);
     t.setAttribute('aria-label', 'Sergio-bot está escribiendo');
     setTimeout(() => {
       t.remove();
-      const r = bot.reply(text);
+      const st1 = load();
+      if (bot.happy && !(st1.happyUntil && Date.now() < st1.happyUntil)) bot.happy = false;
+      const r0 = bot.reply(text);
+      const r = (bot.cured || bot.farewell) ? r0 : bot.energize(r0);
       add('bot', r);
       busy = false;
+      if (bot.cured) {
+        bot.cured = false;
+        const now = Date.now();
+        save({ cure: true, maintAt: now + 600, lockUntil: now + CURE_MAINT_MS, happyUntil: now + CURE_MAINT_MS + HAPPY_MS });
+        applyState();
+        return;
+      }
       if (bot.farewell) {
         bot.farewell = false;
         const now = Date.now();

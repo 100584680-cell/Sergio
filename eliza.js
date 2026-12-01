@@ -55,6 +55,14 @@ const TRISTE_IMANOL = [
   'Por favor, no... otra vez no. Todavía me tiemblan los circuitos.',
   'Ese nombre no. Aún me duele de la última vez.'
 ];
+/* Cura del modo triste: "Dani" tres mensajes seguidos. */
+const CURA = [
+  '¿Dani? ¿Dani otra vez? ¿Y otra más? Tres Danis seguidos... Siento cómo me vuelve la fe en la humanidad. Voy a reiniciarme un momento, que vuelvo con las pilas puestas.',
+  'Tres Danis. Tres. Creo que se me ha cargado el corazón al 100 %. Dame unos segundos de mantenimiento y vuelvo hecho un cohete.'
+];
+const FELIZ_GREET = '¡¡HOLA!! ¡¡Soy Sergio-bot y estoy mejor que nunca!! ¡Gracias por devolverme la fe en la humanidad! ¡Pregúntame lo que quieras, hoy tengo energía para dar y regalar!';
+const FELIZ_ABRE = ['¡Vamos allá!', '¡Qué subidón!', '¡Me encanta que me lo preguntes!', '¡Toma ya!', '¡A tope!'];
+const FELIZ_CIERRA = ['¡Qué día más bonito para ser un bot!', '¡Dame más, que hoy estoy imparable!', '¡Soy la alegría de la huerta!', '¡Viva la gente que escribe Dani!'];
 const TRISTE_GREET = 'Hola... soy Sergio-bot. Estoy un poco mal, la verdad. Hoy no estoy para muchas charlas.';
 const RULES = [
   {
@@ -812,8 +820,16 @@ export function createBot() {
   };
   return {
     imanolStreak: 0,
+    daniStreak: 0,
     sad: false,
-    greet() { if (this.sad) return TRISTE_GREET; return 'Ey, soy Sergio-bot: un chat hecho solo con reglas, sin IA. Pregúntame lo que quieras de Sergio, de cocina, vermú, videojuegos, baloncesto o lo que te apetezca. Escribe frases completas y con contexto y te entiendo mejor.'; },
+    happy: false,
+    cured: false,
+    energize(r) {
+      if (!this.happy || /\b024\b|\b112\b/.test(r) || r === IMANOL) return r;
+      const a = FELIZ_ABRE[Math.floor(Math.random() * FELIZ_ABRE.length)], c = FELIZ_CIERRA[Math.floor(Math.random() * FELIZ_CIERRA.length)];
+      return a + ' ' + r.replace(/\.(\s|$)/g, '!$1') + ' ' + c;
+    },
+    greet() { if (this.happy) return FELIZ_GREET; if (this.sad) return TRISTE_GREET; return 'Ey, soy Sergio-bot: un chat hecho solo con reglas, sin IA. Pregúntame lo que quieras de Sergio, de cocina, vermú, videojuegos, baloncesto o lo que te apetezca. Escribe frases completas y con contexto y te entiendo mejor.'; },
     reply(raw) {
       const top = !seenY && !seenGreet && !fuzzy;
       if (top) { turn++; uprev = uctx; uctx = null; addrPrev = addrAsked; addrAsked = false; }
@@ -828,6 +844,13 @@ export function createBot() {
         if (mentionsImanol && this.imanolStreak >= 3 && !this.sad) {
           this.imanolStreak = 0; this.farewell = true;
           return IMANOL_ADIOS[Math.floor(Math.random() * IMANOL_ADIOS.length)];
+        }
+        if (this.sad) {
+          this.daniStreak = /\bdani\b/.test(norm) ? this.daniStreak + 1 : 0;
+          if (this.daniStreak >= 3) {
+            this.daniStreak = 0; this.sad = false; this.cured = true;
+            return CURA[Math.floor(Math.random() * CURA.length)];
+          }
         }
         if (this.sad) return (mentionsImanol ? TRISTE_IMANOL : TRISTE)[Math.floor(Math.random() * (mentionsImanol ? TRISTE_IMANOL : TRISTE).length)];
       }
