@@ -6,20 +6,29 @@ body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:16px;background:#faf5ff
 h1{font-size:1.3rem;margin:.2em 0}.warn{background:#fff;border:2px solid #7e22ce;border-radius:12px;padding:12px;font-size:.92rem}
 .warn b{color:#6b21a8}.note{font-size:.85rem;color:#5b3f80;margin:8px 0}
 button{font:inherit;padding:.7em 1.1em;border:0;border-radius:999px;background:#7e22ce;color:#fff;min-height:44px;cursor:pointer}
+select{font:inherit;padding:.4em;border-radius:8px;max-width:100%}
 button:disabled{opacity:.5;cursor:default}#log{white-space:pre-wrap;background:#fff;border-radius:12px;padding:10px;margin-top:12px;min-height:120px;font-size:.92rem}
 .row{display:flex;gap:8px;margin-top:12px}input{flex:1;font:inherit;padding:.6em;border-radius:999px;border:1px solid #c9a8ee;min-height:44px;min-width:0}
 progress{width:100%}
 </style></head><body>
 <h1>Sergio-bot con IA (prueba)</h1>
-<div class="warn"><b>Aviso.</b> Prueba aparte del bot de reglas, solo para <b>ordenador</b> con WebGPU (Chrome o Edge recientes). Descarga unos <b>1,2 GB</b> la primera vez (usa wifi) y necesita unos 2 GB de memoria libre. <b>Es un bot, no el Sergio real, y puede equivocarse.</b> Todo corre en tu dispositivo; no se envía nada. Modelo: Qwen2.5 1.5B Instruct (Apache-2.0), alojado en Hugging Face.</div>
+<div class="warn"><b>Aviso.</b> Prueba aparte del bot de reglas, solo para <b>ordenador</b> con WebGPU (Chrome o Edge recientes). Descarga entre 0,5 y 1,5 GB la primera vez según el modelo (usa wifi) y necesita memoria libre de sobra. <b>Es un bot, no el Sergio real, y puede equivocarse.</b> Todo corre en tu dispositivo; no se envía nada. Los modelos se descargan de Hugging Face. Compáralos tú: ninguno es perfecto.</div>
 <p class="note" id="nogpu" hidden>Este navegador no tiene WebGPU, así que esta prueba no funciona aquí. Prueba en un ordenador con Chrome o Edge.</p>
-<p><button id="load">Cargar IA (descarga de unos 1,2 GB)</button></p>
+<p class="note"><label for="mod">Modelo: </label><select id="mod"></select></p>
+<p class="note" id="diag"></p>
+<p><button id="load">Cargar el modelo elegido</button></p>
 <progress id="pg" value="0" max="100" hidden></progress>
 <div id="st" class="note"></div>
 <div class="row"><input id="q" placeholder="Escribe algo..." disabled maxlength="200"><button id="send" disabled>Enviar</button></div>
 <div id="log"></div>
 <script type="module">
-const MODEL='onnx-community/Qwen2.5-1.5B-Instruct';
+const MODELS={
+ q05:{n:'Qwen2.5 0.5B (~0,5 GB, Apache-2.0)',id:'onnx-community/Qwen2.5-0.5B-Instruct',d:['q4f16','q4']},
+ tiny:{n:'TinyLlama 1.1B (~0,7 GB, Apache-2.0, flojo en español)',id:'onnx-community/TinyLlama-1.1B-Chat-v1.0-ONNX',d:['q4f16','q4']},
+ g1:{n:'Gemma 3 1B (~0,8 GB, licencia Gemma)',id:'onnx-community/gemma-3-1b-it-ONNX',d:['q4f16','q4']},
+ q15:{n:'Qwen2.5 1.5B (~1,2 GB, Apache-2.0)',id:'onnx-community/Qwen2.5-1.5B-Instruct',d:['q4f16','q4']},
+ q17:{n:'Qwen3 1.7B, el de "2B" (~1,4 GB, Apache-2.0)',id:'onnx-community/Qwen3-1.7B-ONNX',d:['q4f16','q4'],think:true}
+};
 const SYSTEM=`Eres Sergio-bot, un bot de broma en una web hecha por un amigo de Sergio. No eres el Sergio real ni una persona: si te lo preguntan, di que eres un bot.
 Habla en español de España, informal, amable, en 1 a 3 frases cortas.
 Datos confirmados de Sergio (no hay mas): tiene 18 años; es de Cuéllar; estudia Cocina y Gastronomía; le gustan los videojuegos, el vermú y la gastronomía; jugó al baloncesto en el pasado; es feminista; mide más o menos 1,85 m; es del Real Madrid.
@@ -27,26 +36,34 @@ Reglas: no inventes nada más sobre Sergio. Si te preguntan algo que no está en
 const BLOCK=/\b(trabaj\w*|curr\w*|empleo|sueldo|jefe|novi[oa]s?|pareja|liga\w*|ex|famili\w*|padres|madre|padre|herman\w*|direccion|vive|casa|telefono|movil|whatsapp|numero|correo|email|mail|gmail|instagram|insta|contrase\w*)\b/;
 const strip=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const REFUSAL='De eso no sé nada confirmado y no lo voy a inventar. Si quieres saberlo, pregúntaselo a Sergio. Yo te hablo de lo que sí sé: 18 años, de Cuéllar, estudia Cocina y Gastronomía, videojuegos, vermú, baloncesto y del Madrid.';
-const $=id=>document.getElementById(id);let gen=null,hist=[];
+const $=id=>document.getElementById(id);let gen=null,hist=[],cur=null,F16=false;
+for(const k in MODELS){const o=document.createElement('option');o.value=k;o.textContent=MODELS[k].n;$('mod').appendChild(o)}
+$('mod').value='q15';
 const log=t=>{$('log').textContent+=t+'\n'};
 const hasSergio=t=>/sergio|\bel\b|\bsu\b/.test(strip(t));
 window.__filter={BLOCK,strip,REFUSAL};
-if(!navigator.gpu){$('nogpu').hidden=false;$('load').disabled=true}
+(async()=>{let t='WebGPU: ';if(!navigator.gpu){t+='NO';$('nogpu').hidden=false;$('load').disabled=true}else{try{const ad=await navigator.gpu.requestAdapter();if(!ad){t+='sin adaptador';$('load').disabled=true}else{F16=ad.features.has('shader-f16');t+='sí; shader-f16: '+(F16?'sí':'no (usaré q4)')+'; buffer máx: '+Math.round(ad.limits.maxBufferSize/1e6)+' MB'+(navigator.deviceMemory?'; RAM aprox: '+navigator.deviceMemory+' GB':'')}}catch(e){t+='error '+(e.message||e)}}$('diag').textContent=t})();
 $('load').onclick=async()=>{
-  $('load').disabled=true;$('pg').hidden=false;
+  $('load').disabled=true;$('mod').disabled=true;$('pg').hidden=false;gen=null;hist=[];$('q').disabled=true;$('send').disabled=true;
+  const M=MODELS[$('mod').value];cur=M;const errs=[];
   try{
-    const adapter=await navigator.gpu.requestAdapter();if(!adapter)throw new Error('No hay adaptador WebGPU');
     const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6');
-    const files={},t0=performance.now();
-    gen=await pipeline('text-generation',MODEL,{device:'webgpu',dtype:'q4f16',progress_callback:p=>{if(p.status==='progress'){files[p.file]=[p.loaded,p.total];let l=0,t=0;for(const k in files){l+=files[k][0];t+=files[k][1]}$('pg').value=100*l/t;$('st').textContent=`Descargando ${(l/1e6).toFixed(0)} de ${(t/1e6).toFixed(0)} MB`}}});
-    $('st').textContent=`Listo en ${((performance.now()-t0)/1000).toFixed(0)} s. Escribe tu pregunta.`;$('pg').hidden=true;$('q').disabled=false;$('send').disabled=false;
-  }catch(e){$('st').textContent='No se pudo cargar: '+(e.message||e)+'. Esta prueba solo funciona en ordenadores con WebGPU y memoria suficiente.';$('pg').hidden=true;$('load').disabled=false}
+    const order=F16?M.d:M.d.filter(x=>x!=='q4f16');
+    for(const dtype of order){
+      try{
+        const files={},t0=performance.now();
+        gen=await pipeline('text-generation',M.id,{device:'webgpu',dtype,progress_callback:p=>{if(p.status==='progress'){files[p.file]=[p.loaded,p.total];let l=0,t=0;for(const k in files){l+=files[k][0];t+=files[k][1]}$('pg').value=100*l/t;$('st').textContent=`Descargando ${M.n} (${dtype}): ${(l/1e6).toFixed(0)} de ${(t/1e6).toFixed(0)} MB`}}});
+        $('st').textContent=`Listo (${dtype}) en ${((performance.now()-t0)/1000).toFixed(0)} s. Escribe tu pregunta.`;$('pg').hidden=true;$('q').disabled=false;$('send').disabled=false;$('mod').disabled=false;$('load').disabled=false;return;
+      }catch(e){errs.push(dtype+': '+(e.message||e));$('st').textContent='Falló con '+dtype+', pruebo otra opción...'}
+    }
+    throw new Error(errs.join(' | '));
+  }catch(e){$('st').textContent='No se pudo cargar '+M.n+'. '+(e.message||e)+' Prueba otro modelo más pequeño; puede faltar memoria de GPU o soporte de WebGPU. ('+$('diag').textContent+')';$('pg').hidden=true;$('load').disabled=false;$('mod').disabled=false}
 };
 async function ask(text){
   if(BLOCK.test(strip(text)))return REFUSAL;
-  const msgs=[{role:'system',content:SYSTEM},...hist.slice(-4),{role:'user',content:text}];
+  const msgs=[{role:'system',content:SYSTEM},...hist.slice(-4),{role:'user',content:text+(cur&&cur.think?' /no_think':'')}];
   const out=await gen(msgs,{max_new_tokens:80,do_sample:true,temperature:0.5,top_p:0.9,repetition_penalty:1.1});
-  let ans=out[0].generated_text.at(-1).content.trim();
+  let ans=out[0].generated_text.at(-1).content.replace(/<think>[\s\S]*?<\/think>/g,'').trim();
   if(BLOCK.test(strip(ans))&&/sergio|el |su /.test(strip(ans)))ans=REFUSAL;
   hist.push({role:'user',content:text},{role:'assistant',content:ans});
   return ans;
