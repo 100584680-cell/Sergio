@@ -1707,6 +1707,8 @@
     }
 
     /* ============ PLANES ============ */
+    .plan-rand { margin: 22px 0 0; text-align: center; }
+    .plan.spin { outline: 3px solid var(--a3); outline-offset: 4px; transform: translateY(-4px) scale(1.02); }
     .plans {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -2731,6 +2733,7 @@
               <h3>Plan improvisado</h3><span class="go">Elegir</span>
             </span></button>
         </div>
+        <p class="plan-rand reveal"><button type="button" class="btn ghost" id="planRand">No sé, elige por mí</button></p>
       </div>
     </section>
 
@@ -2870,6 +2873,7 @@
             <h3>Elige tu partido</h3>
             <button type="button" class="fb-mode" data-fb-mode="pen"><b>Penaltis</b><span>5 tiros. El portero aprende conforme marcas.</span></button>
             <button type="button" class="fb-mode" data-fb-mode="sudden"><b>Muerte súbita</b><span>Sigues hasta que falles uno. Cuántos seguidos.</span></button>
+            <button type="button" class="fb-mode" data-fb-mode="diana"><b>Dianas</b><span>6 tiros. Mete el balón por las dianas de la portería y suma extra.</span></button>
             <button type="button" class="fb-mode" data-fb-mode="falta"><b>Faltas</b><span>5 tiros con barrera que salta. Por encima o por los lados.</span></button>
             <button type="button" class="fb-mode" data-fb-mode="tira"><b>Sergio tira</b><span>Tú eres el portero. Sergio está mazado y no falla ninguna.</span></button>
             <button type="button" class="fb-mode" data-fb-mode="para"><b>Sergio de portero</b><span>Tú tiras. Sergio está mazado y se las para todas.</span></button>
@@ -3674,6 +3678,7 @@
         const MODES = {
           pen: { name: 'Penaltis', shots: 5 },
           sudden: { name: 'Muerte súbita', shots: Infinity },
+          diana: { name: 'Dianas', shots: 6 },
           falta: { name: 'Faltas', shots: 5 },
           tira: { name: 'Sergio tira', shots: 5 },
           para: { name: 'Sergio de portero', shots: 5 }
@@ -3684,7 +3689,7 @@
         const recEl = $('#fbRecords');
         function renderRecords() {
           if (!recEl) return;
-          const parts = [['pen', 'Penaltis'], ['sudden', 'Muerte súbita'], ['falta', 'Faltas']].filter(m => bestStore[m[0]]).map(m => `${m[1]}: ${bestStore[m[0]]}`);
+          const parts = [['pen', 'Penaltis'], ['sudden', 'Muerte súbita'], ['diana', 'Dianas'], ['falta', 'Faltas']].filter(m => bestStore[m[0]]).map(m => `${m[1]}: ${bestStore[m[0]]}`);
           recEl.hidden = !parts.length;
           recEl.textContent = parts.length ? 'Tus récords · ' + parts.join(' · ') : '';
         }
@@ -3754,7 +3759,7 @@
         let fl = null;        // tiro en vuelo
         let shotX0 = 0;
         let ballPos = { x: SPOT.x, y: SPOT.y };
-        let wall = null;
+        let wall = null, targets = [];
         let netWob = 0, flash = '', flashT = 0, kickAnim = 0;
         let raf = 0, last = 0, running = false;
 
@@ -3783,7 +3788,7 @@
         function startGame(m) {
           mode = m; shotsMax = MODES[m].shots;
           const hint = $('#fbHint');
-          if (hint) hint.textContent = m === 'tira' ? 'Toca en la portería donde quieres lanzarte. Suerte.' : m === 'falta' ? 'La barrera salta a veces: pica por encima o abre el tiro. Si chutas muy fuerte se va alta.' : m === 'para' ? 'Tira donde quieras. Sergio está mazado.' : 'Mantén pulsado, suelta en la zona verde de la barra. Esquinas altas valen más.';
+          if (hint) hint.textContent = m === 'tira' ? 'Toca en la portería donde quieres lanzarte. Suerte.' : m === 'falta' ? 'La barrera salta a veces: pica por encima o abre el tiro. Si chutas muy fuerte se va alta.' : m === 'para' ? 'Tira donde quieras. Sergio está mazado.' : m === 'diana' ? 'Apunta a las dianas moradas: gol por una diana da +150. Se mueven cada tiro.' : 'Mantén pulsado, suelta en la zona verde de la barra. Esquinas altas valen más.';
           score = goals = streak = shot = 0; level = 0;
           el.menu.hidden = true; el.end.hidden = true; stage.classList.remove('menu-on'); wrap.classList.remove('in-menu');
           resize();
@@ -3799,6 +3804,14 @@
           } else { cam.d0 = 11; shotX0 = 0; wall = null; }
           ballPos = { x: proj(shotX0, 0, 0).x, y: SPOT.y };
           aim = { x: 320, y: 140 };
+          targets = [];
+          if (mode === 'diana') {
+            const n = shot < 2 ? 3 : 2;
+            for (let i = 0; i < n * 20 && targets.length < n; i++) {
+              const t = { x: rnd(G.l + 28, G.r - 28), y: rnd(G.top + 16, G.bot - 26), r: shot < 3 ? 13 : 10 };
+              if (targets.every(o => Math.hypot(o.x - t.x, o.y - t.y) > 50)) targets.push(t);
+            }
+          }
           state = 'ready';
           const left = shotsMax === Infinity ? '' : ` (${shot + 1}/${shotsMax})`;
           if (mode === 'tira') say('Toca donde quieres lanzarte' + left);
@@ -4005,10 +4018,16 @@
           if (oc === 'goal') {
             const esc = im && im.Y > 1.9 && Math.abs(im.X) > 2.6;
             const pts = Math.round(100 * (1 + .25 * Math.min(streak, 4))) + (esc ? 50 : 0);
-            streak++; goals++; score += pts; level = Math.min(8, Math.floor(goals / 2));
+            let bonus = 0;
+            if (mode === 'diana' && im) {
+              const sx = 320 + im.X * PXX, sy = G.bot - im.Y * PXY;
+              const k = targets.findIndex(o => Math.hypot(o.x - sx, o.y - sy) < o.r + 6);
+              if (k >= 0) { targets.splice(k, 1); bonus = 150; }
+            }
+            streak++; goals++; score += pts + bonus; level = Math.min(8, Math.floor(goals / 2));
             netWob = now(); sfx.goal(); buzz([30, 40, 60]);
-            flash = esc ? 'A LA ESCUADRA' : 'GOOOL'; flashT = now();
-            msg = esc ? '¡A la escuadra! +' + pts : '+' + pts + (streak > 1 ? ' · racha de ' + streak : '');
+            flash = bonus ? 'DIANA' : esc ? 'A LA ESCUADRA' : 'GOOOL'; flashT = now();
+            msg = bonus ? '¡Diana! +' + (pts + bonus) : esc ? '¡A la escuadra! +' + pts : '+' + pts + (streak > 1 ? ' · racha de ' + streak : '');
             if (goals === 3 || (esc && goals > 1)) confetti(70);
           } else {
             streak = 0;
@@ -4217,6 +4236,19 @@
           g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke();
           g.restore();
         }
+        function drawTargets() {
+          if (!targets.length || state === 'menu' || state === 'end') return;
+          const t = now();
+          targets.forEach((o, i) => {
+            const pulse = 1 + Math.sin(t * 4 + i) * .06;
+            [1, .66, .33].forEach((k, j) => {
+              g.fillStyle = j % 2 ? '#fff' : (j === 0 ? '#7e22ce' : '#e879f9');
+              g.globalAlpha = .85;
+              g.beginPath(); g.arc(o.x, o.y, o.r * k * pulse, 0, 7); g.fill();
+            });
+            g.globalAlpha = 1;
+          });
+        }
         function drawReticle() {
           if (state !== 'ready' && state !== 'charging') return;
           const t = now();
@@ -4278,6 +4310,7 @@
             g.fillRect(G.l, G.top, G.r - G.l, G.bot - G.top);
           }
           drawKeeper();
+          drawTargets();
           // pelota
           let fi = 0, pb = null;
           if (fl) {
@@ -4447,6 +4480,21 @@
         const msg = $('#planMsg').value;
         $('#planMail').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Primera cita: ' + currentPlan.title)}&body=${encodeURIComponent(msg)}`;
       }
+      const randBtn = $('#planRand');
+      if (randBtn) randBtn.addEventListener('click', () => {
+        const list = $$('.plan'); if (!list.length || randBtn.disabled) return;
+        randBtn.disabled = true;
+        const target = Math.floor(Math.random() * list.length);
+        const steps = list.length * 2 + target + 1;
+        let i = 0;
+        (function step() {
+          list.forEach(p => p.classList.remove('spin'));
+          list[i % list.length].classList.add('spin');
+          i++;
+          if (i < steps) return setTimeout(step, 90 + i * 14);
+          setTimeout(() => { list.forEach(p => p.classList.remove('spin')); randBtn.disabled = false; list[target].click(); }, 450);
+        })();
+      });
       $$('.plan').forEach(btn => btn.addEventListener('click', () => {
         currentPlan = PLANES[btn.dataset.plan];
         $('#planEmo').innerHTML = IC(currentPlan.emoji);
