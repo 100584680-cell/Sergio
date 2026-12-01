@@ -32,7 +32,7 @@ export const PRIOR4 = [
     'Perdona, a veces me paso de listo con las ironías. Dime, ¿qué querías decir?'], hook: false }
 ];
 /* Recetas básicas: pasos breves y correctos */
-const ASK = '(?:como (?:se )?(?:hace|hacen|prepara|preparan|cocina|cocinan|cocino|hago|preparo|haces|hacer|preparar|cocinar|frio|asar|asa)|receta (?:de|para)|dame la receta de|pasos para (?:hacer|preparar)|me ensenas a (?:hacer|preparar)|como (?:puedo|puedes) (?:hacer|preparar|cocinar))';
+const ASK = '(?:como (?:se )?(?:hace|hacen|prepara|preparan|cocina|cocinan|cocino|hago|preparo|haces|hacer|preparar|cocinar|frio|asar|asa)|receta (?:de|para)|hablame de(?: la| el| los| las)?|que sabes de(?: la| el)?|explicame(?: la| el)?|ensename(?: la| el)?|dame la receta de|pasos para (?:hacer|preparar)|me ensenas a (?:hacer|preparar)|como (?:puedo|puedes) (?:hacer|preparar|cocinar))';
 const REC = [
   ['tortilla de patatas|tortilla espanola|tortilla de patata', 'Tortilla de patatas, para 4: pela y corta en láminas finas 500 g de patatas (y media cebolla si quieres). Fríelas a fuego medio-bajo en aceite abundante hasta que estén tiernas, sin dorar. Escúrrelas y mézclalas con 5 huevos batidos y sal. Cuaja en una sartén con un chorrito de aceite unos 3 o 4 minutos por lado, dándole la vuelta con un plato. Más jugosa o más hecha, a tu gusto.'],
   ['tortilla francesa|tortilla de huevo', 'Tortilla francesa: bate 2 o 3 huevos con una pizca de sal. Sartén antiadherente con poco aceite a fuego medio. Echa el huevo, mueve los bordes hacia el centro hasta que cuaje por abajo, dobla y listo en menos de dos minutos.'],

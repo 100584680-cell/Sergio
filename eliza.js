@@ -500,11 +500,11 @@ Object.assign(FOLLOW, FOLLOW2);
 export function createBot() {
   let negRun = 0, negIdx = 0, last = '', topic = '', turn = 0, lastKey = '', name = '', lastAnswer = '', pend = 'default', hookAsked = false;
   const used = {};
-  let seenY = false, fuzzy = false;
+  let seenY = false, fuzzy = false, wrapped = '';
   const NEG_TOPICS = ['cocina', 'videojuegos', 'vermu', 'futbol', 'musica', 'plan', 'baloncesto', 'trabajo', 'amor'];
   const pick = (key, arr) => {
     const u = used[key] || (used[key] = new Set());
-    if (u.size >= arr.length) u.clear();
+    if (u.size >= arr.length) { u.clear(); wrapped = key; }
     let tries = 0, i;
     do { i = Math.floor(Math.random() * arr.length); tries++; } while ((u.has(i) || arr[i] === lastAnswer) && tries < 40);
     u.add(i);
@@ -565,6 +565,10 @@ export function createBot() {
         if (MAY.test(norm)) { negRun = 0; return finish(pick('mayack', MAYBEACK) + ' ' + pick('fo_' + pend, FOLLOW[pend] || FOLLOW.default)); }
       }
       negRun = 0;
+      if (lastKey && /^(y )?(cuentame mas|dime mas|mas|y eso|eso|sigue|sigue contando|por que|porque|explicame(lo)?|a que te refieres|en que sentido|como asi|y entonces)\W*$/.test(norm)) {
+        const rr = [...ALLX, ...RULES].find(x => x.k === lastKey && x.a && x.a.every(t => !/\$/.test(t)));
+        if (rr) { const a2 = pick(rr.k, rr.a); return finish(withHook(a2, rr.h || (typeof rr.hook === 'string' ? rr.hook : pend))); }
+      }
       for (const r of PRIORITY) {
         if (r.k === 'tu_solo') continue;
         const m = norm.match(r.re);
@@ -610,6 +614,7 @@ export function createBot() {
           ans = ans.replace(/\$(\d)/g, (_, n) => { const c = caps[+n - 1] || ''; return ['vivo_en', 'soy_de', 'me_llamo2'].includes(r.k) ? c.replace(/(^|\s)([a-zñ])/g, (x, a, b) => a + b.toUpperCase()) : c; });
           if (/\$\d|\s{2}/.test(ans) || /\s[.,?!]/.test(ans) || (ans0.match(/\$\d/g) || []).some(x => !caps[+x[1] - 1])) continue;
         }
+        if (wrapped === r.k) { ans = 'Ya habíamos hablado de esto, pero te lo digo de otra forma: ' + ans.charAt(0).toLowerCase() + ans.slice(1); wrapped = ''; }
         const hk = r.h || 'default';
         pend = r.h ? hk : pend; lastKey = r.k;
         if (r.h) ans = withHook(ans, hk);
