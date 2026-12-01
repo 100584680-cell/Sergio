@@ -4,7 +4,8 @@
    jugador de baloncesto, feminista, ~1,85 m, compresas gratis. Todo lo demás son bromas sobre el propio bot. */
 import { EXTRA, HOOKS2 } from './eliza-temas.js';
 import { EXTRA2, HOOKS3, SELF3, FOLLOW, NEGACK, YESACK, MAYBEACK, FALLBACK_Q, FALLBACK_S } from './eliza-temas2.js';
-const ALLX = [...EXTRA2, ...EXTRA];
+import { EXTRA3, HOOKS4, SELF4, FOLLOW2 } from './eliza-temas3.js';
+const ALLX = [...EXTRA2, ...EXTRA3, ...EXTRA];
 
 const strip = (s) => s.replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u').replace(/ç/g, 'c');
 
@@ -423,7 +424,7 @@ const PRIORITY = [
   { k: 'sobre_sergio', re: /\b(que sabes de sergio|cuentame de sergio|hablame de sergio|dime (algo|cosas) de sergio|quien es sergio|como es sergio|que me cuentas de sergio|datos de sergio|sergio como es|cuentame cosas de sergio|que sabes de el)\b/, a: SOBRE_SERGIO, hook: false },
   { k: 'sergio_solo', re: /^\W*sergio\W*$/, a: ['Ese soy yo, o algo parecido. ¿Qué quieres saber de él?', 'Sergio presente, en versión bot. ¿Qué te cuento?', 'Sí, dime. Soy Sergio-bot, y de Sergio sé lo básico: cocina, Cuéllar y vermú.'], hook: false },
   { k: 'majo', re: /\b(es (muy |un poco )?(majo|buen tio|buena gente|guay|crack|simpatico|gracioso|buen chaval|buena persona|un crack|el mejor)|que majo|que bueno es|me cae bien sergio)\b/, a: OPINA_SERGIO, hook: false },
-  { k: 'critica_sergio', re: /\b(es (muy |un poco )?(feo|tonto|malo|aburrido|pesado|raro|un pesado)|no me cae bien)\b/, a: ['Eh, eh, que lo conozco: cocina, aguanta y tiene vermú. Seguro que no es para tanto.', 'Qué dura eres, ¿eh? Yo me abstengo, que soy su bot.', 'Opinión registrada. Aunque a mí me parece buen tío.'], hook: false },
+  { k: 'critica_sergio', re: /\b(sergio (es|me parece) (muy |un poco )?(feo|tonto|malo|aburrido|pesado|raro|un pesado)|no me cae bien sergio|sergio no me cae bien)\b/, a: ['Eh, eh, que lo conozco: cocina, aguanta y tiene vermú. Seguro que no es para tanto.', 'Qué dura eres, ¿eh? Yo me abstengo, que soy su bot.', 'Opinión registrada. Aunque a mí me parece buen tío.'], hook: false },
   { k: 'reproche', re: /\b((pa|para) que (me )?(preguntas|dices|hablas)|no sabes (seguir|hablar|contestar|responder)|no (me )?(sigues|entiendes|contestas|respondes)|no (sigue|entiende|contesta|responde)|eres (muy )?(flojo|malo|cutre|tonto|inutil|aburrido|simple|lento)|que (mal|flojo|cutre|malo)|respuestas (raras|malas|absurdas)|no tiene sentido|no tiene gracia|dices tonterias|respondes (mal|raro)|solo (me )?preguntas|no sabes nada|no vales|vaya mierda|me aburres)\b/, a: REPROCHE, hook: false },
   { k: 'te_gusta', re: /\b(?:te (?:gusta|va|mola|flipa|encanta)(?:n)?|te van|te gustan|te va a ti|te mola a ti|eres de) (.+)/, fn: (caps) => opina(caps[0] || '') },
   { k: 'q_sobre_bot', re: /\b(cual es tu (plato|comida|juego|musica|deporte|color|equipo) (favorit[oa])|que es lo que mas te gusta|que te gusta hacer|que sueles hacer|que haces (en tu tiempo libre|los findes))\b/, a: [
@@ -454,8 +455,20 @@ const PRIORITY = [
   { k: 'poco_mucho', re: /^\W*(yo )?(poco|mucho|bastante|regular|nada|algo|a veces|de vez en cuando|casi nada|un poco|no mucho|bien|mal|normal|asi asi)\W*(y tu|tu)?\W*$/, short: true }
 ];
 
-Object.assign(HOOKS, HOOKS2, HOOKS3);
-Object.assign(SELF, SELF3);
+
+/* Entre las reglas de temas gana la de coincidencia más larga (la más específica); a igualdad, la anclada (frase exacta) y luego la primera. */
+function rankX(norm) {
+  const out = [];
+  for (let i = 0; i < ALLX.length; i++) {
+    const r = ALLX[i], m = norm.match(r.re);
+    if (m) out.push([r, m, m[0].trim().length + (r.re.source.charAt(0) === '^' ? 0.5 : 0), i]);
+  }
+  out.sort((a, b) => b[2] - a[2] || a[3] - b[3]);
+  return out.map(x => [x[0], x[1]]);
+}
+Object.assign(HOOKS, HOOKS2, HOOKS3, HOOKS4);
+Object.assign(SELF, SELF3, SELF4);
+Object.assign(FOLLOW, FOLLOW2);
 export function createBot() {
   let negRun = 0, negIdx = 0, last = '', topic = '', turn = 0, lastKey = '', name = '', lastAnswer = '', pend = 'default', hookAsked = false;
   const used = {};
@@ -534,9 +547,7 @@ export function createBot() {
         pend = hk; lastKey = r.k;
         return finish(withHook(ans, hk));
       }
-      for (const r of ALLX) {
-        const m = norm.match(r.re);
-        if (!m) continue;
+      for (const [r, m] of rankX(norm)) {
         const caps = [];
         for (let i = 1; i < m.length; i++) {
           if (m[i] == null) { caps.push(''); continue; }
@@ -548,13 +559,16 @@ export function createBot() {
         else if (ans === '$MONEDA') ans = Math.random() < .5 ? 'Cara.' : 'Cruz.';
         else if (ans === '$HORA') ans = 'Según tu dispositivo, son las ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) + '. Yo no tengo reloj, uso el tuyo.';
         else if (ans === '$FECHA') ans = 'Hoy es ' + new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) + ', según tu dispositivo.';
+        else if (ans === '$PCT') { const a = parseFloat(m[1].replace(',', '.')), b = parseFloat(m[2].replace(',', '.')); const v = Math.round(a * b) / 100; ans = a + '% de ' + b + ' es ' + String(v).replace('.', ',') + '. Regla de tres y listo.'; }
+        else if (ans === '$RAIZ') { const v = Math.sqrt(+m[1]); ans = 'La raíz cuadrada de ' + m[1] + ' es ' + String(Math.round(v * 1000) / 1000).replace('.', ',') + '.'; }
         else if (ans === '$MATES') {
           const a = +m[1], b = +m[3], o = m[2];
           const v = /^(\+|mas)$/.test(o) ? a + b : /^(-|menos)$/.test(o) ? a - b : a * b;
           ans = a + ' ' + (/^(\+|mas)$/.test(o) ? '+' : /^(-|menos)$/.test(o) ? '-' : 'x') + ' ' + b + ' = ' + v + '. Calculadora de bolsillo, a tu servicio.';
         } else if (/\$\d/.test(ans)) {
-          ans = ans.replace(/\$(\d)/g, (_, n) => caps[+n - 1] || '');
-          if (/\$\d|\s{2}/.test(ans) || /\s[.,?!]/.test(ans) || !caps[0] || !caps[1]) continue;
+          const ans0 = ans;
+          ans = ans.replace(/\$(\d)/g, (_, n) => { const c = caps[+n - 1] || ''; return ['vivo_en', 'soy_de', 'me_llamo2'].includes(r.k) ? c.replace(/(^|\s)([a-zñ])/g, (x, a, b) => a + b.toUpperCase()) : c; });
+          if (/\$\d|\s{2}/.test(ans) || /\s[.,?!]/.test(ans) || (ans0.match(/\$\d/g) || []).some(x => !caps[+x[1] - 1])) continue;
         }
         const hk = r.h || 'default';
         pend = r.h ? hk : pend; lastKey = r.k;
@@ -603,3 +617,13 @@ export function createBot() {
     }
   };
 }
+
+/* Solo para pruebas: qué regla gana para un texto (mismo orden que reply). */
+export function _which(text) {
+  const norm = strip((text || '').toLowerCase());
+  for (const r of PRIORITY) { if (r.k === 'tu_solo') continue; if (r.re.test(norm)) return 'P:' + r.k; }
+  { const x = rankX(norm); if (x.length) return 'X:' + x[0][0].k; }
+  for (const r of RULES) { if (r.re.test(norm)) return 'R:' + r.k; }
+  return null;
+}
+export const _RULES = RULES, _PRIORITY = PRIORITY;

@@ -76,7 +76,7 @@ export const EXTRA2 = [
     'Mis defectos: no tengo memoria larga, no entiendo ironías complicadas y a veces contesto a boleo.',
     'Fallo con frases largas o muy raras. Con las cortas y claras, me defiendo mejor.',
     'Mi punto débil es que solo hablo de lo que me han enseñado. Lo demás me deja en blanco.'], 'bot'),
-  T('mejorar', /\b(puedes mejorar|mejora|deberias mejorar|eres malo|eres tonto|no sirves|eres inutil|que malo eres|eres un desastre|eres basico|eres verde|estas verde)\b/, [
+  T('mejorar', /\b(puedes mejorar|mejora|deberias mejorar|no sirves|eres un desastre|eres basico|eres verde|estas verde)\b/, [
     'Tienes razón, aún estoy verde. Dime en qué falló y me lo apunto para que me mejoren.',
     'Auch. Soy un bot de reglas y aún me faltan temas. Pero cada día tengo más.',
     'Vale, me lo merezco. Pruébame con otra cosa y a ver si me redimo.',
@@ -163,7 +163,7 @@ export const EXTRA2 = [
     'Buen equipo. Con afición así da gusto. Sergio, en fútbol, es del Madrid.',
     'Esos también tienen su gracia. Mejor competir en el campo que en la web.',
     'Qué bien, un equipo con historia. ¿Vas al campo o lo ves por la tele?'], 'futbol'),
-  T('equipo_tuyo', /\b(de que equipo eres|tu equipo|tienes equipo|eres del madrid|eres del barca|eres del atleti|eres futbolero|te gusta el futbol|ves el futbol|ves futbol)\b/, [
+  T('equipo_tuyo', /\b(de que equipo eres|tu equipo|tienes equipo|eres del madrid|eres del barca|eres del atleti|eres futbolero|ves el futbol|ves futbol)\b/, [
     'Yo soy un bot, no tengo equipo. El Sergio de verdad, en fútbol, es del Madrid. ¿Y tú?',
     'De ninguno, que soy imparcial. Aunque Sergio es del Madrid, y me contagia.',
     'Mi equipo es el de las reglas. Y tú, ¿de quién eres?'], 'futbol'),
@@ -227,7 +227,7 @@ export const EXTRA2 = [
     'Independizarse es de las mejores cosas y de las más caras. Poco a poco.',
     'Vivir solo es genial hasta que hay que fregar los platos tú mismo.',
     'Una mudanza es como un máster en cajas. Y con los amigos de ayuda, mejor.'], 'dinero'),
-  T('trabajo2', /\b(mi jefe|mi jefa|jefe|jefa|mis companeros|compañeros|mi turno|turno|horario|horas extra|estoy trabajando|trabajo de|trabajo en|tengo trabajo|busco trabajo|curro|currar|laburo|oficina|teletrabajo|sindicato|convenio|contrato|despido|me han despedido|paro|desempleo|entrevista de trabajo|practicas|becario|cv|curriculum|empresa|autonomo|emprendedor|emprender|negocio)\b/, [
+  T('trabajo2', /\b(mi jefe|mi jefa|el jefe|la jefa|mis companeros|compañeros|mi turno|turno|horario|horas extra|estoy trabajando|trabajo de|trabajo en|tengo trabajo|busco trabajo|curro|currar|laburo|oficina|teletrabajo|sindicato|convenio|contrato|despido|me han despedido|paro|desempleo|entrevista de trabajo|practicas|becario|cv|curriculum|empresa|autonomo|emprendedor|emprender|negocio)\b/, [
     'El trabajo cansa, pero con buen ambiente se lleva. Y con cocina de por medio, más.',
     'Un buen equipo hace que cualquier turno pase mejor. Un mal jefe, al revés.',
     'Buscar curro es otro trabajo. Mucha paciencia y mucho CV bien hecho.',
@@ -238,7 +238,7 @@ export const EXTRA2 = [
     'En hostelería se aprende rápido o se aprende rápido. No hay otra. Mucho respeto a quien lo hace.',
     'Un buen servicio es como una orquesta: todos a su tiempo, y nadie se pisa.',
     'Detrás de cada plato hay horas de curro. Cuando sale bien, merece la pena.'], 'cocina'),
-  T('familia2', /\b(familia|padres|madre|padre|mama|papa|hermano|hermana|hermanos|abuelo|abuela|abuelos|primos|hijos|hijo|hija|sobrino|sobrina|cunado|suegra|suegro|nietos|navidad en familia|comida familiar|domingo en familia)\b/, [
+  T('familia2', /\b(familia|padres|mi madre|mi padre|mi mama|mi papa|tu madre|mi hermano|mi hermana|mis hermanos|abuelo|abuela|abuelos|primos|hijos|hijo|hija|sobrino|sobrina|cunado|suegra|suegro|nietos|navidad en familia|comida familiar|domingo en familia)\b/, [
     'La familia, con sus cosas, es el equipo de toda la vida.',
     'Las comidas familiares son de lo mejor: mucha gente, mucha comida y mucho ruido.',
     'Los abuelos cocinan como nadie. Eso es ciencia, no opinión.',
@@ -276,7 +276,7 @@ export const EXTRA2 = [
     'La IA está de moda, pero yo solo soy un bot de reglas. Menos listo, más simpático.',
     'Un buen aparato te cambia el día. Y uno malo, también.'], 'tecno'),
   /* ---------- Cuéllar, pueblo y entorno público ---------- */
-  T('cuellar_cosas', /\b(encierros|encierro|fiestas del pueblo|castillo|castillo de cuellar|segovia|valladolid|castilla|castilla y leon|lechazo|asado|cordero asado|pinos|pinar|tierra de pinares|duero|mudejar|cuellarano|cuellaranos|pueblo|el pueblo|rural|pueblos de españa)\b/, [
+  T('cuellar_cosas', /\b(encierros|encierro|fiestas del pueblo|castillo|castillo de cuellar|segovia|castilla|castilla y leon|lechazo|asado|cordero asado|pinos|pinar|tierra de pinares|duero|mudejar|cuellarano|cuellaranos|pueblo|el pueblo|rural|pueblos de españa)\b/, [
     'Los pueblos de Castilla tienen su magia: buen asado, buenas fiestas y buena gente.',
     'Cuéllar es famoso por sus encierros y su castillo. Y para qué hablar del lechazo.',
     'Vivir en un pueblo tiene lo suyo: tranquilidad, mucha tradición y pocos secretos.',
@@ -297,7 +297,7 @@ export const EXTRA2 = [
     'Beber con cabeza, siempre. El plan es la compañía, no la copa.',
     'Un tinto de verano en terraza es un clásico. Y más si hay tapa.',
     'El vino acompaña bien la comida. Pero con moderación, que mañana hay que madrugar.'], 'plan'),
-  T('tapas', /\b(tapas|raciones|ración|racion|croquetas|bravas|patatas bravas|calamares|ensaladilla|tortilla de patatas|jamon iberico|pimientos|montadito|montaditos|pinchos|pintxos|banderillas|boqueron)\b/, [
+  T('tapas', /\b(raciones|ración|racion|croquetas|bravas|patatas bravas|calamares|ensaladilla|tortilla de patatas|jamon iberico|pimientos|montadito|montaditos|pinchos|pintxos|banderillas|boqueron)\b/, [
     'Las croquetas caseras ganan a cualquier otra cosa. Es ciencia exacta.',
     'Una buena ensaladilla, unas bravas y una caña. Menú perfecto.',
     'Las tapas son lo mejor de España. Es ley.',
@@ -312,22 +312,22 @@ export const EXTRA2 = [
     'Comer sin carne o sin gluten da mucho juego. Hay platos buenísimos.',
     'Una buena cocina se adapta a todos: lo importante es que cada uno coma bien y seguro.'], 'comida'),
   /* ---------- Videojuegos, deportes y ocio ampliados ---------- */
-  T('juego_tipos', /\b(shooter|fps|rpg|mmo|moba|battle royale|sandbox|aventura|plataformas|estrategia|carreras|simulador|lucha|terror|indie|roguelike|mundo abierto|cooperativo|multijugador|un jugador|online|competitivo|casual|speedrun|retro|arcade|retrogaming|coleccionismo)\b/, [
+  T('juego_tipos', /\b(shooter|fps|rpg|mmo|moba|battle royale|sandbox|aventura|plataformas|estrategia|carreras|simulador|lucha|terror|roguelike|mundo abierto|cooperativo|multijugador|un jugador|online|competitivo|casual|speedrun|retro|arcade|retrogaming|coleccionismo)\b/, [
     'Cada tipo de juego tiene su público. Lo bueno es que hay para todos.',
     'Los cooperativos son los mejores para jugar con colegas, y para discutir con ellos.',
     'Lo competitivo engancha. Pero a veces un juego tranquilo es lo mejor.',
     'El retro tiene su magia. Los pixeles también tienen alma.'], 'juego'),
-  T('deportes_otros', /\b(tenis|padel|golf|rugby|balonmano|voleibol|voley|natacion|atletismo|maraton|ciclismo|triatlon|surf|snowboard|esqui|patinaje|skate|boxeo|mma|ufc|judo|karate|artes marciales|gimnasio|pesas|calistenia|escalada|senderismo|montañismo|petanca|bolos|billar|dardos|ajedrez|esports|e-sports|fisico)\b/, [
+  T('deportes_otros', /\b(tenis|padel|golf|rugby|balonmano|voleibol|voley|natacion|atletismo|maraton|ciclismo|triatlon|surf|snowboard|esqui|patinaje|skate|boxeo|mma|ufc|judo|karate|artes marciales|gimnasio|pesas|calistenia|escalada|senderismo|montañismo|petanca|bolos|billar|dardos|esports|e-sports|fisico)\b/, [
     'Hacer deporte sienta bien, sea el que sea. Lo importante es moverse.',
     'Cada deporte tiene lo suyo. El mío es el de teclear rápido.',
     'Con constancia, cualquier deporte da resultados. Sin prisa.',
     'Un deporte con amigos siempre es mejor. Y la cerveza posterior, parte del entrenamiento.'], 'deporte'),
-  T('nba', /\b(nba|lakers|celtics|warriors|bulls|jordan|michael jordan|lebron|curry|doncic|luka|pau gasol|gasol|acb|liga endesa|real madrid baloncesto|barca basket|euroliga|triple|mate|tapon|alley oop|mvp)\b/, [
+  T('nba', /\b(nba|lakers|celtics|warriors|bulls|jordan|michael jordan|lebron|doncic|luka|pau gasol|gasol|acb|liga endesa|real madrid baloncesto|barca basket|euroliga|triple|mate|tapon|alley oop|mvp)\b/, [
     'Baloncesto, buen tema. Sergio tiene pasado de jugador. De equipo, no lo sé: eso que te lo diga él.',
     'La NBA y la Euroliga dan mucho juego. Un triple al final del partido es pura adrenalina.',
     'Los grandes del baloncesto marcan época. Y los mates, los vídeos favoritos.',
     'Sergio jugó al baloncesto. Lo de equipos, mejor te lo cuenta él.'], 'baloncesto'),
-  T('viajes2', /\b(interrail|roadtrip|road trip|escapada|fin de semana fuera|vuelo|aeropuerto|maleta|camping|caravana|hostal|airbnb|booking|ruta|excursion|excursiones|paseo|pasear|rutas|montana|lago|mar|playa|cala|isla|islas|canarias|baleares|mallorca|ibiza|tenerife|andalucia|galicia|asturias|cantabria|pais vasco|catalunya|cataluna)\b/, [
+  T('viajes2', /\b(interrail|roadtrip|road trip|escapada|fin de semana fuera|vuelo|aeropuerto|maleta|camping|caravana|hostal|airbnb|booking|ruta|excursion|excursiones|paseo|pasear|rutas|montana|lago|mar|playa|cala|isla|islas|canarias|baleares|ibiza|tenerife|andalucia|galicia|asturias|cantabria|pais vasco|catalunya|cataluna)\b/, [
     'Una escapada de fin de semana arregla la cabeza. Y si hay buena comida por el camino, mejor.',
     'Viajar con amigos da anécdotas para años. Con la maleta, el problema es siempre el peso.',
     'Cada región tiene su plato. Lo de viajar y probar es de lo mejor.',
@@ -346,7 +346,7 @@ export const EXTRA2 = [
     'Vale, mejor bajamos el tono. Si hay algo que no te gusta, dime qué y lo intento mejorar.',
     'Con insultos no llegamos a ningún sitio. ¿Probamos con otra pregunta?',
     'No te lo tomo en cuenta. ¿Qué te ha hecho enfadar?'], 'bot'),
-  T('aburres', /\b(me aburres|que aburrido|aburrido eres|eres aburrido|eres pesado|pesado|repetitivo|siempre dices lo mismo|repites|ya lo has dicho|eso ya lo dijiste|dices lo mismo|vaya rollo|menudo rollo|que rollo|un rollo)\b/, [
+  T('aburres', /\b(que aburrido|aburrido eres|eres pesado|pesado|repetitivo|siempre dices lo mismo|repites|ya lo has dicho|eso ya lo dijiste|dices lo mismo|vaya rollo|menudo rollo|que rollo|un rollo)\b/, [
     'Tienes razón, a veces me repito. Pruébame con un tema nuevo.',
     'Perdona. Soy un bot de reglas y cada tema tiene pocas frases. Cambia de tema y lo mejoro.',
     'Vaya. Dame un tema nuevo y verás cómo cambio.',
@@ -366,7 +366,7 @@ export const EXTRA2 = [
     'Sí, a veces hasta yo me sorprendo.',
     'Qué bien. Esa cara de sorpresa me gusta.',
     'Pues espera, que hay más temas. Pregúntame lo que quieras.'], 'default'),
-  T('ok_cierre', /^\W*(vale gracias|ok gracias|perfecto|genial gracias|guay|bien gracias|de acuerdo gracias|muy bien|mola|chulo|guay gracias|gracias bot|gracias crack|gracias tio|eso es todo|nada mas|ya esta|eso era todo|ya me voy)\W*$/, [
+  T('ok_cierre', /^\W*(vale gracias|ok gracias|perfecto|genial gracias|guay|bien gracias|de acuerdo gracias|mola|chulo|guay gracias|gracias bot|gracias crack|gracias tio|eso es todo|nada mas|ya esta|eso era todo|ya me voy)\W*$/, [
     'A ti. Cuando quieras, aquí sigo.',
     'De nada. Ha sido un placer charlar contigo.',
     'Perfecto. Si me necesitas, ya sabes.',
@@ -407,7 +407,7 @@ export const EXTRA2 = [
     'Los sueños son un misterio. Yo no sueño, pero me gustaría soñar con comida.',
     'Un sueño raro cuenta más de lo que parece, o eso dicen. Aunque a veces es solo cena pesada.',
     'Qué curioso. Cuéntame más, si te apetece.'], 'vida'),
-  T('hobby', /\b(hobby|aficion|aficiones|en mi tiempo libre|mi pasion|me apasiona|mi hobby|que haces en tu tiempo libre|tus aficiones|tus hobbies|coleccion|colecciono|manualidades|bricolaje|jardineria|huerto|fotografia|fotos|dibujar|dibujo|pintura|pintar|escribir|coser|punto|ganchillo|puzzles|lego|maquetas)\b/, [
+  T('hobby', /\b(hobby|aficiones|en mi tiempo libre|mi pasion|me apasiona|mi hobby|tus aficiones|tus hobbies|coleccion|colecciono|manualidades|bricolaje|jardineria|huerto|fotografia|fotos|dibujar|dibujo|pintura|pintar|escribir|coser|punto|ganchillo|puzzles|lego|maquetas)\b/, [
     'Tener un hobby es medio camino de ser feliz. Y de tener tema de conversación.',
     'Los hobbies te desconectan. Cuanto más diferentes de tu curro, mejor.',
     'Me gustan los hobbies que se hacen con las manos. Menos pantallas y más tacto.',
@@ -431,7 +431,7 @@ export const EXTRA2 = [
     'Claro. Dime con calma, y vemos si puedo ayudarte. Soy un bot de reglas, pero hago lo que puedo.',
     'Dispara, a ver si puedo. Y si no, te lo digo con sinceridad.',
     'Cuenta, cuenta. Prometo escuchar con las dos orejas que no tengo.'], 'default'),
-  T('regalo_bot', /\b(te regalo|te invito|te invito a un vermu|te invito a una cana|te pago|toma un vermu|brindemos|brindo contigo|un brindis|chin chin|por nosotros)\b/, [
+  T('regalo_bot', /\b(te regalo|te pago|toma un vermu|brindemos|brindo contigo|un brindis|chin chin|por nosotros)\b/, [
     'Gracias, brindo con vermú virtual. ¡Salud!',
     'Chin chin. Con vaso imaginario y todo.',
     'Qué detalle. Pago yo la siguiente ronda, aunque no tenga cartera.',
