@@ -1929,6 +1929,8 @@
       font-size: .85rem;
     }
 
+    footer .fine { font-size: .75rem; opacity: .6; max-width: 560px; margin: 10px auto 0; line-height: 1.5; }
+    footer .fine a { color: inherit; text-decoration: underline; }
     footer .sig {
       font-family: var(--f-serif);
       font-style: italic;
@@ -2520,6 +2522,76 @@
     .rec-empty { margin: 0; color: var(--mute); font-size: .9rem; }
     .games-back { margin: 28px 0 0; }
     .back-pill { text-decoration: none; color: inherit; font-weight: 700; }
+
+    /* ---- tres en raya ---- */
+    dialog.mini-dlg { width: min(460px, 100%); max-width: 100%; }
+    dialog.chess-dlg { width: min(560px, 100%); max-width: 100%; max-height: 100dvh; overflow-y: auto; }
+    .mini-wrap { display: grid; gap: 12px; padding-top: 6px; text-align: center; }
+    .mini-wrap h3 { margin: 0; font-family: var(--f-display); font-size: 1.5rem; letter-spacing: -.02em; }
+    .mini-msg { margin: 0; min-height: 2.8em; font-weight: 600; line-height: 1.4; }
+    .mini-sub { margin: 0; color: var(--mute); font-size: .85rem; }
+    .ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 330px); margin: 4px auto; }
+    .ttt-cell { aspect-ratio: 1; border-radius: 18px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; transition: transform .18s, background .2s; }
+    .ttt-cell:not(:disabled):hover { transform: translateY(-2px); background: color-mix(in srgb, var(--a1) 18%, var(--bg2)); }
+    .ttt-cell:disabled { cursor: default; }
+    .ttt-cell svg { width: 52%; height: 52%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; animation: tttPop .28s var(--ease); }
+    .ttt-cell.X { color: var(--a1); } .ttt-cell.O { color: var(--a2); }
+    .ttt-cell.win { background: color-mix(in srgb, var(--a2) 26%, var(--bg2)); border-color: var(--a2); }
+    @keyframes tttPop { from { transform: scale(.4); opacity: 0; } }
+    /* ---- ajedrez ---- */
+    .ch-wrap { display: grid; gap: 10px; padding-top: 6px; }
+    .ch-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-right: 40px; }
+    .ch-top h3 { margin: 0; font-family: var(--f-display); font-size: 1.3rem; letter-spacing: -.02em; }
+    .ch-player { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; font-size: .92rem; }
+    .ch-clk { font-variant-numeric: tabular-nums; font-family: var(--f-display); font-size: 1.1rem; padding: 4px 12px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--line); min-width: 4.4em; text-align: center; }
+    .ch-player.on .ch-clk { background: var(--grad); color: #fff; border-color: transparent; }
+    .ch-main { width: min(100%, max(280px, calc(100dvh - 300px))); margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: stretch; }
+    .ch-eval { width: 14px; border-radius: 8px; background: #262522; position: relative; overflow: hidden; min-height: 100%; }
+    .ch-eval[hidden] { display: none; }
+    .ch-eval > span { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: #f1efe8; transition: height .4s var(--ease); }
+    .ch-eval b { position: absolute; left: 50%; transform: translateX(-50%); bottom: 2px; font-size: 9px; color: #333; mix-blend-mode: normal; }
+    .ch-board { display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; aspect-ratio: 1; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px -12px rgba(0,0,0,.6); user-select: none; touch-action: manipulation; }
+    .ch-board .sq { position: relative; border: 0; padding: 0; margin: 0; display: grid; place-items: center; cursor: pointer; background: #eeeed2; border-radius: 0; }
+    .ch-board .sq.dk { background: #769656; }
+    .ch-board .sq img { width: 92%; height: 92%; pointer-events: none; }
+    .ch-board .sq.last { background: #f6f669; } .ch-board .sq.dk.last { background: #baca2b; }
+    .ch-board .sq.sel { background: #f6f669 !important; box-shadow: inset 0 0 0 3px rgba(0,0,0,.18); }
+    .ch-board .sq.mvdot::after { content: ""; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: rgba(0,0,0,.2); }
+    .ch-board .sq.mvcap::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 5px rgba(0,0,0,.2); }
+    .ch-board .sq.chk { background: radial-gradient(circle, #ff4d4d 0, #e03131 45%, transparent 75%), #eeeed2; }
+    .ch-board .sq i { position: absolute; font-style: normal; font-size: 10px; font-weight: 800; color: #769656; pointer-events: none; line-height: 1; }
+    .ch-board .sq.dk i { color: #eeeed2; }
+    .ch-board .sq i.rk { left: 3px; top: 3px; } .ch-board .sq i.fl { right: 3px; bottom: 3px; }
+    .ch-status { margin: 0; text-align: center; font-weight: 600; min-height: 2.6em; line-height: 1.35; }
+    .ch-moves { list-style: none; margin: 0; padding: 6px 10px; display: flex; flex-direction: column; gap: 2px; max-height: 84px; overflow-y: auto; border-radius: 12px; background: var(--bg2); border: 1px solid var(--line); font-size: .82rem; font-variant-numeric: tabular-nums; }
+    .ch-moves li { display: grid; grid-template-columns: 2.2em 1fr 1fr; }
+    .ch-moves .n { color: var(--mute); }
+    .ch-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .ch-actions .btn { padding: 10px 18px; font-size: .9rem; }
+    .ch-actions [hidden] { display: none; }
+    @media (max-width: 480px) { .ch-moves { max-height: 64px; } }
+
+    /* ---- charla ---- */
+    dialog.chat-dlg { width: min(520px, 100%); max-width: 100%; }
+    .chat-wrap { display: grid; gap: 10px; padding-top: 6px; }
+    .chat-wrap h3 { margin: 0; font-family: var(--f-display); font-size: 1.4rem; letter-spacing: -.02em; }
+    .chat-note { margin: 0; color: var(--mute); font-size: .8rem; }
+    .chat-log { height: min(52dvh, 420px); overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 18px; background: var(--bg2); border: 1px solid var(--line); scroll-behavior: smooth; }
+    .chat-log .msg { max-width: 84%; padding: 10px 14px; border-radius: 18px; line-height: 1.4; font-size: .95rem; animation: tttPop .25s var(--ease); overflow-wrap: anywhere; }
+    .chat-log .msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+    .chat-log .msg.me { align-self: flex-end; background: var(--grad); color: #fff; border-bottom-right-radius: 6px; }
+    .chat-log .msg.typing { display: inline-flex; gap: 4px; padding: 14px 16px; }
+    .chat-log .msg.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--mute); animation: chDot 1s infinite ease-in-out; }
+    .chat-log .msg.typing i:nth-child(2) { animation-delay: .15s; } .chat-log .msg.typing i:nth-child(3) { animation-delay: .3s; }
+    @keyframes chDot { 0%, 80%, 100% { transform: translateY(0); opacity: .5; } 40% { transform: translateY(-4px); opacity: 1; } }
+    .chat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chat-chip { border: 1px solid var(--line); background: var(--bg2); color: var(--ink); border-radius: 99px; padding: 7px 14px; font: inherit; font-size: .82rem; cursor: pointer; }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); }
+    .chat-form input:focus-visible { outline: 2px solid var(--a1); outline-offset: 1px; }
+    .chat-send { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--grad); color: #fff; display: grid; place-items: center; cursor: pointer; flex: none; }
+    .chat-send svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: reduce) { .chat-log .msg, .chat-log .msg.typing i { animation: none; } }
   </style>
 <style>.skip-link{position:fixed;left:12px;top:-60px;z-index:9999;background:#7c2bd9;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none;transition:top .2s}.skip-link:focus{top:12px}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head>
 
@@ -2572,6 +2644,30 @@
               <span class="cta-pill">Jugar</span>
             </span>
           </button>
+          <button class="game-card" type="button" data-open-ttt>
+            <span class="game-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>
+            <span class="game-body">
+              <b>Tres en raya</b>
+              <span>Contra Sergio. Victorias posibles: ninguna. Si empatas, ya es un logro.</span>
+              <span class="cta-pill">Jugar</span>
+            </span>
+          </button>
+          <button class="game-card" type="button" data-open-chess>
+            <span class="game-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M8 20h8M9 20l1-6-2-2 2-2V7a2 2 0 1 1 4 0v3l2 2-2 2 1 6"/></svg></span>
+            <span class="game-body">
+              <b>Ajedrez</b>
+              <span>Sergio juega con Stockfish a máxima fuerza. Intenta aguantar unas jugadas.</span>
+              <span class="cta-pill">Jugar</span>
+            </span>
+          </button>
+          <button class="game-card" type="button" data-open-chat>
+            <span class="game-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+            <span class="game-body">
+              <b>Charla con Sergio-bot</b>
+              <span>Un chat de reglas, sin IA. Entiende poco y responde con mucha seguridad.</span>
+              <span class="cta-pill">Hablar</span>
+            </span>
+          </button>
           <div class="game-card records" id="recCard">
             <b>Tus récords</b>
             <table class="rec-table" id="recTable"></table>
@@ -2587,7 +2683,66 @@
   <footer>
     <p class="sig">Sergio Magdaleno</p>
     <p>18 · Cuéllar · sin chapa, solo pruebas.</p>
+    <p class="fine">Ajedrez: <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a> (GPL-3.0, <a href="stockfish/LICENSE-GPL-3.0.txt">licencia</a>), <a href="https://github.com/jhlywa/chess.js">chess.js</a> (BSD-2) y piezas cburnett de Colin M.L. Burnett (GPLv2+).</p>
   </footer>
+
+  <dialog class="sheet chat-dlg" id="chatDlg" aria-label="Charla con Sergio-bot">
+    <div class="sheet-in">
+      <div class="grab"></div>
+      <button class="x" aria-label="Cerrar">✕</button>
+      <div class="chat-wrap">
+        <h3>Charla con Sergio-bot</h3>
+        <p class="chat-note">Es un bot de reglas, no el Sergio real. No guarda nada.</p>
+        <div class="chat-log" id="chLog" role="log" aria-live="polite"></div>
+        <div class="chat-chips">
+          <button type="button" class="chat-chip">Hola</button>
+          <button type="button" class="chat-chip">Háblame de cocina</button>
+          <button type="button" class="chat-chip">¿Eres un bot?</button>
+        </div>
+        <form class="chat-form" id="chForm" autocomplete="off">
+          <input id="chInput" type="text" maxlength="280" placeholder="Escribe algo..." aria-label="Mensaje">
+          <button class="chat-send" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet mini-dlg" id="tttDlg" aria-label="Tres en raya contra Sergio">
+    <div class="sheet-in">
+      <div class="grab"></div>
+      <button class="x" aria-label="Cerrar">✕</button>
+      <div class="mini-wrap">
+        <h3>Tres en raya</h3>
+        <p class="mini-msg" id="tttMsg" aria-live="polite"></p>
+        <div class="ttt-board" id="tttBoard"></div>
+        <p class="mini-sub" id="tttSub"></p>
+        <div class="ch-actions"><button type="button" class="btn primary" id="tttAgain" hidden>Otra vez</button></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet chess-dlg" id="chessDlg" aria-label="Ajedrez contra Sergio">
+    <div class="sheet-in">
+      <div class="grab"></div>
+      <button class="x" aria-label="Cerrar">✕</button>
+      <div class="ch-wrap">
+        <div class="ch-top"><h3>Ajedrez</h3></div>
+        <div class="ch-player"><span>Sergio (Stockfish)</span><span class="ch-clk" id="chClkSf">10:00</span></div>
+        <div class="ch-main">
+          <div class="ch-eval" id="chEval" hidden><span id="chEvalFill"></span><b id="chEvalTxt">0.0</b></div>
+          <div class="ch-board" id="chBoard" role="group" aria-label="Tablero"></div>
+        </div>
+        <div class="ch-player"><span>Tú (blancas)</span><span class="ch-clk" id="chClkMe">10:00</span></div>
+        <p class="ch-status" id="chStatus" aria-live="polite"></p>
+        <ol class="ch-moves" id="chMoves" aria-label="Jugadas"></ol>
+        <div class="ch-actions">
+          <button type="button" class="btn ghost" id="chEvalBtn" aria-pressed="false">Barra de evaluación</button>
+          <button type="button" class="btn ghost" id="chResign">Rendirse</button>
+          <button type="button" class="btn primary" id="chAgain" hidden>Otra partida</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- ============ POPUP MINIJUEGO FÚTBOL ============ -->
   <dialog class="sheet soccer-dlg" id="soccerDlg" aria-label="Jugar al fútbol con Sergio">
@@ -2957,15 +3112,23 @@
           const k = { x0: 0, y0: .6, tx: 0, ty: .6, rd: .2, v: 5.8 };
           const inMouth = impact && Math.abs(impact.X) < HALF && impact.Y < BAR + .3;
           const aimAt = (sx, sy) => { k.tx = clamp(impact.X + rnd(-sx, sx), -3.3, 3.3); k.ty = clamp(impact.Y + rnd(-sy, sy), .6, 2.2); };
-          if (m === 'falta') {
-            k.v = 2.6 + .2 * level; k.rd = .3 - .01 * level;
-            if (impact) aimAt(.45, .3);
-          } else if (m === 'para') {
+          const ease = (d) => k.rd + d / k.v;
+          if (m === 'para') {
             k.v = 40; k.rd = 0; if (inMouth) { k.tx = clamp(impact.X, -3.3, 3.3); k.ty = clamp(impact.Y, .6, 2.2); }
+          } else if (m === 'falta') {
+            k.v = 5 + .3 * level; k.rd = .3 - .01 * level;
+            // si le da tiempo de llegar, el portero lee la trayectoria y va a por ella
+            if (impact) {
+              const d = Math.hypot(impact.X, impact.Y - .6);
+              if (inMouth && ease(d) < impact.t * .92) aimAt(.2, .15); else aimAt(.45, .3);
+            }
           } else {
             k.v = 5.8 + .35 * level; k.rd = .2 - .01 * level;
             const pGuess = clamp(.3 + .05 * level + (o.v < 18 ? .25 : 0) - (o.v > 27 ? .1 : 0), .12, .78);
-            if (inMouth && Math.random() < pGuess) aimAt(.5, .35);
+            const d = impact ? Math.hypot(impact.X, impact.Y - .6) : 9;
+            // tiro flojo: si el portero llega a tiempo, siempre va a por la pelota
+            if (inMouth && ease(d) < impact.t * .92) aimAt(.2, .15);
+            else if (inMouth && Math.random() < pGuess) aimAt(.5, .35);
             else { const sd = Math.random() < .5 ? -1 : 1; k.tx = sd * rnd(.8, 3); k.ty = rnd(.6, 1.9); }
           }
           return k;
@@ -3408,5 +3571,6 @@
       soccerDlg.addEventListener('close', renderRecTable);
     })();
   </script>
+  <script type="module" src="juegos-extra.js"></script>
 </body>
 </html>
