@@ -23,7 +23,9 @@
 | **Portada** | Collage de fotos en movimiento con título grande |
 | **Galería** | Cuadrícula de fotos con visor a pantalla completa |
 | **Modo match** | Swipe de tarjetas, en móvil y en PC |
-| **Minijuego** | Penaltis con portero |
+| **Minijuego** | Fútbol con tres modos (penaltis, muerte súbita, faltas con barrera), fuerza de disparo, portero que aprende y récord local |
+| **Test de compatibilidad** | Porcentaje por nombre, solo de broma |
+| **Preguntas frecuentes** | Desplegables |
 | **Tema** | Modo claro y oscuro |
 | **Responsive** | Pensada primero para móvil, optimizada para PC |
 
