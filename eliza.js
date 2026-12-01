@@ -5,7 +5,8 @@
 import { EXTRA, HOOKS2 } from './eliza-temas.js';
 import { EXTRA2, HOOKS3, SELF3, FOLLOW, NEGACK, YESACK, MAYBEACK, FALLBACK_Q, FALLBACK_S } from './eliza-temas2.js';
 import { EXTRA3, HOOKS4, SELF4, FOLLOW2 } from './eliza-temas3.js';
-const ALLX = [...EXTRA2, ...EXTRA3, ...EXTRA];
+import { EXTRA4, PRIOR4, POSACK, EMPACK, REACT_POS, REACT_EMP, REACT_NEU } from './eliza-temas4.js';
+const ALLX = [...EXTRA4, ...EXTRA2, ...EXTRA3, ...EXTRA];
 
 const strip = (s) => s.replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u').replace(/ç/g, 'c');
 
@@ -457,14 +458,41 @@ const PRIORITY = [
 
 
 /* Entre las reglas de temas gana la de coincidencia más larga (la más específica); a igualdad, la anclada (frase exacta) y luego la primera. */
+const GENERIC = new Set(['opinion', 'pide_ayuda', 'receta2', 'consejo', 'queonda', 'porque_pregunta', 'que_hago_yo']);
 function rankX(norm) {
   const out = [];
   for (let i = 0; i < ALLX.length; i++) {
     const r = ALLX[i], m = norm.match(r.re);
-    if (m) out.push([r, m, m[0].trim().length + (r.re.source.charAt(0) === '^' ? 0.5 : 0), i]);
+    if (m) out.push([r, m, m[0].trim().length + (r.re.source.charAt(0) === '^' ? 0.5 : 0) - (GENERIC.has(r.k) ? 100 : 0), i]);
   }
   out.sort((a, b) => b[2] - a[2] || a[3] - b[3]);
   return out.map(x => [x[0], x[1]]);
+}
+PRIORITY.unshift(...PRIOR4);
+
+/* Tolerancia a erratas: palabras raras a distancia de edición 1 de una palabra clave conocida. */
+let VOCAB = null;
+const near1 = (a, b) => {
+  if (a === b) return true;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1 || a[0] !== b[0]) return false;
+  let i = 0; while (i < la && i < lb && a[i] === b[i]) i++;
+  if (la === lb) { if (a.slice(i + 1) === b.slice(i + 1)) return true; return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2); }
+  return la > lb ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
+};
+function fixTypos(norm) {
+  if (!VOCAB) {
+    VOCAB = new Set();
+    for (const r of [...RULES, ...PRIORITY, ...ALLX]) for (const w of (r.re.source.match(/[a-zñ]{5,}/g) || [])) VOCAB.add(w);
+  }
+  let changed = false;
+  const out = norm.split(/(\s+)/).map(w => {
+    const c = w.replace(/[^a-zñ]/g, '');
+    if (c.length < 5 || VOCAB.has(c)) return w;
+    for (const v of VOCAB) if (near1(c, v)) { changed = true; return w.replace(c, v); }
+    return w;
+  }).join('');
+  return changed ? out : norm;
 }
 Object.assign(HOOKS, HOOKS2, HOOKS3, HOOKS4);
 Object.assign(SELF, SELF3, SELF4);
@@ -472,6 +500,7 @@ Object.assign(FOLLOW, FOLLOW2);
 export function createBot() {
   let negRun = 0, negIdx = 0, last = '', topic = '', turn = 0, lastKey = '', name = '', lastAnswer = '', pend = 'default', hookAsked = false;
   const used = {};
+  let seenY = false, fuzzy = false;
   const NEG_TOPICS = ['cocina', 'videojuegos', 'vermu', 'futbol', 'musica', 'plan', 'baloncesto', 'trabajo', 'amor'];
   const pick = (key, arr) => {
     const u = used[key] || (used[key] = new Set());
@@ -486,7 +515,7 @@ export function createBot() {
   const withHook = (ans, key) => ans.trim().endsWith('?') ? ans : ans + ' ' + hookFor(key);
   const ACK = ['Ya veo.', 'Anda, mira.', 'Vale, vale.', 'Qué bien.', 'Te sigo.', 'Entendido.', 'Mola.'];
   return {
-    greet() { return 'Ey, soy Sergio-bot: un chat hecho solo con reglas, sin IA. Pregúntame lo que quieras de Sergio, de cocina, vermú, videojuegos, baloncesto o lo que te apetezca. Si no entiendo algo, te lo digo.'; },
+    greet() { return 'Ey, soy Sergio-bot: un chat hecho solo con reglas, sin IA. Pregúntame lo que quieras de Sergio, de cocina, vermú, videojuegos, baloncesto o lo que te apetezca. Escribe frases completas y con contexto y te entiendo mejor.'; },
     reply(raw) {
       turn++;
       const text = (raw || '').trim();
@@ -510,8 +539,19 @@ export function createBot() {
         const out = withHook(ans, pend);
         return finish(out);
       }
+      if (norm.split(/\s+/).length <= 4) {
+        const wq = /\?\s*$/.test(lastAnswer);
+        const hk = () => (wq ? pick('fo_' + pend, FOLLOW[pend] || FOLLOW.default) : hookFor(pend));
+        if (REACT_POS.test(norm)) { negRun = 0; return finish(pick('posack', POSACK) + ' ' + hk()); }
+        if (REACT_EMP.test(norm)) { negRun = 0; return finish(pick('empack', EMPACK) + ' ' + hk()); }
+        if (REACT_NEU.test(norm)) { negRun = 0; return finish(pick('ack', ACK) + ' ' + hk()); }
+      }
+      { const mY = norm.match(/^\W*(?:y|y que|y entonces|y si|pues) (?:de |del |con |en |sobre |respecto a |a )?([a-zñ ]{3,24})\W*$/);
+        if (mY && !/^(tu|tu que|que tal|eso|como)\b/.test(mY[1]) && mY[1].split(' ').length <= 3 && !seenY) {
+          seenY = true; try { const r2 = this.reply('hablame de ' + mY[1]); seenY = false; return r2; } catch (e) { seenY = false; }
+        } }
       if (/\?\s*$/.test(lastAnswer) && norm.split(/\s+/).length <= 6) {
-        const YES = /^\W*(si+|sip|claro|vale|ok|aja|por supuesto|obvio|pues si|mucho|bastante|a veces|siempre|a menudo|cada dia|de vez en cuando|alguna vez|bueno si|si si|claro que si|un poco)\W*$/;
+        const YES = /^\W*(si+|sip|claro|vale|ok|aja|por supuesto|obvio|pues si|mucho|bastante|a veces|siempre|a menudo|cada dia|de vez en cuando|alguna vez|bueno si|si si|claro que si|si claro|si, claro|pues claro|claro claro|un poco)\W*$/;
         const NOR = /^\W*(no+|nop|nope|nah|ninguna?|ninguno|nada|ni uno|ni una|para nada|nunca|jamas|tampoco|no tengo|no mucho|no me gusta( nada)?|no se|ni idea|no lo se|que va|casi nunca|pues no|pues nada)\W*$|^\W*no (me gusta|me van|juego|veo|hago|tengo|suelo|bebo|como|cocino|fumo|salgo|leo|practico|escucho|bailo|me interesa|me llama|me apetece|conozco|he)\b.{0,25}$/;
         const MAY = /^\W*(depende|igual|quizas|tal vez|a lo mejor|puede|segun|ni fu ni fa|mas o menos|no estoy seguro|no estoy segura|puede ser)\W*$/;
         if (NOR.test(norm)) {
@@ -610,6 +650,7 @@ export function createBot() {
         return finish(pick('ack', ACK) + ' ' + hookFor(pend));
       }
       if (topic && turn > 3 && Math.random() < .3) { const t = topic; topic = ''; return finish(pick('memory', MEMORY).replace('$1', t.length > 60 ? t.slice(0, 57) + '...' : t)); }
+      if (!fuzzy) { const fx = fixTypos(norm); if (fx !== norm) { fuzzy = true; try { const r3 = this.reply(fx); fuzzy = false; return r3; } catch (e) { fuzzy = false; } } }
       lastKey = '';
       const isQ = /\?/.test(text) || /^(que|como|cual|cuales|cuando|donde|por que|quien|quienes|cuanto|cuantos|puedes|sabes|eres|tienes|hay|se )\b/.test(norm);
       const f = isQ ? pick('fallbackq', FALLBACK_Q) : pick('fallback', FALLBACK_S.concat(FALLBACK));

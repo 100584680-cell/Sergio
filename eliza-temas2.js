@@ -351,7 +351,7 @@ export const EXTRA2 = [
     'Perdona. Soy un bot de reglas y cada tema tiene pocas frases. Cambia de tema y lo mejoro.',
     'Vaya. Dame un tema nuevo y verás cómo cambio.',
     'Me lo apunto: menos repetir y más ideas nuevas.'], 'bot'),
-  T('ironia', /\b(que gracioso|muy gracioso|jaja si|ya claro|ya ya|anda que|vaya tela|ole tu|menudo|que listo|si hombre|si claro|claro que si|menuda|ahi va)\b/, [
+  T('ironia', /\b(que gracioso|muy gracioso|jaja si|ya claro y tanto|anda que|vaya tela|ole tu|menudo|que listo|si hombre|menuda|ahi va)\b/, [
     'Vale, noto un poco de ironía. Acepto la crítica con humildad.',
     'Se agradece el tono. Intento mejorar, de verdad.',
     'Ya, ya. Me lo merezco. Pasemos a otra cosa.',
@@ -387,7 +387,7 @@ export const EXTRA2 = [
     'Porque así me han programado. No hay más misterio.',
     'No tengo una razón de peso. Soy un bot de reglas, a veces improviso.',
     'Me has pillado. Lo mío es soltar frases, no justificarlas.'], 'bot'),
-  T('que_hago_yo', /\b(que hago hoy|que hacemos|que plan hay|plan para hoy|ideas para hoy|algo que hacer|que hago ahora|que hago este fin de semana|que hago en mi tiempo libre|planes|idea de plan)\b/, [
+  T('que_hago_yo', /\b(que hago hoy|que hacemos|que plan hay|plan para hoy|ideas para hoy|algo que hacer|que hago ahora|planes|idea de plan)\b/, [
     'Un plan fácil: quedar con alguien, comer algo rico y echar una partida.',
     'Prueba a cocinar algo nuevo, o a echar unas partidas en esta misma web.',
     'Un paseo, un vermú, y luego algún juego. Plan redondo.',
@@ -427,7 +427,7 @@ export const EXTRA2 = [
     'Qué detalle. Cada vez me hacen más ilusión estos piropos.',
     'Muchas gracias. Me voy a poner el delantal de gala.',
     'Gracias, de verdad. Pero no te acostumbres a tanta amabilidad, que me envalentono.'], 'bot'),
-  T('pide_ayuda', /\b(necesito ayuda|ayudame|me ayudas|puedes ayudarme|tengo un problema|tengo una duda|tengo una pregunta|una pregunta|una duda|consulta)\b/, [
+  T('pide_ayuda', /\b(necesito ayuda|ayudame|me ayudas|tengo un problema|tengo una duda|tengo una pregunta|una pregunta|una duda|consulta)\b/, [
     'Claro. Dime con calma, y vemos si puedo ayudarte. Soy un bot de reglas, pero hago lo que puedo.',
     'Dispara, a ver si puedo. Y si no, te lo digo con sinceridad.',
     'Cuenta, cuenta. Prometo escuchar con las dos orejas que no tengo.'], 'default'),
