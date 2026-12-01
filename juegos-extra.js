@@ -302,7 +302,6 @@ setTimeout(renderExtraRecords, 0);
   });
   wireDlg(dlg, () => { cancelAnimationFrame(tickId); cancelThink(); });
   $$('[data-open-chess]').forEach(btn => btn.addEventListener('click', () => { openDlg(dlg); start(); }));
-  window.__chess = { get game() { return game; }, sergio: sergioPlays };
 })();
 
 /* =====================================================================

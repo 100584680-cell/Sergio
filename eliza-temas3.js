@@ -11,7 +11,7 @@ export const HOOKS4 = {
   online: ['¿Eres de los que cambian la contraseña o de los que no?', '¿Alguna vez te han intentado timar?'],
   compra: ['¿Eres de lista de la compra o de improvisar?', '¿Qué es lo primero que metes en el carro?'],
   eco: ['¿Reciclas en casa?', '¿Aprovechas las sobras?'],
-  usuario: ['¿Y qué te gusta hacer?', '¿Cuéntame algo más de ti?'],
+  usuario: ['¿Y qué te gusta hacer?', '¿Qué más me cuentas de ti?'],
   astro: ['¿Tú crees en eso o es por reírse?', '¿Cuál es tu signo?'],
   reto: ['¿Quieres que te ponga uno?', '¿Te atreves con otro?']
 };
@@ -75,12 +75,12 @@ export const EXTRA3 = [
     'El horno, siempre precalentado. Es de las cosas que más cambia el resultado.',
     'La sal, mejor poco a poco y probando. Es más fácil añadir que quitar.'], 'tecnica'),
   /* ---------- Juegos de mesa y cartas ---------- */
-  T('cartas', /\b(baraja|cartas|el mus|mus|brisca|tute|chinchon|poker|poker|blackjack|siete y media|solitario|uno de cartas|el uno|mentiroso|cinquillo|guinote|julepe)\b/, [
+  T('cartas', /\b(baraja|cartas|el mus|mus|brisca|tute|chinchon|poker|blackjack|siete y media|solitario|uno de cartas|el uno|mentiroso|cinquillo|guinote|julepe)\b/, [
     'Las cartas con amigos es un plan clásico. Un buen mus o una brisca y la tarde vuela.',
     'El mus es un deporte nacional de mesa. Señas, faroles y mucho pique.',
     'El póker es mitad probabilidad y mitad cara de póker. Yo no tengo cara, así que lo tengo difícil.',
     'Una partida de cartas con unas cañas al lado es de lo mejor que hay.'], 'mesa'),
-  T('mesa_juegos', /\b(parchis|juego de la oca|monopoly|risk|catan|colonos de catan|dominó|domino|ajedrez de mesa|damas|cluedo|trivial|pictionary|jenga|twister|dobble|carcassonne|ticket to ride|party game|juegos de mesa|juego de mesa|rol de mesa|dungeons|d&d|dnd|warhammer|escape room|cubo de rubik|rubik|tangram|sudoku|crucigrama|sopa de letras)\b/, [
+  T('mesa_juegos', /\b(parchis|juego de la oca|monopoly|risk|catan|colonos de catan|domino|ajedrez de mesa|damas|cluedo|trivial|pictionary|jenga|twister|dobble|carcassonne|ticket to ride|party game|juegos de mesa|juego de mesa|rol de mesa|dungeons|d&d|dnd|warhammer|escape room|cubo de rubik|rubik|tangram|sudoku|crucigrama|sopa de letras)\b/, [
     'Los juegos de mesa unen familias y las separan en el mismo rato. Es la magia.',
     'El Monopoly es largo y acaba en discusión. Pero qué divertido.',
     'El Catan y el Carcassonne son perfectos para ratos largos con amigos.',

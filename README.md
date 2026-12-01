@@ -2,7 +2,7 @@
 
 # Sergio
 
-**Una web de una sola página, hecha para abrirse desde un código QR.**
+**Una web estática pensada para abrirse desde un código QR.**
 
 [![Ver web](https://img.shields.io/badge/Ver_la_web-ff3d6e?style=for-the-badge)](https://100584680-cell.github.io/Sergio/)
 
@@ -10,7 +10,7 @@
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
-![Sin dependencias](https://img.shields.io/badge/dependencias-0-2ea44f?style=flat-square)
+![Sin build](https://img.shields.io/badge/build-ninguno-2ea44f?style=flat-square)
 
 </div>
 
@@ -23,26 +23,37 @@
 | **Portada** | Collage de fotos en movimiento con título grande |
 | **Galería** | Cuadrícula de fotos con visor a pantalla completa |
 | **Modo match** | Swipe de tarjetas, en móvil y en PC |
-| **Minijuego** | Fútbol con tres modos (penaltis, muerte súbita, faltas con barrera), fuerza de disparo, portero que aprende y récord local |
+| **Fútbol** | Tres modos (penaltis, muerte súbita, faltas con barrera), fuerza de disparo, portero que aprende y récord local |
+| **Tres en raya** | Minijuego imposible contra Sergio (algoritmo minimax perfecto) |
+| **Ajedrez** | Partida contra Sergio usando Stockfish en Web Worker y `chess.js` |
+| **Sergio-bot** | Chat conversacional estilo ELIZA 100% por reglas, sin IA ni API externa |
 | **Test de compatibilidad** | Porcentaje por nombre, solo de broma |
 | **Preguntas frecuentes** | Desplegables |
-| **Tema** | Modo claro y oscuro |
+| **Tema** | Modo claro y oscuro con persistencia en `localStorage` |
 | **Responsive** | Pensada primero para móvil, optimizada para PC |
 
 ## Stack
 
-- HTML, CSS y JavaScript puros en un único `index.html`: sin librerías, sin build.
-- Fuente *Instrument Serif* de Google Fonts.
+- HTML, CSS y JavaScript nativos (ES Modules), sin frameworks ni paso de *build*.
+- Hoja de estilos compartida (`styles.css`) entre la portada (`index.html`) y los minijuegos (`juegos.html`).
+- Fuentes *Instrument Serif*, *Syne* y *Plus Jakarta Sans* de Google Fonts.
 - Fotos en **WebP** con varios tamaños (`-400` portada, `-800` galería, `-1600` visor).
+- Ajedrez impulsado por Stockfish (GPL-3.0) en `/stockfish`, `chess.js` (BSD-2) en `/vendor` y piezas `cburnett` (GPLv2+) en `/piezas`.
 
 ## Estructura
 
 ```text
-├── index.html      toda la web: estilos, scripts y configuración
-├── og.jpg          imagen de vista previa al compartir el enlace
-├── fotos/          fotos en WebP (-400, -800, -1600)
-├── viejo.html      versión anterior, sin uso
-└── foto*.jpeg      fotos antiguas de la raíz, sin uso
+├── index.html          página principal (portada, galería, match, test y FAQ)
+├── juegos.html         página de minijuegos (fútbol, tres en raya, ajedrez y chat)
+├── styles.css          estilos compartidos por ambas páginas
+├── juegos-extra.js     lógica de tres en raya, ajedrez y UI del chat
+├── eliza.js            motor conversacional de Sergio-bot
+├── eliza-temas*.js     reglas, respuestas y seguimientos temáticos del bot
+├── fotos/              fotos en WebP (-400, -800, -1600)
+├── piezas/             piezas de ajedrez en SVG
+├── stockfish/          motor de ajedrez (Web Worker)
+├── vendor/             chess.js
+└── og.jpg              imagen de vista previa al compartir el enlace
 ```
 
 Los enlaces, textos y pies de foto se editan en el bloque `CONFIG` de `index.html`.

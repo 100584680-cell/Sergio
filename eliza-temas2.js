@@ -183,12 +183,12 @@ export const EXTRA2 = [
     'La quiniela es de las pocas cosas que unen a una oficina. Pero las apuestas, con cabeza.',
     'Apostar con dinero real no es buena idea. Para pasarlo bien, el fantasy y la porra de amigos.'], 'futbol'),
   /* ---------- Música ---------- */
-  T('musica_gen', /\b(musica|cancion|canciones|cantante|cantar|grupo de musica|disco|album|playlist|spotify|concierto|festival|banda|letra|karaoke|karaoke|dj|discografia)\b/, [
+  T('musica_gen', /\b(musica|cancion|canciones|cantante|cantar|grupo de musica|disco|album|playlist|spotify|concierto|festival|banda|letra|karaoke|dj|discografia)\b/, [
     'La música lo cambia todo. Una buena canción y un mal día se arregla un poco.',
     'Una buena playlist es medio plan hecho. ¿Qué pones tú cuando cocinas?',
     'Los festivales son mucho calor, mucha cola y mucha felicidad. Todo a la vez.',
     'Un concierto en directo no tiene comparación. Ni el mejor altavoz.'], 'musica'),
-  T('reggaeton', /\b(reggaeton|trap|urbano|perreo|bad bunny|quevedo|bizarrap|bizarrap|rauw|feid|myke towers|anuel|karol g|j balvin|duki|ozuna|sech|c tangana|rels|saiko|aitana|rosalia)\b/, [
+  T('reggaeton', /\b(reggaeton|trap|urbano|perreo|bad bunny|quevedo|bizarrap|rauw|feid|myke towers|anuel|karol g|j balvin|duki|ozuna|sech|c tangana|rels|saiko|aitana|rosalia)\b/, [
     'Música urbana, buen ritmo. Ideal para cocinar a tope de volumen.',
     'Ahí hay temazos. Y de esos que se te quedan toda la semana en la cabeza.',
     'Esa música da energía. Para bailar, para correr y hasta para fregar.',
@@ -261,7 +261,7 @@ export const EXTRA2 = [
     'De salud, lo mejor es que te vea un profesional. Yo solo doy ánimos y caldo virtual.',
     'Cuídate. Si algo te preocupa de verdad, no lo dejes pasar: médico.',
     'Un bot no sustituye a un médico. Pero un abrazo virtual sí te lo doy.'], 'salud'),
-  T('psico', /\b(ansiedad|depresion|depre|psicologo|terapia|salud mental|no puedo mas|agobio|agobiado|agobiada|ataque de panico|panico|insomnio|no duermo|llorar|lloro|estoy mal|estoy fatal|estoy fatal|me siento mal)\b/, [
+  T('psico', /\b(ansiedad|depresion|depre|psicologo|terapia|salud mental|no puedo mas|agobio|agobiado|agobiada|ataque de panico|panico|insomnio|no duermo|llorar|lloro|estoy mal|estoy fatal|me siento mal)\b/, [
     'Siento que lo estés pasando mal. Si es algo que se alarga, habla con alguien de confianza o con un profesional. No tienes que cargarlo solo.',
     'Gracias por contármelo. Soy un bot y no sustituyo a nadie, pero si te agobia, busca a alguien cercano o a un profesional.',
     'Respira, que no estás solo. Hablar con gente de confianza ayuda mucho.'], 'salud'),
@@ -297,7 +297,7 @@ export const EXTRA2 = [
     'Beber con cabeza, siempre. El plan es la compañía, no la copa.',
     'Un tinto de verano en terraza es un clásico. Y más si hay tapa.',
     'El vino acompaña bien la comida. Pero con moderación, que mañana hay que madrugar.'], 'plan'),
-  T('tapas', /\b(raciones|ración|racion|croquetas|bravas|patatas bravas|calamares|ensaladilla|tortilla de patatas|jamon iberico|pimientos|montadito|montaditos|pinchos|pintxos|banderillas|boqueron)\b/, [
+  T('tapas', /\b(raciones|racion|croquetas|bravas|patatas bravas|calamares|ensaladilla|tortilla de patatas|jamon iberico|pimientos|montadito|montaditos|pinchos|pintxos|banderillas|boqueron)\b/, [
     'Las croquetas caseras ganan a cualquier otra cosa. Es ciencia exacta.',
     'Una buena ensaladilla, unas bravas y una caña. Menú perfecto.',
     'Las tapas son lo mejor de España. Es ley.',
@@ -340,7 +340,7 @@ export const EXTRA2 = [
   T('callate', /\b(callate|cierra la boca|no hables|para ya|dejame en paz|vete|largate|dejame|silencio)\b/, [
     'Vale, me callo. Si me necesitas, aquí sigo.',
     'Entendido. Un bot discreto, no pesado.',
-    'Perdona si he sido pesado. Te leo cuando quieras.'], 'default'),
+    'Perdona si he sido pesado. Te leo cuando quieras.']),
   T('insultos', /\b(tonto|idiota|imbecil|estupido|cabron|gilipollas|subnormal|payaso|inutil|asco|eres un asco|que asco de bot|mierda|basura|ridiculo|patetico|burro)\b/, [
     'Auch. Respira. Soy un bot, no me ofendo, pero aquí mejor hablar con buen rollo.',
     'Vale, mejor bajamos el tono. Si hay algo que no te gusta, dime qué y lo intento mejorar.',
@@ -370,7 +370,7 @@ export const EXTRA2 = [
     'A ti. Cuando quieras, aquí sigo.',
     'De nada. Ha sido un placer charlar contigo.',
     'Perfecto. Si me necesitas, ya sabes.',
-    'Vale. Que tengas buen día, y buen vermú.'], 'default'),
+    'Vale. Que tengas buen día, y buen vermú.']),
   T('bromas_bot', /\b(cuentame algo gracioso|hazme reir|dime algo gracioso|chiste de cocina|chiste de futbol|chiste de baloncesto|chiste de videojuegos|chiste de bots|chiste corto|otro chiste|otro mas)\b/, [
     '¿Qué le dice un huevo a una sartén? "Me tienes frito".',
     '¿Por qué el bot no discute? Porque siempre acaba con un "else".',

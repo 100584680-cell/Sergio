@@ -6,20 +6,24 @@ import { EXTRA, HOOKS2 } from './eliza-temas.js';
 import { EXTRA2, HOOKS3, SELF3, FOLLOW, NEGACK, YESACK, MAYBEACK, FALLBACK_Q, FALLBACK_S } from './eliza-temas2.js';
 import { EXTRA3, HOOKS4, SELF4, FOLLOW2 } from './eliza-temas3.js';
 import { EXTRA4, PRIOR4, POSACK, EMPACK, REACT_POS, REACT_EMP, REACT_NEU } from './eliza-temas4.js';
-const ALLX = [...EXTRA4, ...EXTRA2, ...EXTRA3, ...EXTRA];
+import { EXTRA5, HOOKS5, SELF5, FOLLOW5, TRIVIAL_Q, CENAS, BOLA8 } from './eliza-temas5.js';
+const ALLX = [...EXTRA4, ...EXTRA5, ...EXTRA2, ...EXTRA3, ...EXTRA];
 
 const strip = (s) => s.replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u').replace(/ç/g, 'c');
 
 const SWAP = {
   yo: 'tú', me: 'te', mi: 'tu', mis: 'tus', mio: 'tuyo', mia: 'tuya', conmigo: 'contigo',
-  soy: 'eres', estoy: 'estás', tengo: 'tienes', quiero: 'quieres', puedo: 'puedes', voy: 'vas',
+  soy: 'eres', estoy: 'estás', estuve: 'estuviste', tengo: 'tienes', quiero: 'quieres', puedo: 'puedes', voy: 'vas',
   creo: 'crees', siento: 'sientes', necesito: 'necesitas', hago: 'haces', he: 'has', fui: 'fuiste',
-  tu: 'mi', tus: 'mis', eres: 'soy', estas: 'estoy', tienes: 'tengo', quieres: 'quiero',
-  puedes: 'puedo', vas: 'voy', tuyo: 'mío', te: 'me', contigo: 'conmigo', haces: 'hago', ti: 'mí'
+  digo: 'dices', vivo: 'vives', trabajo: 'trabajas', estudio: 'estudias', juego: 'juegas', cocino: 'cocinas',
+  conozco: 'conoces', pienso: 'piensas', busco: 'buscas', prefiero: 'prefieres',
+  tu: 'mi', tus: 'mis', eres: 'soy', estas: 'estoy', estuviste: 'estuve', tienes: 'tengo', quieres: 'quiero',
+  puedes: 'puedo', vas: 'voy', tuyo: 'mío', tuya: 'mía', te: 'me', contigo: 'conmigo', haces: 'hago', ti: 'mí'
 };
 function reflect(t) {
   return t.split(/\s+/).map(w => {
     if (/^tú$/i.test(w)) return 'yo';
+    if (/^mí$/i.test(w)) return 'ti';
     const k = strip(w.toLowerCase());
     if (/(ar|er|ir)me$/.test(k)) return w.replace(/me$/i, 'te');
     return Object.prototype.hasOwnProperty.call(SWAP, k) ? SWAP[k] : w;
@@ -121,7 +125,7 @@ const RULES = [
     'El vermú es sagrado. Con calma y buena compañía.',
     'Si hay vermú de por medio, cuenta conmigo.',
     'El aperitivo es un arte. Y a mí me sale muy bien, sobre todo bebiendo.'] , f: ['¿Y tú qué sueles pedir?', '¿Cuándo es el próximo vermú?'] },
-  { k: 'cocina', re: /\b(cocin|receta|comida|comer|hambre|cena|plato|tortilla|asado|cordero|lechazo|restaurante|chef|gastronomia|menu|paella|croqueta|fogones|sarten|horno|postre|comida|almuerzo|desayuno|sopa|carne|pescado|ensalada|pizza|hamburguesa|salsa|ingrediente)/, a: [
+  { k: 'cocina', re: /\b(cocin|receta|comida|comer|hambre|cena|plato|tortilla|asado|cordero|lechazo|restaurante|chef|gastronomia|menu|paella|croqueta|fogones|sarten|horno|postre|almuerzo|desayuno|sopa|carne|pescado|ensalada|pizza|hamburguesa|salsa|ingrediente)/, a: [
     'Cocinar me tira mucho. Y lo estoy estudiando, que ayuda.',
     'Si hablas de comer, me tienes. Dime qué te apetece y lo vamos montando.',
     'De cocina podría hablar horas. ¿Qué te gustaría hacer?',
@@ -201,7 +205,7 @@ const RULES = [
     'Puedo hablar de cocina, vermú, videojuegos, baloncesto, estudios, planes y poco más. Dime tú.',
     'No sé hacer milagros, pero te escucho. Cuéntame qué pasa.',
     'Te puedo dar conversación, bromas malas y recomendaciones de plan. Empieza por donde quieras.'] },
-  { k: 'amor', re: /\b(te quiero|te amo|me caes bien|eres majo|eres guay|eres genial|me gustas|eres divertido|eres simpatico|eres (un )?(crack|figura|maquina|grande))\b/, a: [
+  { k: 'amor', re: /\b(te quiero|te amo|me caes (?:muy |super |tan |bastante |re )?bien|eres (?:muy |super )?(majo|guay|genial|divertido|simpatico|increible)|eres (?:el|la) mejor|eres un (?:sol|amor|crack|figura|maquina|grande)|me gustas)\b/, a: [
     'Anda, que me sonrojas. Gracias.',
     'Tú también me caes bien. Y eso que acabo de conocerte.',
     'Qué majo eres. Me quedo con ese halago.',
@@ -412,16 +416,27 @@ const HOOKS = {
 function opina(x) {
   const t = strip(x.toLowerCase());
   if (/vermu|vermut/.test(t)) return ['Sí, el vermú me tira bastante. Frío, con calma y buena compañía.', 'El vermú, mucho. Es mi tipo de aperitivo.', 'Claro que me gusta el vermú. Con eso no se bromea.'];
-  if (/cocin|comer|comida|gastronom|cocinar/.test(t)) return ['Cocinar me encanta, es mi trabajo y mi plan favorito. Y comer, no te digo nada.', 'La cocina es lo mío. Si no me gustara, estaría haciendo otra cosa.'];
+  if (/cocin|comer|comida|gastronom|cocinar|pizza|pasta|croqueta|tortilla|hamburguesa|sushi|tapa|chocolate|cafe/.test(t)) return ['Cocinar y comer bien me encanta, es lo que estudio y mi plan favorito.', 'Buena comida siempre sí. Si es casera, todavía mejor.'];
   if (/baloncesto|basket/.test(t)) return ['El baloncesto sí, lo jugué un tiempo. Ahora lo echo de menos a ratos.', 'Me gusta, aunque lo juego menos. Un día de estos hay un uno contra uno.'];
   if (/videojuego|jugar|gaming|consola/.test(t)) return ['Los videojuegos me gustan, sí. ¿A ti qué te va?', 'Videojuegos, claro. Una partida cae siempre.'];
   if (/cuellar|pueblo/.test(t)) return ['Cuéllar me gusta, es de donde soy.', 'Claro que me gusta Cuéllar, es mi casa.'];
-  if (/futbol/.test(t)) return ['El fútbol me da igual, pero los penaltis del minijuego me los tomo en serio.'];
+  if (/futbol|madrid|barca|atleti/.test(t)) return ['Yo, como bot, soy imparcial, pero el Sergio de verdad es del Madrid en fútbol. Y en los penaltis del minijuego me lo tomo en serio.'];
+  if (/musica|cancion|concierto|spotify/.test(t)) return ['La música acompaña cualquier plato y cualquier partida. Sin música la cocina se hace larga.'];
+  if (/anime|manga|pokemon/.test(t)) return ['El anime y el manga tienen historias buenísimas. Además, la comida dibujada siempre da hambre.'];
+  if (/cine|peli|serie/.test(t)) return ['Una buena peli o serie con algo para picar nunca falla.'];
   if (/estudiar|clase|examen/.test(t)) return ['Estudiar, a ratos. Los exámenes se pasan, pero cansan.'];
   return ['Pues $1, ni fu ni fa. Pero si a ti te gusta, algo tendrá.', '$1... déjame pensarlo. Me quedo con un "depende". Y a ti, ¿qué te gusta de $1?', 'No tengo opinión formada sobre $1. Soy un bot, no tengo ni paladar.'];
 }
 const PRIORITY = [
   { k: 'tu_solo', re: /^\W*((y )?tu|y a ti|y tu que|tu que|y tu\?)\W*$/, self: true },
+  { k: 'soy_bot_prio', re: /\b(eres (un |una )?(bot|robot|ia|maquina|programa|persona|real|humano)|eres una ia|eres ia|chatgpt|eres de verdad|eres sergio|hablo con sergio|eres el verdadero|eres tu sergio)\b/, a: [
+    'Soy Sergio-bot, no el Sergio de verdad. Funciono 100% con reglas y palabras clave en tu navegador, como los chats ELIZA de los años 60. Cero IA y cero API.',
+    'Bot de pies a cabeza, nada de IA. Si quieres hablar con el Sergio de verdad, tendrás que escribirle tú.',
+    'Cero IA, cero servidores: soy un puñado de reglas en JavaScript con mucha cara dura.'], hook: 'bot' },
+  { k: 'sergio_otro_equipo', re: /\bsergio (es|va|hincha) (del|de la|de los|de) (barca|barcelona|atleti|atletico|betis|sevilla|valencia|athletic|real sociedad)\b/, a: [
+    'Qué va: en fútbol, Sergio es del Madrid. De ese otro equipo no.',
+    'Nop, ahí te equivocas: en fútbol Sergio es del Madrid.',
+    'Para nada: en fútbol Sergio es madridista.'], hook: 'futbol' },
   { k: 'sobre_sergio', re: /\b(que sabes de sergio|cuentame de sergio|hablame de sergio|dime (algo|cosas) de sergio|quien es sergio|como es sergio|que me cuentas de sergio|datos de sergio|sergio como es|cuentame cosas de sergio|que sabes de el)\b/, a: SOBRE_SERGIO, hook: false },
   { k: 'sergio_solo', re: /^\W*sergio\W*$/, a: ['Ese soy yo, o algo parecido. ¿Qué quieres saber de él?', 'Sergio presente, en versión bot. ¿Qué te cuento?', 'Sí, dime. Soy Sergio-bot, y de Sergio sé lo básico: cocina, Cuéllar y vermú.'], hook: false },
   { k: 'majo', re: /\b(es (muy |un poco )?(majo|buen tio|buena gente|guay|crack|simpatico|gracioso|buen chaval|buena persona|un crack|el mejor)|que majo|que bueno es|me cae bien sergio)\b/, a: OPINA_SERGIO, hook: false },
@@ -439,9 +454,12 @@ const PRIORITY = [
   { k: 'q_donde_trabaja', re: /\b(donde trabajas|en que trabajas|de que trabajas|a que te dedicas|que haces de trabajo)\b/, a: [
     'Ahora mismo, estudiando Cocina y Gastronomía.',
     'De trabajo, de momento nada que contar: estoy en plan estudiante.'], hook: 'trabajo' },
-  { k: 'q_estudios', re: /\b(que estudiaste|que has estudiado|que estudias|donde estudiaste)\b/, a: [
-    'Estudio Cocina y Gastronomía. Mucho fogón y poco sueño.',
-    'Cocina y Gastronomía. Lo mío es práctico.'], hook: 'estudios' },
+  { k: 'q_estudios', re: /\b(que estudiaste|que has estudiado|que estudias|donde estudiaste|que estudia sergio|que estudio sergio|que ha estudiado sergio)\b/, a: [
+    'Estudia Cocina y Gastronomía. Mucho fogón y poco sueño.',
+    'Cocina y Gastronomía. Lo suyo es práctico.'], hook: 'estudios' },
+  { k: 'q_donde_vive_sergio', re: /\b(donde vive sergio|de donde es sergio|donde nacio sergio|de que pueblo es sergio)\b/, a: [
+    'Sergio es de Cuéllar, en Segovia. Cuellarano de toda la vida.',
+    'De Cuéllar (Segovia), tierra de pinares y buen asado.'], hook: 'cuellar' },
   { k: 'q_hermanos', re: /\b(tienes (hermanos|hermana|hermano|mascota|perro|gato|coche|moto|hijos|familia)|vives (solo|con))\b/, a: [
     'De eso no tengo datos, soy un bot. Mi familia es un archivo .js y mi mascota, un bug.',
     'Mi vida personal es un repositorio de GitHub. Poca cosa que contar.',
@@ -494,41 +512,210 @@ function fixTypos(norm) {
   }).join('');
   return changed ? out : norm;
 }
-Object.assign(HOOKS, HOOKS2, HOOKS3, HOOKS4);
-Object.assign(SELF, SELF3, SELF4);
-Object.assign(FOLLOW, FOLLOW2);
+Object.assign(HOOKS, HOOKS2, HOOKS3, HOOKS4, HOOKS5);
+Object.assign(SELF, SELF3, SELF4, SELF5);
+Object.assign(FOLLOW, FOLLOW2, FOLLOW5);
+
+function convertUnit(valStr, u1Raw, u2Raw) {
+  const v = parseFloat(valStr.replace(',', '.'));
+  const normU = (u) => {
+    if (/^(c|celsius|centigrados)$/.test(u)) return ['temp', 'c', '°C'];
+    if (/^(f|fahrenheit)$/.test(u)) return ['temp', 'f', '°F'];
+    if (/^tazas?$/.test(u)) return ['vol', 240, 'tazas'];
+    if (/^cucharadas?$/.test(u)) return ['vol', 15, 'cucharadas'];
+    if (/^cucharaditas?$/.test(u)) return ['vol', 5, 'cucharaditas'];
+    if (/^(l|litros?)$/.test(u)) return ['vol', 1000, 'l'];
+    if (/^ml$/.test(u)) return ['vol', 1, 'ml'];
+    if (/^(kg|kilos?)$/.test(u)) return ['mass', 1000, 'kg'];
+    if (/^(g|gramos?)$/.test(u)) return ['mass', 1, 'g'];
+    if (/^(lb|libras?)$/.test(u)) return ['mass', 453.592, 'lb'];
+    if (/^(oz|onzas?)$/.test(u)) return ['mass', 28.3495, 'oz'];
+    if (/^(km|kilometros?)$/.test(u)) return ['len', 1000, 'km'];
+    if (/^millas?$/.test(u)) return ['len', 1609.34, 'millas'];
+    if (/^(m|metros?)$/.test(u)) return ['len', 1, 'm'];
+    if (/^cm$/.test(u)) return ['len', 0.01, 'cm'];
+    if (/^pulgadas?$/.test(u)) return ['len', 0.0254, 'pulgadas'];
+    return null;
+  };
+  const a = normU(u1Raw), b = normU(u2Raw);
+  if (!a || !b || a[0] !== b[0]) return 'Esas dos unidades no son del mismo tipo, ni la calculadora de bolsillo hace magia.';
+  let res;
+  if (a[0] === 'temp') {
+    if (a[1] === b[1]) res = v;
+    else res = a[1] === 'c' ? (v * 9) / 5 + 32 : ((v - 32) * 5) / 9;
+  } else {
+    res = (v * a[1]) / b[1];
+  }
+  const fmt = String(Math.round(res * 100) / 100).replace('.', ',');
+  return `${valStr} ${a[2]} son aproximadamente ${fmt} ${b[2]}.`;
+}
+
 export function createBot() {
-  let negRun = 0, negIdx = 0, last = '', topic = '', turn = 0, lastKey = '', name = '', lastAnswer = '', pend = 'default', hookAsked = false;
+  let negRun = 0, negIdx = 0, last = '', topic = '', turn = 0, lastKey = '', lastAnswer = '', pend = 'default';
+  let guess = null, trivia = null;
+  const rps = { u: 0, b: 0 }, triviaScore = { ok: 0, total: 0 };
+  const user = { name: '', city: '', age: '', team: '', likes: [], dislikes: [] };
+  const capName = (s) => s.replace(/(^|\s)([a-zñ])/g, (_, a, b) => a + b.toUpperCase());
+  const remember = (arr, v) => { if (v && v.length <= 32 && !arr.includes(v)) { arr.push(v); if (arr.length > 4) arr.shift(); } };
   const used = {};
-  let seenY = false, fuzzy = false, wrapped = '';
+  let seenY = false, seenGreet = false, fuzzy = false, wrapped = '';
   const NEG_TOPICS = ['cocina', 'videojuegos', 'vermu', 'futbol', 'musica', 'plan', 'baloncesto', 'trabajo', 'amor'];
   const pick = (key, arr) => {
     const u = used[key] || (used[key] = new Set());
-    if (u.size >= arr.length) { u.clear(); wrapped = key; }
+    if (u.size >= arr.length) { u.clear(); if (arr.length > 1) wrapped = key; }
     let tries = 0, i;
     do { i = Math.floor(Math.random() * arr.length); tries++; } while ((u.has(i) || arr[i] === lastAnswer) && tries < 40);
     u.add(i);
     return arr[i];
   };
-  const finish = (s) => { s = s.charAt(0).toUpperCase() + s.slice(1); lastAnswer = s; return s; };
+  const finish = (s, allowName = false) => {
+    s = s.charAt(0).toUpperCase() + s.slice(1);
+    if (allowName && user.name && turn > 2 && Math.random() < .14 && !s.includes(user.name)) {
+      s = user.name + ', ' + s.charAt(0).toLowerCase() + s.slice(1);
+    }
+    lastAnswer = s;
+    return s;
+  };
   const hookFor = (key) => pick('h_' + key, HOOKS[key] || HOOKS.default);
   const withHook = (ans, key) => ans.trim().endsWith('?') ? ans : ans + ' ' + hookFor(key);
   const ACK = ['Ya veo.', 'Anda, mira.', 'Vale, vale.', 'Qué bien.', 'Te sigo.', 'Entendido.', 'Mola.'];
+  const NO_HOOK = new Set(['ok_cierre', 'callate', 'adios', 'buenasnoches']);
+  const UTILITY = new Set(['mates', 'porcentaje', 'raiz', 'aleatorio', 'moneda', 'horafecha', 'diafecha', 'elige', 'que_ceno', 'bola8', 'conversor']);
+  const CATCHALL = new Set(['soy', 'estoy', 'siento', 'necesito', 'quiero', 'nopuedo', 'creo', 'tengo', 'porque', 'gusta', 'odio', 'pregunta']);
+  const learnFrom = (text, norm) => {
+    let m;
+    if ((m = norm.match(/\b(?:me llamo|mi nombre es|puedes llamarme|llamame|me dicen|mi apodo es) ([a-zñ]{2,20})\b/))) user.name = capName(m[1]);
+    else if ((m = text.match(/\bsoy ([A-ZÁÉÍÓÚÑ][a-zñáéíóú]{2,18})\b/)) && !/^(De|Del|El|La|Un|Una|Muy|Tan|Bastante|Español|Española|Madridista|Culé)$/i.test(m[1])) user.name = m[1];
+    if ((m = norm.match(/\b(?:tengo|cumplo) (\d{1,2}) (?:anos|años)\b/))) user.age = m[1];
+    if ((m = norm.match(/\b(?:soy de|vivo en) ([a-zñ]+(?: [a-zñ]+)?)(?=\s+(?:y|pero|aunque|desde|hace)\b|[.,!?]|$)/))) {
+      if (!/^(el|la|los|las|un|una|madridista|barca|atleti|futbol|eso|aqui|alli)$/.test(m[1])) user.city = capName(m[1]);
+    }
+    if ((m = norm.match(/\b(?:soy del|voy con el|mi equipo es el?) (real madrid|madrid|barca|barcelona|atleti|atletico(?: de madrid)?)\b/))) {
+      user.team = /madrid/.test(m[1]) && !/atletico/.test(m[1]) ? 'Real Madrid' : /barc/.test(m[1]) ? 'Barça' : 'Atleti';
+    }
+    if ((m = norm.match(/\bno me (?:gusta|gustan|mola|molan|interesa|apetece) (?:nada |mucho )?(?:el |la |los |las )?([a-zñ ]{3,28})(?=[.,!?]|$)/))) {
+      const idx = norm.indexOf(m[1], m.index);
+      remember(user.dislikes, clean(text.slice(idx, idx + m[1].length)));
+    } else if ((m = norm.match(/\bme (?:gusta|gustan|encanta|encantan|flipa|mola) (?:mucho )?(?:el |la |los |las )?([a-zñ ]{3,28})(?=[.,!?]|$)/))) {
+      const idx = norm.indexOf(m[1], m.index);
+      remember(user.likes, clean(text.slice(idx, idx + m[1].length)));
+    }
+  };
   return {
     greet() { return 'Ey, soy Sergio-bot: un chat hecho solo con reglas, sin IA. Pregúntame lo que quieras de Sergio, de cocina, vermú, videojuegos, baloncesto o lo que te apetezca. Escribe frases completas y con contexto y te entiendo mejor.'; },
     reply(raw) {
-      turn++;
+      const top = !seenY && !seenGreet && !fuzzy;
+      if (top) turn++;
       const text = (raw || '').trim();
       if (!text) return finish(pick('empty', EMPTY));
       if (text.length > 280) return finish(pick('long', LONG));
       const low = text.toLowerCase();
       let norm = strip(low);
-      if (norm === last) return finish(pick('repeat', REPEAT));
-      last = norm;
-      if (norm.length <= 24) norm = norm.replace(/([aeiouys])\1+/g, '$1');
-      if (!/[aeiouáéíóú]/i.test(norm) && norm.length > 5) return finish(pick('nonsense', NONSENSE));
+      if (top) {
+        const allowRepeat = /^\W*(piedra|papel|tijeras?|trivial|otra|otra pregunta|dado|cara o cruz)\W*$/.test(norm);
+        if (!allowRepeat && norm === last) return finish(pick('repeat', REPEAT));
+        last = norm;
+      }
+      if (norm.length <= 24) norm = norm.replace(/([aeiouys])\1{2,}/g, '$1');
+      if (!/[aeiou]/.test(norm) && norm.length > 5) return finish(pick('nonsense', NONSENSE));
       if (/^[^a-zñ0-9]+$/.test(norm)) return finish(pick('fallback', FALLBACK));
       if (norm.split(/\s+/).some(w => /[^aeiouy\s\d]{5,}/.test(w.replace(/[^a-zñ]/g, '')) && w.length >= 5)) return finish(pick('nonsense', NONSENSE));
+      if (top) learnFrom(text, norm);
+
+      // Minijuego activo: Adivina el número (1-20)
+      if (guess) {
+        if (/^\W*(me rindo|salir|parar|cancelar|basta|dime cual era)\W*$/.test(norm)) {
+          const n = guess.n; guess = null;
+          return finish(`Era el ${n}. Otra vez será.`);
+        }
+        const mn = norm.match(/^\W*(\d{1,2})\W*$/);
+        if (mn) {
+          const g = +mn[1];
+          guess.tries++;
+          if (g < 1 || g > 20) return finish('Tiene que ser un número entre 1 y 20.');
+          if (g === guess.n) {
+            const tr = guess.tries; guess = null;
+            return finish(`¡Bingo! Era el ${g}, lo has sacado en ${tr} ${tr === 1 ? 'intento' : 'intentos'}.`);
+          }
+          return finish(g < guess.n ? 'Más alto. Prueba otro número.' : 'Más bajo. Prueba otro número.');
+        }
+        guess = null; // si cambia de tema, salimos del juego sin estorbar
+      }
+
+      // Minijuego activo: Trivial rápido
+      if (trivia) {
+        const ma = norm.match(/^\W*(?:la )?([abc])\W*$/);
+        if (ma) {
+          const pickOpt = ma[1];
+          const q = trivia; trivia = null;
+          triviaScore.total++;
+          lastKey = 'trivial';
+          if (pickOpt === q.ok) {
+            triviaScore.ok++;
+            return finish(`¡Correcto! ${q.exp} (Llevas ${triviaScore.ok}/${triviaScore.total}). Di "otra" si quieres una más.`);
+          }
+          return finish(`Casi, era la ${q.ok.toUpperCase()}: ${q.exp} (Llevas ${triviaScore.ok}/${triviaScore.total}). Di "otra" si quieres revancha.`);
+        }
+        trivia = null;
+      }
+
+      // Lanzar minijuegos del chat
+      if (/\b(adivina(?:r)? (?:un |el )?numero|piensa un numero|jugamos a adivinar)\b/.test(norm)) {
+        guess = { n: 1 + Math.floor(Math.random() * 20), tries: 0 };
+        return finish('He pensado un número del 1 al 20. Suelta un número y te digo si es más alto o más bajo (o di "me rindo").');
+      }
+      if (/\b(trivial|trivia|hazme una pregunta de trivial|pregunta de trivial|otra de trivial)\b/.test(norm) || (lastKey === 'trivial' && /^\W*(otra|otra pregunta|una mas|mas|siguiente|si|vale|venga|revancha)\W*$/.test(norm))) {
+        const q = pick('trivial', TRIVIAL_Q);
+        trivia = q;
+        lastKey = 'trivial';
+        return finish(`Trivial: ${q.q} ${q.opts} (Responde a, b o c)`);
+      }
+      if (/\b(piedra papel (?:o )?tijera|jugamos a piedra)\b/.test(norm)) {
+        return finish('¡Hecho! Escribe "piedra", "papel" o "tijera" y jugamos.');
+      }
+      { const mrps = norm.match(/^\W*(piedra|papel|tijeras?)\W*$/);
+        if (mrps) {
+          const u = mrps[1].startsWith('tijera') ? 'tijera' : mrps[1];
+          const opts = ['piedra', 'papel', 'tijera'];
+          const b = opts[Math.floor(Math.random() * 3)];
+          if (u === b) return finish(`Yo también saqué ${b}: empate. Marcador: Tú ${rps.u} - ${rps.b} Bot.`);
+          const win = (u === 'piedra' && b === 'tijera') || (u === 'papel' && b === 'piedra') || (u === 'tijera' && b === 'papel');
+          if (win) rps.u++; else rps.b++;
+          return finish(`Yo saqué ${b}: ${win ? 'ganas tú' : 'gano yo'}. Marcador: Tú ${rps.u} - ${rps.b} Bot.`);
+        } }
+
+      // Saludo compuesto ("hola, ¿cómo se hace la tortilla?"): atiende el mensaje real y saluda
+      if (!seenGreet && !seenY && !fuzzy) {
+        const rest = text.replace(/^[¡!\s]*(?:h+o+l+a+|b+u+e+n+a+s+(?!\s+noches\b)|buenos\s+d[ií]as|buenas\s+tardes|h+e+y+|e+y+|w+e+n+a+s+|o+l+a+)\b[!,.:;\s]+/i, '').trim();
+        if (rest !== text && rest.length >= 4 && rest.split(/\s+/).length >= 2) {
+          seenGreet = true;
+          try {
+            const rG = this.reply(rest);
+            seenGreet = false;
+            if (!/^(ey|hola|buenas|¡buenas|¡hombre)/i.test(rG)) return finish('¡Buenas! ' + rG);
+            return rG;
+          } catch (e) { seenGreet = false; }
+        }
+      }
+
+      // Preguntas sobre lo que el bot recuerda del usuario en esta conversación
+      if (/\b(como me llamo|cual es mi nombre|te acuerdas de mi nombre|sabes como me llamo|recuerdas mi nombre)\b/.test(norm)) {
+        return finish(user.name
+          ? `Te llamas ${user.name}. Mira que sí tengo memoria mientras no cierres la ventana.`
+          : 'Todavía no me has dicho cómo te llamas. Dime "me llamo..." y me lo apunto.');
+      }
+      if (/\b(que sabes de mi|que recuerdas de mi|te acuerdas de mi|que te he contado|que datos tienes de mi)\b/.test(norm)) {
+        const parts = [];
+        if (user.name) parts.push(`te llamas ${user.name}`);
+        if (user.age) parts.push(`tienes ${user.age} años`);
+        if (user.city) parts.push(`eres de ${user.city}`);
+        if (user.team) parts.push(`eres del ${user.team}`);
+        if (user.likes.length) parts.push(`te gusta ${user.likes.join(', ')}`);
+        if (user.dislikes.length) parts.push(`no te va ${user.dislikes.join(', ')}`);
+        return finish(parts.length
+          ? `De esta charla me acuerdo de esto: ${parts.join('; ')}. Cuando cierres la ventana se borra todo.`
+          : 'Todavía casi nada: si me cuentas cómo te llamas, de dónde eres o qué te gusta, me lo apunto para esta charla.');
+      }
 
       // "yo poco, tú?" / "y tú?" tras una pregunta del bot: devuelve algo propio y engancha
       const tuEnd = /(^|\W)(y )?tu\W*$/.test(norm.replace(/[¿?]/g, ''));
@@ -551,8 +738,8 @@ export function createBot() {
           seenY = true; try { const r2 = this.reply('hablame de ' + mY[1]); seenY = false; return r2; } catch (e) { seenY = false; }
         } }
       if (/\?\s*$/.test(lastAnswer) && norm.split(/\s+/).length <= 6) {
-        const YES = /^\W*(si+|sip|claro|vale|ok|aja|por supuesto|obvio|pues si|mucho|bastante|a veces|siempre|a menudo|cada dia|de vez en cuando|alguna vez|bueno si|si si|claro que si|si claro|si, claro|pues claro|claro claro|un poco)\W*$/;
-        const NOR = /^\W*(no+|nop|nope|nah|ninguna?|ninguno|nada|ni uno|ni una|para nada|nunca|jamas|tampoco|no tengo|no mucho|no me gusta( nada)?|no se|ni idea|no lo se|que va|casi nunca|pues no|pues nada)\W*$|^\W*no (me gusta|me van|juego|veo|hago|tengo|suelo|bebo|como|cocino|fumo|salgo|leo|practico|escucho|bailo|me interesa|me llama|me apetece|conozco|he)\b.{0,25}$/;
+        const YES = /^\W*(si+|sip|claro|vale|ok|aja|por supuesto|obvio|pues si|mucho|bastante|a veces|siempre|a menudo|cada dia|de vez en cuando|alguna vez|bueno si|si,? (?:si|claro|mucho|bastante|un poco|por supuesto|a veces)|claro que si|pues claro|claro claro|un poco)\W*$/;
+        const NOR = /^\W*(no+|nop|nope|nah|ninguna?|ninguno|nada|ni uno|ni una|para nada|nunca|jamas|tampoco|no tengo|no mucho|no me gusta( nada| eso)?|no se|ni idea|no lo se|que va|casi nunca|pues no|pues nada)\W*$|^\W*no (juego|veo|hago|tengo|suelo|bebo|como|cocino|fumo|salgo|leo|practico|escucho|bailo|me interesa|me llama|me apetece|conozco|he)\b.{0,25}$/;
         const MAY = /^\W*(depende|igual|quizas|tal vez|a lo mejor|puede|segun|ni fu ni fa|mas o menos|no estoy seguro|no estoy segura|puede ser)\W*$/;
         if (NOR.test(norm)) {
           negRun++;
@@ -569,6 +756,11 @@ export function createBot() {
         const rr = [...ALLX, ...RULES].find(x => x.k === lastKey && x.a && x.a.every(t => !/\$/.test(t)));
         if (rr) { const a2 = pick(rr.k, rr.a); return finish(withHook(a2, rr.h || (typeof rr.hook === 'string' ? rr.hook : pend))); }
       }
+      // Si pide receta y hay una errata en el plato (p.ej. "receta de tortila"), corrige antes de rankX
+      if (!fuzzy && /\b(receta|como se hace|como hacer|como preparar|como cocinar)\b/.test(norm)) {
+        const fx = fixTypos(norm);
+        if (fx !== norm) { fuzzy = true; try { const rRec = this.reply(fx); fuzzy = false; return rRec; } catch (e) { fuzzy = false; } }
+      }
       for (const r of PRIORITY) {
         if (r.k === 'tu_solo') continue;
         const m = norm.match(r.re);
@@ -578,10 +770,11 @@ export function createBot() {
         }
         if (r.fn) {
           const caps = m.slice(1).map(c => c ? clean(text.slice(norm.indexOf(c, m.index), norm.indexOf(c, m.index) + c.length)) : '');
+          if (r.k === 'yo_hago' && caps[0]) remember(user.likes, caps[0]);
           const arr = r.fn(caps);
           let ans = pick((r.plain ? 'yh' : 'opina') + (caps[0] || ''), arr).replace(/\$1/g, caps[0] || 'eso');
           if (r.plain) { ans = ans.charAt(0).toUpperCase() + ans.slice(1); return finish(withHook(ans, pend)); }
-          const key = /vermu/.test(norm) ? 'vermu' : /cocin|comer|gastron/.test(norm) ? 'cocina' : /basket|baloncesto/.test(norm) ? 'baloncesto' : /videojuego|jugar/.test(norm) ? 'videojuegos' : 'default';
+          const key = /vermu/.test(norm) ? 'vermu' : /cocin|comer|gastron/.test(norm) ? 'cocina' : /basket|baloncesto/.test(norm) ? 'baloncesto' : /videojuego|jugar/.test(norm) ? 'videojuegos' : /futbol|madrid|barca|atleti/.test(norm) ? 'futbol' : /musica|cancion/.test(norm) ? 'musica' : /amor|pareja|novi/.test(norm) ? 'amor' : 'default';
           pend = key; lastKey = key;
           return finish(withHook(ans, key));
         }
@@ -605,25 +798,45 @@ export function createBot() {
         else if (ans === '$FECHA') ans = 'Hoy es ' + new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) + ', según tu dispositivo.';
         else if (ans === '$PCT') { const a = parseFloat(m[1].replace(',', '.')), b = parseFloat(m[2].replace(',', '.')); const v = Math.round(a * b) / 100; ans = a + '% de ' + b + ' es ' + String(v).replace('.', ',') + '. Regla de tres y listo.'; }
         else if (ans === '$RAIZ') { const v = Math.sqrt(+m[1]); ans = 'La raíz cuadrada de ' + m[1] + ' es ' + String(Math.round(v * 1000) / 1000).replace('.', ',') + '.'; }
+        else if (ans === '$CENA') ans = pick('cenas', CENAS);
+        else if (ans === '$BOLA8') ans = 'Bola 8 dice: ' + pick('bola8', BOLA8);
+        else if (ans === '$CONV') ans = convertUnit(m[1], m[2], m[3]);
         else if (ans === '$MATES') {
-          const a = +m[1], b = +m[3], o = m[2];
-          const v = /^(\+|mas)$/.test(o) ? a + b : /^(-|menos)$/.test(o) ? a - b : a * b;
-          ans = a + ' ' + (/^(\+|mas)$/.test(o) ? '+' : /^(-|menos)$/.test(o) ? '-' : 'x') + ' ' + b + ' = ' + v + '. Calculadora de bolsillo, a tu servicio.';
+          const a = parseFloat(m[1].replace(',', '.')), b = parseFloat(m[3].replace(',', '.')), o = m[2];
+          if (/^(\/|entre|dividido(?: entre)?)$/.test(o)) {
+            ans = b === 0 ? 'Dividir entre cero rompe hasta a un bot. Prueba con otro número.' : m[1] + ' / ' + m[3] + ' = ' + String(Math.round((a / b) * 1000) / 1000).replace('.', ',') + '. Calculadora de bolsillo, a tu servicio.';
+          } else {
+            const v = /^(\+|mas)$/.test(o) ? a + b : /^(-|menos)$/.test(o) ? a - b : a * b;
+            const rv = Math.round(v * 1000) / 1000;
+            ans = m[1] + ' ' + (/^(\+|mas)$/.test(o) ? '+' : /^(-|menos)$/.test(o) ? '-' : 'x') + ' ' + m[3] + ' = ' + String(rv).replace('.', ',') + '. Calculadora de bolsillo, a tu servicio.';
+          }
         } else if (/\$\d/.test(ans)) {
           const ans0 = ans;
-          ans = ans.replace(/\$(\d)/g, (_, n) => { const c = caps[+n - 1] || ''; return ['vivo_en', 'soy_de', 'me_llamo2'].includes(r.k) ? c.replace(/(^|\s)([a-zñ])/g, (x, a, b) => a + b.toUpperCase()) : c; });
+          ans = ans.replace(/\$(\d)/g, (_, n) => { const c = caps[+n - 1] || ''; return ['vivo_en', 'soy_de', 'me_llamo2'].includes(r.k) ? capName(c) : c; });
           if (/\$\d|\s{2}/.test(ans) || /\s[.,?!]/.test(ans) || (ans0.match(/\$\d/g) || []).some(x => !caps[+x[1] - 1])) continue;
         }
         if (wrapped === r.k) { ans = 'Ya habíamos hablado de esto, pero te lo digo de otra forma: ' + ans.charAt(0).toLowerCase() + ans.slice(1); wrapped = ''; }
         const hk = r.h || 'default';
+        if (UTILITY.has(r.k)) {
+          return finish(ans, false);
+        }
         pend = r.h ? hk : pend; lastKey = r.k;
-        if (r.h) ans = withHook(ans, hk);
-        else if (pend !== 'default' && Math.random() < .35) ans = withHook(ans, pend);
-        return finish(ans);
+        if (!NO_HOOK.has(r.k)) {
+          if (r.h) ans = withHook(ans, hk);
+          else if (pend !== 'default' && Math.random() < .35) ans = withHook(ans, pend);
+        } else {
+          pend = 'default';
+        }
+        return finish(ans, !NO_HOOK.has(r.k));
       }
       for (const r of RULES) {
         const m = norm.match(r.re);
         if (!m) continue;
+        // Antes de caer en una regla genérica tipo "me gusta X", corrige erratas (ej. "ftbol" -> "futbol")
+        if (!fuzzy && CATCHALL.has(r.k)) {
+          const fx = fixTypos(norm);
+          if (fx !== norm) { fuzzy = true; try { const rFx = this.reply(fx); fuzzy = false; return rFx; } catch (e) { fuzzy = false; } }
+        }
         const caps = [];
         for (let i = 1; i < m.length; i++) {
           if (m[i] == null) { caps.push(''); continue; }
@@ -635,7 +848,6 @@ export function createBot() {
           ans = ans.replace(/\$(\d)/g, (_, n) => caps[+n - 1] || caps.find(Boolean) || '');
           if (/\$\d|\s{2}/.test(ans) || /\s[.,?!]/.test(ans)) { ans = pick('fallback', FALLBACK); }
         }
-        if (r.k === 'nombre' && caps[0]) name = caps[0];
         const hookKey = HOOKS[{ cocina: 'cocina', vermu: 'vermu', videojuegos: 'videojuegos', baloncesto: 'baloncesto', estudios: 'estudios', cuellar: 'cuellar', plan: 'plan', musica: 'musica', trabajo: 'trabajo' }[r.k]] ? r.k : null;
         if (hookKey) {
           pend = hookKey;
@@ -645,17 +857,17 @@ export function createBot() {
         } else if (['hola', 'tu', 'saludo2'].includes(r.k)) {
           pend = 'default'; ans = withHook(ans, 'default');
         }
-        if (name && turn > 2 && Math.random() < .12 && !ans.includes(name)) ans = name + ', ' + ans.charAt(0).toLowerCase() + ans.slice(1);
         lastKey = r.k;
         if (text.length > 14 && !['hola', 'adios', 'gracias', 'si', 'no', 'pregunta'].includes(r.k)) topic = text;
-        return finish(ans);
+        return finish(ans, !NO_HOOK.has(r.k));
       }
+      // Antes de caer en respuesta genérica, intenta corregir erratas de 1 letra
+      if (!fuzzy) { const fx = fixTypos(norm); if (fx !== norm) { fuzzy = true; try { const r3 = this.reply(fx); fuzzy = false; return r3; } catch (e) { fuzzy = false; } } }
       // sin regla: si hay hilo, reconoce y sigue con él; si no, guía
       if (norm.split(/\s+/).length <= 7 && pend !== 'default') {
         return finish(pick('ack', ACK) + ' ' + hookFor(pend));
       }
       if (topic && turn > 3 && Math.random() < .3) { const t = topic; topic = ''; return finish(pick('memory', MEMORY).replace('$1', t.length > 60 ? t.slice(0, 57) + '...' : t)); }
-      if (!fuzzy) { const fx = fixTypos(norm); if (fx !== norm) { fuzzy = true; try { const r3 = this.reply(fx); fuzzy = false; return r3; } catch (e) { fuzzy = false; } } }
       lastKey = '';
       const isQ = /\?/.test(text) || /^(que|como|cual|cuales|cuando|donde|por que|quien|quienes|cuanto|cuantos|puedes|sabes|eres|tienes|hay|se )\b/.test(norm);
       const f = isQ ? pick('fallbackq', FALLBACK_Q) : pick('fallback', FALLBACK_S.concat(FALLBACK));

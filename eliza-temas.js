@@ -37,7 +37,7 @@ export const EXTRA = [
   T('aleatorio', /\b(dado|tira un dado|lanza un dado|numero aleatorio|dime un numero|numero al azar|numero del 1 al)\b/, ['$R6']),
   T('moneda', /\b(cara o cruz|lanza una moneda|tira una moneda|moneda al aire)\b/, ['$MONEDA']),
   T('elige', /\b(?:prefieres|que prefieres|elige entre|que es mejor|eliges) (?:ser )?(.+?) o (.+?)\W*$/, ['Entre $1 y $2... me quedo con $2. Pero luego cambio.', 'Uf, difícil. $1 tiene su aquel, pero me tira más $2.', 'Voto por $1. Y no admito reclamaciones.', 'Lo mío es $2, sin duda. Hoy, al menos.', 'Empate técnico. Qué incómodo. Para desempatar: $1.']),
-  T('mates', /(\d+)\s*(\+|mas|-|menos|\*|x|por)\s*(\d+)/, ['$MATES']),
+  T('mates', /(\d+(?:[.,]\d+)?)\s*(\+|mas|-|menos|\*|x|por|\/|dividido entre|dividido|entre)\s*(\d+(?:[.,]\d+)?)/, ['$MATES']),
   /* ---------- Sobre el bot ---------- */
   T('comofunciona', /\b(como funcionas|como estas hecho|que tecnologia|con que estas hecho|como te han hecho|eres programa)\b/, ['Funciono con reglas: busco palabras clave en lo que escribes y respondo con frases preparadas. Nada de IA ni servidores.', 'Soy un puñado de reglas en JavaScript, corriendo en tu navegador. No salgo de tu móvil.', 'Mi truco: detecto palabras y contesto con gracia. Lo demás es cara dura.'], 'bot'),
   T('quienhizo', /\b(quien te hizo|quien te creo|quien te ha hecho|quien te programo|quien te ha programado|tu creador|tu dueno)\b/, ['Me han montado para la página de Sergio, en plan broma.', 'Me hicieron para que la web tuviera algo de charla. El resultado es lo que ves.', 'Un creador con ganas de reírse. El resultado soy yo.']),
