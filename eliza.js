@@ -8,6 +8,7 @@ import { EXTRA3, HOOKS4, SELF4, FOLLOW2 } from './eliza-temas3.js';
 import { EXTRA4, PRIOR4, POSACK, EMPACK, REACT_POS, REACT_EMP, REACT_NEU } from './eliza-temas4.js';
 import { EXTRA5, RECIPES5, HOOKS5, SELF5, FOLLOW5, TRIVIAL_Q, CENAS, BOLA8 } from './eliza-temas5.js';
 import { analyze, respond, followUp, keywordReply, statementReply } from './eliza-comprende.js';
+import { personaReply, AMIGOS_YO } from './eliza-persona.js';
 const ALLX = [...EXTRA4, ...RECIPES5, ...EXTRA2, ...EXTRA3, ...EXTRA, ...EXTRA5];
 
 const strip = (s) => s.replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u').replace(/ç/g, 'c');
@@ -728,18 +729,18 @@ const AMIGOS = [
 ];
 /* Opiniones de broma sobre amigos concretos (texto pedido por Daniel; Abel, Pablo y Vasil, solo bromas genéricas). */
 const AMIGO_OP = {
-  rallado: ['Nicolás "el rallado" anda por Burgos. Y yo de la gente de Burgos no opino, puta Burgos.', 'Nicolás "el rallado": está en Burgos, no quiero opinar de alguien que esta en Burgos, que no vuelva.'],
-  tesla: ['Nicolás "Tesla" mide 4 metros y fuma más que un camionero. Esta en una competición con Edgar a ver quien se muere antes, de momento va perdiendo el pringao.', 'Nicolás "Tesla": 4 metros de altura y más humo que un camionero, es rojo y es 09, viste "baggie" a ver si asi le dan un bagginazo.'],
-  david: ['David es el de las panchitas. Con ese título no hace falta más.', 'David, el de las panchitas. Una leyenda del uso de los dedos, me quita terreno el cabrón.'],
+  rallado: ['Nicolás "el rallado" anda por Burgos. Y yo de la gente de Burgos no opino, puta Burgos.', 'Nicolás "el rallado" está en Burgos. No quiero opinar de alguien que está en Burgos, que no vuelva.'],
+  tesla: ['Nicolás "Tesla" mide 4 metros y fuma más que un camionero. Está en una competición con Edgar a ver quién se muere antes; de momento va perdiendo, el pringao.', 'Nicolás "Tesla": 4 metros de altura y más humo que un camionero. Es rojo y es 09, y viste "baggie" a ver si así le dan un bagginazo.'],
+  david: ['David es el de las panchitas. Con ese título no hace falta más.', 'David, el de las panchitas. Una leyenda del uso de los dedos; me quita terreno el cabrón.'],
   dani: ['Dani es bien majo. Y lo digo sin que me obliguen... bueno, un poco sí.', 'Dani, bien majo. Cinco estrellas, sin letra pequeña.'],
   jose: ['José es el de las hachas y esas cosas. Mejor llevarse bien con él.', 'José, el de las hachas y esas cosas. Yo, con respeto.'],
-  jairo: ['Jairo no sale de casa y tiene una rata de mascota. Plan tranquilo y compañía peluda.', 'Jairo, que no sale de casa y tiene de mascota una rata. Cada uno con su rollo.'],
+  jairo: ['Jairo no sale de casa y tiene una rata de mascota. Plan tranquilo y compañía peluda.', 'Jairo, que no sale de casa y tiene una rata de mascota. Cada uno con su rollo.'],
   pedro: ['Pedro, que si fuese mujer sería un quesito. Lo dice la gente, yo solo lo repito.', 'De Pedro dicen que, si fuese mujer, sería un quesito. Yo me limito a pasar el mensaje.'],
-  yeray: ['Pues Yeray que no se caya con el tema del PP. Que voy a opinar, cada uno con sus aficiones aunque desde luego hay algunas que son peores.', 'De todos los que me puedes pedir opinion de su grupo me pides la de Yeray. ¿En serio? \n no se muy bien que opinar vive en su burbuja de feijoo y la religión, tal vez si le cosen la boca cambia mi opinion, tal vez.'],
+  yeray: ['Pues Yeray, que no se calla con el tema del PP. ¿Qué voy a opinar? Cada uno con sus aficiones, aunque desde luego hay algunas que son peores.', 'De todos los que me puedes pedir del grupo, me pides la opinión de Yeray. ¿En serio?\nNo sé muy bien qué opinar. Vive en su burbuja de Feijóo y la religión. Tal vez, si le cosen la boca, cambie mi opinión. Tal vez.'],
   nicolas: ['Hay dos Nicolás: "el rallado", que anda por Burgos, y "Tesla", que mide 4 metros y fuma más que un camionero. ¿De cuál quieres opinión?'],
-  abel: ['De Abel prefiero no opinar, que a veces esta con la hermana de ibai y cuando no lo esta, se va con con una moza por dia.', 'Abel es un amigo de Sergio. De ahí no paso, que luego se entera (lo de la hermana de ibai y ser un putero).'],
-  pablo: ['De Pablo lo unico que puedo decir es que le queda poco mas de un año para que lo suyo se empieze a consider delito.', 'Pablo es un amigo de Sergio. Pablo es 010. A Pablo la gustan las 013. Pablo es un desalmado. Pablo no cumple con mis estandares de Feminismo. Pablo piensa que las compresas tendrían que subir de precio. Yo no, tendrían que ser gratis joder. Pablo mide 1.60 (mas o menos). Yo mido 1.87 (un par de centimetros mas un par menos)'],
-  vasil: ['Aaaaah vasil ese que se lio con Uxue, uf pobrecito.', 'Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue.']
+  abel: ['De Abel prefiero no opinar, que a veces está con la hermana de Ibai y, cuando no lo está, se va con una moza por día.', 'Abel es un amigo de Sergio. De ahí no paso, que luego se entera (lo de la hermana de Ibai y ser un putero).'],
+  pablo: ['De Pablo lo único que puedo decir es que le queda poco más de un año para que lo suyo se empiece a considerar delito.', 'Pablo es un amigo de Sergio. Pablo es 010. A Pablo le gustan las 013. Pablo es un desalmado. Pablo no cumple con mis estándares de feminismo. Pablo piensa que las compresas tendrían que subir de precio. Yo no: tendrían que ser gratis, joder. Pablo mide 1,60 (más o menos). Yo mido 1,87 (un par de centímetros más o un par menos).'],
+  vasil: ['Aaaaah, Vasil, ese que se lio con Uxue. Uf, pobrecito.', 'Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue, Vasil, Uxue.']
 };
 const AMIGO_RE = /\b(?:(?:el )?rallado|tesla|david|dani|jose|jairo|pedro|yeray|abel|pablo|vasil|nicolas)\b/g;
 
@@ -964,16 +965,34 @@ export function createBot() {
       {
         const nA = norm.replace(/[¿?¡!]/g, ' ');
         const names = [...new Set((nA.match(AMIGO_RE) || []).map(x => /rallado/.test(x) ? 'rallado' : x))];
-        const askOp = /\b(opinion|opinas|piensas|te parece|que tal es|que tal|como es|que sabes|que me cuentas|que me dices|hablame|cuentame|quien es|dime algo|que opinas)\b/.test(nA);
-        const ctxF = friendsCtx || /\b(sergio|amigo|amigos|colega|colegas|panda|grupo)\b/.test(nA);
-        if (names.length && askOp && ctxF && !/\b(me llamo|mi nombre|soy)\b/.test(nA)) {
+        const askOp = /\b(opinion|opinas|opina|piensas|piensa|dices|te parece|que tal es|que tal|como es|que sabes|que me cuentas|que me dices|hablame|cuentame|quien es|dime algo|de que va|que onda|que rollo)\b/.test(nA);
+        const saysMe = /\b(me llamo|mi nombre|soy|se llama|llamo)\b/.test(nA);
+        // Opinión de un amigo: no necesita contexto previo ("que opinas de yeray", "que opina sergio de yeray")
+        if (names.length && askOp && !saysMe) {
           friendsCtx = true;
           const outs = names.slice(0, 3).map(n => pick('amigo_' + n, AMIGO_OP[n]));
           return finish(outs.join(' '));
         }
+        // "tus/mis amigos", "tu grupo", "tu panda", "con quién sales": el bot habla en primera persona
+        if (/\b(?:tus|tu) (?:amigos|amigas|colegas|panda|pandilla|cuadrilla|grupo(?: de amigos)?|gente|colegas)\b|\b(?:con quien (?:sales|quedas|sueles salir|vas de fiesta|te juntas|andas|vas)|tienes (?:amigos|colegas|panda|pandilla)|quienes son tus)\b|\b(?:tu|tus) amig/.test(nA) && !/\b(mis amigos|mi grupo|mi panda)\b/.test(nA)) {
+          friendsCtx = true;
+          return finish(pick('amigos_yo', AMIGOS_YO));
+        }
         if (/\b(amigos|amigas|colegas|panda|pandilla|cuadrilla|grupo de amigos|gente de sergio)\b/.test(nA) && /\bsergio\b/.test(nA)) {
           friendsCtx = true;
           return finish(pick('amigos', AMIGOS));
+        }
+      }
+      // Sergio-bot en personaje: preguntas en 2ª persona sobre su vida se contestan en 1ª persona, solo con datos confirmados
+      {
+        const pr = personaReply(norm, pick);
+        if (pr) {
+          if (pr.calle) {
+            addrAsked = true;
+            return finish(pick('addr_yo', ['Vivo en la calle Hirijuelas.', 'Mi calle es Hirijuelas.', 'En la calle Hirijuelas.']));
+          }
+          pend = 'default'; lastKey = '';
+          return finish(pr.text);
         }
       }
       // Seguimientos de una respuesta comprendida ("y por qué", "y tú", "en serio", "cuéntame más")
