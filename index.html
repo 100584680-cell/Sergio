@@ -212,6 +212,11 @@
       box-shadow: var(--shadow);
     }
 
+    .compat-intro { margin: 0 0 6px; color: var(--mute); line-height: 1.55; }
+    .compat-out { margin-top: 10px; }
+    .compat-hist { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; font-size: .82rem; color: var(--mute); }
+    .compat-hist[hidden] { display: none; }
+    .compat-hist b { padding: 5px 11px; border-radius: 99px; background: var(--bg2); border: 1px solid var(--line); color: var(--ink); font-weight: 700; }
     .compat label {
       font-weight: 700;
       font-size: .86rem;
@@ -2643,16 +2648,18 @@
           </div>
         </div>
         <form class="compat reveal" id="compatForm" autocomplete="off">
+          <p class="compat-intro">Escribe tu nombre y el test calcula cuánto encajas con Sergio. Ciencia dudosa: el mismo nombre da siempre el mismo resultado.</p>
           <label for="compatName">Tu nombre</label>
           <div class="compat-row">
             <input id="compatName" type="text" maxlength="24" placeholder="Escríbelo aquí" required>
             <button class="btn primary" type="submit">Calcular</button>
           </div>
-          <div class="compat-out" id="compatOut" hidden aria-live="polite">
-            <div class="compat-num"><span id="compatNum">0</span>%</div>
+          <div class="compat-out" id="compatOut" aria-live="polite">
+            <div class="compat-num"><span id="compatNum">--</span>%</div>
             <div class="meter-bar"><i id="compatBar"></i></div>
-            <p id="compatTxt"></p>
+            <p id="compatTxt">Aquí saldrá tu resultado.</p>
           </div>
+          <div class="compat-hist" id="compatHist" hidden><span>Probados</span></div>
         </form>
       </div>
     </section>
@@ -4323,6 +4330,12 @@
             if (k < 1) requestAnimationFrame(tick);
           })(t0);
           if (pct >= 92) confetti(50);
+          const hist = $('#compatHist'); hist.hidden = false;
+          const raw = $('#compatName').value.trim();
+          [...hist.querySelectorAll('b')].forEach(b => { if (b.dataset.k === name) b.remove(); });
+          const chip = document.createElement('b'); chip.dataset.k = name; chip.textContent = raw + ' ' + pct + '%';
+          hist.insertBefore(chip, hist.children[1] || null);
+          while (hist.querySelectorAll('b').length > 5) hist.lastElementChild.remove();
         });
       })();
 
