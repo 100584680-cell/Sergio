@@ -2,6 +2,7 @@
    Solo afirma de Sergio lo que ya es público en la web: cuellarano, 18 años, cocinero (commis en
    La Brasería de Cuéllar, ciclos de Cocina y Gastronomía), videojuegos, vermú, gastronomía, antiguo
    jugador de baloncesto, feminista, ~1,85 m, compresas gratis. Todo lo demás son bromas sobre el propio bot. */
+import { EXTRA, HOOKS2 } from './eliza-temas.js';
 
 const strip = (s) => s.replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u');
 
@@ -452,6 +453,7 @@ const PRIORITY = [
   { k: 'poco_mucho', re: /^\W*(yo )?(poco|mucho|bastante|regular|nada|algo|a veces|de vez en cuando|casi nada|un poco|no mucho|bien|mal|normal|asi asi)\W*(y tu|tu)?\W*$/, short: true }
 ];
 
+Object.assign(HOOKS, HOOKS2);
 export function createBot() {
   let last = '', topic = '', turn = 0, lastKey = '', name = '', lastAnswer = '', pend = 'default', hookAsked = false;
   const used = {};
@@ -512,6 +514,32 @@ export function createBot() {
         const hk = typeof r.hook === 'string' ? r.hook : 'default';
         pend = hk; lastKey = r.k;
         return finish(withHook(ans, hk));
+      }
+      for (const r of EXTRA) {
+        const m = norm.match(r.re);
+        if (!m) continue;
+        const caps = [];
+        for (let i = 1; i < m.length; i++) {
+          if (m[i] == null) { caps.push(''); continue; }
+          const idx = norm.indexOf(m[i], m.index);
+          caps.push(clean(reflect(text.slice(idx, idx + m[i].length))));
+        }
+        let ans = pick(r.k, r.a);
+        if (ans === '$R6') ans = 'Dado lanzado: ha salido un ' + (1 + Math.floor(Math.random() * 6)) + '.';
+        else if (ans === '$MONEDA') ans = Math.random() < .5 ? 'Cara.' : 'Cruz.';
+        else if (ans === '$MATES') {
+          const a = +m[1], b = +m[3], o = m[2];
+          const v = /^(\+|mas)$/.test(o) ? a + b : /^(-|menos)$/.test(o) ? a - b : a * b;
+          ans = a + ' ' + (/^(\+|mas)$/.test(o) ? '+' : /^(-|menos)$/.test(o) ? '-' : 'x') + ' ' + b + ' = ' + v + '. Calculadora de bolsillo, a tu servicio.';
+        } else if (/\$\d/.test(ans)) {
+          ans = ans.replace(/\$(\d)/g, (_, n) => caps[+n - 1] || '');
+          if (/\$\d|\s{2}/.test(ans) || /\s[.,?!]/.test(ans) || !caps[0] || !caps[1]) continue;
+        }
+        const hk = r.h || 'default';
+        pend = r.h ? hk : pend; lastKey = r.k;
+        if (r.h) ans = withHook(ans, hk);
+        else if (pend !== 'default' && Math.random() < .35) ans = withHook(ans, pend);
+        return finish(ans);
       }
       for (const r of RULES) {
         const m = norm.match(r.re);
