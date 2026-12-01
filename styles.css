@@ -1950,6 +1950,10 @@ footer .btn.ghost {
   -webkit-tap-highlight-color: transparent;
 }
 
+.dock .dock-bot { touch-action: none; user-select: none; -webkit-user-select: none; transition: transform .25s var(--ease), opacity .3s, min-width .3s, padding .3s; }
+.dock .dock-bot.dragging { transition: none; }
+.dock .dock-bot.gone { opacity: 0; pointer-events: none; }
+
 .dock .e {
   font-size: 1.25rem;
   line-height: 1.1;

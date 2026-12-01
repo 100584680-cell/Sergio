@@ -344,3 +344,14 @@ setTimeout(renderExtraRecords, 0);
     openDlg(dlg);
   }));
 })();
+
+/* Entrada directa al Sergio-bot desde el dock de la portada (?bot=1) */
+(function autoOpenBot() {
+  if (!/[?&]bot=1\b/.test(location.search)) return;
+  const go = () => {
+    const btn = document.querySelector('[data-open-chat]');
+    if (btn) btn.click();
+    history.replaceState(null, '', location.pathname);
+  };
+  if (document.readyState === 'complete') setTimeout(go, 50); else addEventListener('load', () => setTimeout(go, 50));
+})();
