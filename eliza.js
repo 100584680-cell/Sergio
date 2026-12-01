@@ -3,8 +3,10 @@
    La Brasería de Cuéllar, ciclos de Cocina y Gastronomía), videojuegos, vermú, gastronomía, antiguo
    jugador de baloncesto, feminista, ~1,85 m, compresas gratis. Todo lo demás son bromas sobre el propio bot. */
 import { EXTRA, HOOKS2 } from './eliza-temas.js';
+import { EXTRA2, HOOKS3, SELF3, FOLLOW, NEGACK, YESACK, MAYBEACK, FALLBACK_Q, FALLBACK_S } from './eliza-temas2.js';
+const ALLX = [...EXTRA2, ...EXTRA];
 
-const strip = (s) => s.replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u');
+const strip = (s) => s.replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u').replace(/ç/g, 'c');
 
 const SWAP = {
   yo: 'tú', me: 'te', mi: 'tu', mis: 'tus', mio: 'tuyo', mia: 'tuya', conmigo: 'contigo',
@@ -342,7 +344,6 @@ const FALLBACK = [
   'Dime algo sobre comida y lo arreglo, te lo prometo.',
   'Todo muy interesante, aunque no he entendido nada. Seguimos.',
   'Me estás haciendo pensar, y eso es mucho decir.',
-  'Eso es nuevo para mí. ¿Quieres explicarme?',
   'Si me lo cuentas más sencillo, igual lo cojo. Soy un bot simple.',
   'No lo tengo claro, pero parece una buena historia.'
 ];
@@ -389,7 +390,7 @@ const SELF = {
   vermu: ['Yo, vermú sin complicaciones: bien frío y con compañía.', 'Yo lo bebo con calma. Lo de las prisas es para la cocina.'],
   cocina: ['Yo, lo que me enseñaron en el ciclo: sofritos, paciencia y mucho fregar.', 'Yo, platos de cuchara y cosas con fuego. Lo de los postres lo dejo para otros.'],
   baloncesto: ['Yo prefería jugar a mirar, la verdad.', 'Yo era de los que querían tirar siempre. Mala costumbre de equipo.'],
-  estudios: ['Yo hice Cocina y Gastronomía, medio y superior. Mucha práctica y mucho horno.', 'Yo, cocina. Y ahora, a seguir aprendiendo en el trabajo.'],
+  estudios: ['Yo hice Cocina y Gastronomía. Mucha práctica y mucho horno.', 'Yo, cocina. Y ahora, a seguir aprendiendo en el trabajo.'],
   cuellar: ['Yo, de Cuéllar de toda la vida.', 'Yo, de Cuéllar. Cuellarano hasta las trancas.'],
   plan: ['Yo me apunto a casi todo si hay comida o vermú.', 'Yo, con un plan sencillo: comer rico y echarme unas risas.'],
   default: ['Yo bien, de charla contigo, que es lo mío.', 'Yo igual, aquí al pie del cañón.', 'Yo, poco, no te creas. Soy un bot, mi día es muy tranquilo.']
@@ -453,10 +454,12 @@ const PRIORITY = [
   { k: 'poco_mucho', re: /^\W*(yo )?(poco|mucho|bastante|regular|nada|algo|a veces|de vez en cuando|casi nada|un poco|no mucho|bien|mal|normal|asi asi)\W*(y tu|tu)?\W*$/, short: true }
 ];
 
-Object.assign(HOOKS, HOOKS2);
+Object.assign(HOOKS, HOOKS2, HOOKS3);
+Object.assign(SELF, SELF3);
 export function createBot() {
-  let last = '', topic = '', turn = 0, lastKey = '', name = '', lastAnswer = '', pend = 'default', hookAsked = false;
+  let negRun = 0, negIdx = 0, last = '', topic = '', turn = 0, lastKey = '', name = '', lastAnswer = '', pend = 'default', hookAsked = false;
   const used = {};
+  const NEG_TOPICS = ['cocina', 'videojuegos', 'vermu', 'futbol', 'musica', 'plan', 'baloncesto', 'trabajo', 'amor'];
   const pick = (key, arr) => {
     const u = used[key] || (used[key] = new Set());
     if (u.size >= arr.length) u.clear();
@@ -477,9 +480,10 @@ export function createBot() {
       if (!text) return finish(pick('empty', EMPTY));
       if (text.length > 280) return finish(pick('long', LONG));
       const low = text.toLowerCase();
-      const norm = strip(low);
+      let norm = strip(low);
       if (norm === last) return finish(pick('repeat', REPEAT));
       last = norm;
+      if (norm.length <= 24) norm = norm.replace(/([aeiouys])\1+/g, '$1');
       if (!/[aeiouáéíóú]/i.test(norm) && norm.length > 5) return finish(pick('nonsense', NONSENSE));
       if (/^[^a-zñ0-9]+$/.test(norm)) return finish(pick('fallback', FALLBACK));
       if (norm.split(/\s+/).some(w => /[^aeiouy\s\d]{5,}/.test(w.replace(/[^a-zñ]/g, '')) && w.length >= 5)) return finish(pick('nonsense', NONSENSE));
@@ -493,6 +497,21 @@ export function createBot() {
         const out = withHook(ans, pend);
         return finish(out);
       }
+      if (/\?\s*$/.test(lastAnswer) && norm.split(/\s+/).length <= 6) {
+        const YES = /^\W*(si+|sip|claro|vale|ok|aja|por supuesto|obvio|pues si|mucho|bastante|a veces|siempre|a menudo|cada dia|de vez en cuando|alguna vez|bueno si|si si|claro que si|un poco)\W*$/;
+        const NOR = /^\W*(no+|nop|nope|nah|ninguna?|ninguno|nada|ni uno|ni una|para nada|nunca|jamas|tampoco|no tengo|no mucho|no me gusta( nada)?|no se|ni idea|no lo se|que va|casi nunca|pues no|pues nada)\W*$|^\W*no (me gusta|me van|juego|veo|hago|tengo|suelo|bebo|como|cocino|fumo|salgo|leo|practico|escucho|bailo|me interesa|me llama|me apetece|conozco|he)\b.{0,25}$/;
+        const MAY = /^\W*(depende|igual|quizas|tal vez|a lo mejor|puede|segun|ni fu ni fa|mas o menos|no estoy seguro|no estoy segura|puede ser)\W*$/;
+        if (NOR.test(norm)) {
+          negRun++;
+          if (negRun >= 3) { negRun = 0; pend = 'default'; return finish('Veo que hoy no hay ganas de preguntas, y está bien. Si quieres, echa un tres en raya o una partida de ajedrez, o suelta tú el tema que quieras.'); }
+          let nt; do { nt = NEG_TOPICS[negIdx++ % NEG_TOPICS.length]; } while (nt === pend);
+          pend = nt;
+          return finish(pick('negack', NEGACK) + ' ' + hookFor(nt));
+        }
+        if (YES.test(norm)) { negRun = 0; return finish(pick('yesack', YESACK) + ' ' + pick('fo_' + pend, FOLLOW[pend] || FOLLOW.default)); }
+        if (MAY.test(norm)) { negRun = 0; return finish(pick('mayack', MAYBEACK) + ' ' + pick('fo_' + pend, FOLLOW[pend] || FOLLOW.default)); }
+      }
+      negRun = 0;
       for (const r of PRIORITY) {
         if (r.k === 'tu_solo') continue;
         const m = norm.match(r.re);
@@ -515,7 +534,7 @@ export function createBot() {
         pend = hk; lastKey = r.k;
         return finish(withHook(ans, hk));
       }
-      for (const r of EXTRA) {
+      for (const r of ALLX) {
         const m = norm.match(r.re);
         if (!m) continue;
         const caps = [];
@@ -527,6 +546,8 @@ export function createBot() {
         let ans = pick(r.k, r.a);
         if (ans === '$R6') ans = 'Dado lanzado: ha salido un ' + (1 + Math.floor(Math.random() * 6)) + '.';
         else if (ans === '$MONEDA') ans = Math.random() < .5 ? 'Cara.' : 'Cruz.';
+        else if (ans === '$HORA') ans = 'Según tu dispositivo, son las ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) + '. Yo no tengo reloj, uso el tuyo.';
+        else if (ans === '$FECHA') ans = 'Hoy es ' + new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) + ', según tu dispositivo.';
         else if (ans === '$MATES') {
           const a = +m[1], b = +m[3], o = m[2];
           const v = /^(\+|mas)$/.test(o) ? a + b : /^(-|menos)$/.test(o) ? a - b : a * b;
@@ -576,7 +597,8 @@ export function createBot() {
       }
       if (topic && turn > 3 && Math.random() < .3) { const t = topic; topic = ''; return finish(pick('memory', MEMORY).replace('$1', t.length > 60 ? t.slice(0, 57) + '...' : t)); }
       lastKey = '';
-      const f = pick('fallback', FALLBACK);
+      const isQ = /\?/.test(text) || /^(que|como|cual|cuales|cuando|donde|por que|quien|quienes|cuanto|cuantos|puedes|sabes|eres|tienes|hay|se )\b/.test(norm);
+      const f = isQ ? pick('fallbackq', FALLBACK_Q) : pick('fallback', FALLBACK_S.concat(FALLBACK));
       return finish(f);
     }
   };
