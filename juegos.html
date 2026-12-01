@@ -2521,9 +2521,10 @@
     .games-back { margin: 28px 0 0; }
     .back-pill { text-decoration: none; color: inherit; font-weight: 700; }
   </style>
-</head>
+<style>.skip-link{position:fixed;left:12px;top:-60px;z-index:9999;background:#7c2bd9;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none;transition:top .2s}.skip-link:focus{top:12px}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head>
 
 <body class="games-page">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-5-8-10.7A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z"/></symbol>
 <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.8 3.4 5.2 5.6 5.2 10.2a5.2 5.2 0 0 1-10.4 0c0-2 1-3.4 2.2-4.4.2 1.5.9 2.3 1.8 2.5C10.3 8.6 11 5.8 12 3z"/></symbol>
@@ -2553,7 +2554,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenido" tabindex="-1">
     <section class="section games-hero" id="juegos">
       <div class="wrap">
         <div class="sec-head">
