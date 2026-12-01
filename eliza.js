@@ -33,6 +33,7 @@ const clean = (s) => s.replace(/[.,;:!¡¿?"]+$/g, '').replace(/^[.,;:!¡¿?"]+/
 
 /* Cada regla: { k: tema, re: regex sobre texto sin tildes, a: respuestas, f: seguimientos del tema }.
    $1 / $2 se rellenan con lo capturado (reflejado). */
+const IMANOL = 'no menciones a ese horrible ser que tan poseído por sus dos correas destroza los oídos de la pobre muchedumbre que intenta salir de fiesta, es lo peor que me podía pasar en la vida';
 const RULES = [
   { k: 'hola', re: /^\W*(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|ey|wenas|ola|que pasa|que tal|ei)\b/, a: [
     'Ey, ¿qué tal? Soy Sergio-bot. Dime algo.',
@@ -611,6 +612,8 @@ export function createBot() {
       if (text.length > 280) return finish(pick('long', LONG));
       const low = text.toLowerCase();
       let norm = strip(low);
+      // Regla fija: cualquier mención de Imanol (antes de repeticiones y minijuegos). Respuesta literal, sin finish().
+      if (/\bi+m+a+n+o+l+\b/.test(norm)) { lastAnswer = IMANOL; lastKey = 'imanol'; return IMANOL; }
       if (top) {
         const allowRepeat = /^\W*(piedra|papel|tijeras?|trivial|otra|otra pregunta|dado|cara o cruz)\W*$/.test(norm);
         if (!allowRepeat && norm === last) return finish(pick('repeat', REPEAT));
