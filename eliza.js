@@ -135,8 +135,8 @@ const RULES = [
     'Estudiar es un rollo hasta que te sirve para algo. A mí me sirvió para cocinar.',
     'Los exámenes son como un servicio de cocina: nervios, prisas y a ver qué sale.',
     '¿Estudios? Dime tú qué estudias y cuéntame, que ahí soy todo oídos.'] , f: ['¿Qué estás estudiando tú?', '¿Y te gusta o lo haces por obligación?'] },
-  { k: 'juegos', re: /\b(ajedrez|tres en raya|minijuego|minijuegos|stockfish|dianas|jugamos al)\b/, a: [
-    'En juegos.html tienes ajedrez contra Stockfish. No vas a ganar, pero queda bonito perder.',
+  { k: 'juegos', re: /\b(ajedrez|tres en raya|minijuego|minijuegos|dianas|jugamos al)\b/, a: [
+    'En juegos.html tienes ajedrez contra Sergio (nivel simulado). No vas a ganar, pero queda bonito perder.',
     'El tres en raya está truqueado: empatar ya es un éxito.',
     'Te recomiendo los penaltis. Ahí sí tienes opciones, aunque el portero mejora.',
     'Si quieres un reto imposible, ajedrez. Si quieres uno casi imposible, tres en raya.'] },
@@ -150,7 +150,7 @@ const RULES = [
     'Plan fácil: vermú, algo de comer y un rato de videojuegos.',
     'Yo me iría a comer algo rico y luego a echar unas partidas.',
     'Un buen plan: comer en condiciones, sobremesa larga y una partida.',
-    'Si te aburres, prueba el ajedrez contra Stockfish. Aburrirse, no te aburres.',
+    'Si te aburres, prueba el ajedrez contra Sergio (nivel simulado). Aburrirse, no te aburres.',
     'Sin ideas, siempre sirve un vermú. Es mi respuesta a casi todo.'] },
   { k: 'musica', re: /\b(musica|cancion|canciones|cantante|concierto|spotify|rap|reggaeton|rock|playlist|baila|bailar)\b/, a: [
     'La música ayuda a cocinar. Y a fingir que cocinas.',

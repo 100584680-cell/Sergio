@@ -1,5 +1,5 @@
-/* Minijuegos extra de Sergio: tres en raya imposible y ajedrez contra Stockfish.
-   Stockfish.js (GPL-3.0) en /stockfish, chess.js (BSD-2) en /vendor, piezas cburnett (GPLv2+) en /piezas. */
+/* Minijuegos extra de Sergio: tres en raya imposible y ajedrez contra Sergio (nivel simulado).
+   Motor de ajedrez libre (GPL-3.0) en /stockfish, chess.js (BSD-2) en /vendor, piezas cburnett (GPLv2+) en /piezas. */
 import { Chess } from './vendor/chess.js';
 import { createBot } from './eliza.js';
 
@@ -129,7 +129,7 @@ setTimeout(renderExtraRecords, 0);
 })();
 
 /* =====================================================================
-   AJEDREZ contra Stockfish (a máxima fuerza)
+   AJEDREZ contra Sergio (nivel simulado, máxima fuerza)
    ===================================================================== */
 (function chessGame() {
   const dlg = $('#chessDlg');
