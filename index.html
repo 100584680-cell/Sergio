@@ -132,15 +132,12 @@
       inset: 0;
       pointer-events: none;
       z-index: 9999;
-      opacity: .07;
-      mix-blend-mode: overlay;
+      opacity: .05;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* v1.2: sin backdrop-filter en nav y hero (fondo en movimiento = blur recalculado cada frame) */
     .logo, .pill-count, .icon-btn, .kicker, .chips li, #top .btn.ghost {
-      -webkit-backdrop-filter: none !important;
-      backdrop-filter: none !important;
       background-color: rgba(20, 20, 26, .62);
     }
 
@@ -387,6 +384,79 @@
       box-shadow: inset 0 0 0 2px var(--a3);
     }
 
+    .fb-pow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .fb-pow-track {
+      position: relative;
+      flex: 1;
+      height: 16px;
+      border-radius: 99px;
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .fb-pow-track .zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 55%;
+      width: 33%;
+      background: rgba(46, 230, 166, .38);
+    }
+
+    .fb-pow-track .fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ffd23f, #ff9a3c 70%, #ff3d6e);
+    }
+
+    .fb-pow.off {
+      display: none;
+    }
+
+    .fb-stage.menu-on #fbCanvas {
+      display: none;
+    }
+
+    .fb-stage.menu-on .fb-overlay#fbMenu {
+      position: static;
+      background: transparent;
+      padding: 4px 0;
+      text-align: left;
+    }
+
+    .fb-stage.menu-on {
+      border: 0;
+      background: transparent;
+      overflow: visible;
+    }
+
+    .fb-stage.menu-on .fb-overlay#fbMenu h3 {
+      color: var(--ink);
+    }
+
+    .fb-stage.menu-on .fb-mode {
+      background: var(--bg2);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .fb-stage.menu-on .fb-mode span {
+      color: var(--mute);
+    }
+
     .fb-overlay {
       position: absolute;
       inset: 0;
@@ -447,6 +517,29 @@
       color: rgba(246, 241, 234, .65);
     }
 
+    .soccer-wrap.in-menu .soccer-stats,
+    .soccer-wrap.in-menu .fb-foot,
+    .soccer-wrap.in-menu .fb-pow {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .soccer-dlg .sheet-in { padding: 10px 12px calc(14px + var(--safe-b)); gap: 8px; }
+      .soccer-wrap { gap: 8px; }
+      .soccer-hud { padding: 7px 46px 7px 11px; gap: 4px; flex-wrap: nowrap; flex-direction: column; align-items: flex-start; }
+      .soccer-stats { gap: 6px 9px !important; font-size: .72rem !important; flex-wrap: nowrap !important; }
+      .soccer-stats span b { padding: 1px 6px; font-size: .86rem; }
+      .soccer-comment { font-size: .76rem; line-height: 1.25; }
+      .fb-pow { font-size: .66rem; }
+      .fb-pow-track { height: 14px; }
+      .fb-foot { font-size: .7rem; }
+      .fb-stage.menu-on .fb-overlay#fbMenu h3 { font-size: 1.15rem; margin: 0; }
+      .fb-stage.menu-on .fb-overlay#fbMenu { gap: 7px; }
+      .fb-mode { padding: 9px 13px; }
+      .fb-mode b { font-size: .92rem; }
+      .fb-mode span { font-size: .72rem; }
+    }
+
     .fb-foot {
       display: flex;
       flex-wrap: wrap;
@@ -472,10 +565,11 @@
       font-weight: 700;
     }
 
-    @media (max-height: 560px) {
-      .fb-overlay { gap: 5px; padding-block: 8px; }
-      .fb-mode { padding: 7px 14px; }
-      .fb-mode span { display: none; }
+
+    .modal-open .hero-bg .track,
+    .modal-open .ribbon-track,
+    .modal-open .hero-bg .col .track {
+      animation-play-state: paused !important;
     }
 
     .is-offscreen .track,
@@ -525,8 +619,6 @@
       border-radius: 999px;
       background: var(--glass);
       border: 1px solid var(--line);
-      backdrop-filter: blur(14px) saturate(1.4);
-      -webkit-backdrop-filter: blur(14px) saturate(1.4);
     }
 
     .logo b {
@@ -549,8 +641,6 @@
       border-radius: 999px;
       background: var(--glass);
       border: 1px solid var(--line);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
     }
 
     .icon-btn {
@@ -561,8 +651,6 @@
       place-items: center;
       background: var(--glass);
       border: 1px solid var(--line);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       transition: transform .3s var(--ease), background .3s;
     }
 
@@ -702,8 +790,6 @@
       background: rgba(14, 12, 16, .75);
       border: 1px solid rgba(255, 255, 255, .22);
       box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
     }
 
     .dot {
@@ -815,8 +901,6 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, .1);
       border: 1px solid rgba(255, 255, 255, .16);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
     }
 
     .cta {
@@ -860,8 +944,6 @@
       background: rgba(255, 255, 255, .1);
       border: 1px solid rgba(255, 255, 255, .22);
       color: #fff;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
     }
 
     .section .btn.ghost,
@@ -1167,9 +1249,7 @@
       color: #fff;
       padding: 10px 12px;
       border-radius: 12px;
-      background: rgba(0, 0, 0, .45);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, .62);
     }
 
     .tile .zoom {
@@ -1188,8 +1268,6 @@
       opacity: 0;
       transform: scale(.7);
       transition: .35s var(--ease);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -1342,9 +1420,7 @@
       border-radius: 99px;
       font-size: .82rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, .18);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, .28);
     }
 
     .card-info .card-cap {
@@ -1764,11 +1840,9 @@
       gap: 4px;
       padding: 6px;
       border-radius: 999px;
-      background: var(--glass);
+      background: var(--card);
       border: 1px solid var(--line);
       box-shadow: 0 20px 50px -18px rgba(0, 0, 0, .6);
-      backdrop-filter: blur(18px) saturate(1.5);
-      -webkit-backdrop-filter: blur(18px) saturate(1.5);
       transition: transform .6s var(--ease);
     }
 
@@ -1930,8 +2004,6 @@
       font-size: 1.6rem;
       display: none;
       place-items: center;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       transition: background .3s;
     }
 
@@ -1958,8 +2030,6 @@
       text-align: center;
       color: #fff;
       background: radial-gradient(circle at 50% 30%, rgba(255, 61, 110, .55), rgba(10, 9, 11, .96) 70%);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       opacity: 0;
       transition: opacity .4s var(--ease);
     }
@@ -2104,8 +2174,6 @@
 
     dialog.sheet::backdrop {
       background: rgba(5, 4, 6, .6);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
     }
 
     .sheet-in {
@@ -2628,24 +2696,27 @@
     <div class="sheet-in">
       <div class="grab"></div>
       <button class="x" id="soccerClose" aria-label="Cerrar">✕</button>
-      <div class="soccer-wrap">
+      <div class="soccer-wrap" id="fbWrap">
         <div class="soccer-hud">
           <div class="soccer-stats">
-            <span>Puntos <b id="gScore">0</b></span>
+            <span>Pts <b id="gScore">0</b></span>
             <span>Goles <b id="gGoals">0</b></span>
             <span>Racha <b id="gStreak">0</b></span>
             <span>Récord <b id="gBest">0</b></span>
           </div>
           <span class="soccer-comment" id="goalComment">Elige modo de juego</span>
         </div>
-        <div class="fb-stage">
+        <div class="fb-pow" id="fbPow" aria-hidden="true"><span>Fuerza</span><div class="fb-pow-track"><i class="zone"></i><i class="fill" id="fbPowFill"></i></div></div>
+        <div class="fb-stage menu-on" id="fbStage">
           <canvas id="fbCanvas" tabindex="0" role="application"
             aria-label="Penaltis: mantén pulsado para apuntar y cargar la fuerza, suelta para chutar. Con teclado, flechas para apuntar y espacio para chutar"></canvas>
           <div class="fb-overlay" id="fbMenu">
             <h3>Elige tu partido</h3>
             <button type="button" class="fb-mode" data-fb-mode="pen"><b>Penaltis</b><span>5 tiros. El portero aprende conforme marcas.</span></button>
             <button type="button" class="fb-mode" data-fb-mode="sudden"><b>Muerte súbita</b><span>Sigues hasta que falles uno. Cuántos seguidos.</span></button>
-            <button type="button" class="fb-mode" data-fb-mode="falta"><b>Faltas</b><span>5 tiros con barrera. Por encima o por los lados.</span></button>
+            <button type="button" class="fb-mode" data-fb-mode="falta"><b>Faltas</b><span>5 tiros con barrera que salta. Por encima o por los lados.</span></button>
+            <button type="button" class="fb-mode" data-fb-mode="tira"><b>Sergio tira</b><span>Tú eres el portero. Sergio está mazado y no falla ninguna.</span></button>
+            <button type="button" class="fb-mode" data-fb-mode="para"><b>Sergio de portero</b><span>Tú tiras. Sergio está mazado y se las para todas.</span></button>
           </div>
           <div class="fb-overlay" id="fbEnd" hidden>
             <h3 id="fbEndTitle">Fin</h3>
@@ -2655,7 +2726,7 @@
           </div>
         </div>
         <div class="fb-foot">
-          <span>Mantén pulsado, suelta en la zona verde de la barra. Esquinas altas valen más.</span>
+          <span id="fbHint">Mantén pulsado, suelta en la zona verde de la barra. Esquinas altas valen más.</span>
           <span class="fb-btns">
             <button type="button" class="fb-small" id="fbSound">Sonido: no</button>
             <button type="button" class="fb-small" id="fbMenuBtn">Modos</button>
@@ -3018,6 +3089,8 @@
         } else if (!lb.open && matchEl.hidden && (!dlg || !dlg.open) && (!soccerDlg || !soccerDlg.open)) {
           root.style.overflow = '';
         }
+        // con un popup abierto, el resto de la web se pausa (animaciones de fondo)
+        root.classList.toggle('modal-open', on || lb.open || !matchEl.hidden || Boolean(dlg && dlg.open) || Boolean(soccerDlg && soccerDlg.open));
       }
 
       function openLightbox(photo) {
@@ -3439,10 +3512,13 @@
           comment: $('#goalComment'), menu: $('#fbMenu'), end: $('#fbEnd'),
           endTitle: $('#fbEndTitle'), endText: $('#fbEndText'), sound: $('#fbSound')
         };
+        const wrap = $('#fbWrap'), stage = $('#fbStage'), powWrap = $('#fbPow'), powFill = $('#fbPowFill');
         const MODES = {
           pen: { name: 'Penaltis', shots: 5 },
           sudden: { name: 'Muerte súbita', shots: Infinity },
-          falta: { name: 'Faltas', shots: 5 }
+          falta: { name: 'Faltas', shots: 5 },
+          tira: { name: 'Sergio tira', shots: 5 },
+          para: { name: 'Sergio de portero', shots: 5 }
         };
         let bestStore = {};
         try { bestStore = JSON.parse(localStorage.getItem('sm_fb_best') || '{}') || {}; } catch (_) { }
@@ -3529,7 +3605,7 @@
 
         function showMenu() {
           state = 'menu';
-          el.menu.hidden = false; el.end.hidden = true;
+          el.menu.hidden = false; el.end.hidden = true; stage.classList.add('menu-on'); wrap.classList.add('in-menu');
           score = goals = streak = shot = 0; level = 0;
           fl = null; charging = false; wall = null;
           ballPos = { x: SPOT.x, y: SPOT.y };
@@ -3539,8 +3615,11 @@
         }
         function startGame(m) {
           mode = m; shotsMax = MODES[m].shots;
+          const hint = $('#fbHint');
+          if (hint) hint.textContent = m === 'tira' ? 'Toca en la portería donde quieres lanzarte. Suerte.' : m === 'falta' ? 'La barrera salta a veces: pica por encima o abre el tiro. Si chutas muy fuerte se va alta.' : m === 'para' ? 'Tira donde quieras. Sergio está mazado.' : 'Mantén pulsado, suelta en la zona verde de la barra. Esquinas altas valen más.';
           score = goals = streak = shot = 0; level = 0;
-          el.menu.hidden = true; el.end.hidden = true;
+          el.menu.hidden = true; el.end.hidden = true; stage.classList.remove('menu-on'); wrap.classList.remove('in-menu');
+          resize();
           updateHud();
           nextShot();
         }
@@ -3548,19 +3627,25 @@
           fl = null; charging = false; power = 0;
           keeperS = { x: 320, y: 179, rot: 0, fromX: 320, fromY: 179, toX: 320, toY: 179, rotTo: 0, t0: 0, dur: 0 };
           if (mode === 'falta') {
-            ballPos = { x: rnd(235, 405), y: SPOT.y };
-            const f = .4;
+            ballPos = { x: rnd(235, 405), y: rnd(318, 350) };
+            const f = .5;
             const cx = lerp(ballPos.x, 320, f), cy = lerp(ballPos.y, G.bot, f);
             const sc = 1 - .5 * f;
-            wall = { x: cx, y: cy, w: 96 * sc * 1.1, h: 62 * sc * 1.15 };
+            wall = { x: cx, y: cy, w: 96 * sc * 1.1, h: 62 * sc * 1.15, jump: 0 };
           } else { ballPos = { x: SPOT.x, y: SPOT.y }; wall = null; }
           aim = { x: 320, y: 140 };
           state = 'ready';
           const left = shotsMax === Infinity ? '' : ` (${shot + 1}/${shotsMax})`;
-          say('Mantén pulsado para apuntar y cargar. Suelta para chutar' + left);
+          if (mode === 'tira') say('Toca donde quieres lanzarte' + left);
+          else say('Mantén pulsado para apuntar y cargar. Suelta para chutar' + left);
         }
         function endGame(why) {
           state = 'end';
+          if (mode === 'tira' || mode === 'para') {
+            el.endTitle.textContent = mode === 'tira' ? 'Sergio 5 - Tú 0' : 'Sergio 5 paradas - Tú 0 goles';
+            el.endText.textContent = mode === 'tira' ? 'No ha fallado ni una. Está mazado.' : 'No ha entrado ni una. Está mazado.';
+            el.end.hidden = false; return;
+          }
           const prev = bestStore[mode] || 0;
           const rec = score > prev;
           if (rec) { bestStore[mode] = score; saveBest(); }
@@ -3577,6 +3662,28 @@
           const ph = t % 2;
           return ph < 1 ? ph : 2 - ph;
         }
+        function pathPos(f, e) {
+          return {
+            x: lerp(f.bx, f.tx, e),
+            y: lerp(f.by, f.ty, e) - f.arc * Math.sin(Math.PI * e) + (f.dip || 0) * e * e * e
+          };
+        }
+        const SERGIO_TIRA = ['Sergio la manda donde tú no estás.', 'Ni tocarla. Está mazado.', 'Te has lanzado bien, pero no sirve de nada.', 'La red ha sufrido más que tú.', 'Sergio no falla. Así es esto.'];
+        const SERGIO_PARA = ['Sergio se la queda. Otra más.', 'Parada con una mano. Está mazado.', 'No hay forma de pasar a Sergio.', 'La pelota ha pedido perdón.', 'Sergio ni se ha despeinado.'];
+        function defend() {
+          if (state !== 'ready' || mode !== 'tira') return;
+          state = 'flight'; sfx.kick();
+          const ux = clamp(aim.x, G.l + 16, G.r - 16), uy = clamp(aim.y, G.top + 24, G.bot - 22);
+          // Sergio siempre elige el lado contrario
+          const side = ux < 320 ? 1 : -1;
+          const tx = 320 + side * rnd(70, 118) * (Math.abs(ux - 320) < 20 ? (Math.random() < .5 ? -1 : 1) * side : 1);
+          const ty = rnd(G.top + 14, G.bot - 24);
+          const dur = .3;
+          const f = { t0: now(), dur, bx: ballPos.x, by: ballPos.y, tx: clamp(tx, G.l + 18, G.r - 18), ty, arc: 6, dip: 0, p: 1, outcome: 'goal', kx: ux, ky: uy };
+          keeperS.fromX = 320; keeperS.fromY = 179; keeperS.toX = ux; keeperS.toY = Math.min(179, uy);
+          keeperS.rotTo = clamp((ux - 320) / 110, -1, 1) * 1.15; keeperS.t0 = f.t0 + .05; keeperS.dur = .3;
+          fl = f; kickAnim = now(); shot++;
+        }
         function shoot() {
           if (state !== 'charging') return;
           const p = power = powerNow();
@@ -3591,14 +3698,17 @@
           let ty = aim.y + rnd(-1, 1) * sig * .8;
           if (p > .94) ty -= 40 * (p - .94) / .06;
           const dur = .62 - .27 * p;
-          const arc = 8 + (G.bot - ty) * .3 + p * 14;
-          const f = { t0: now(), dur, bx: ballPos.x, by: ballPos.y, tx, ty, arc, p, outcome: '', spin: 0 };
+          const dist = Math.hypot(ballPos.x - 320, ballPos.y - G.bot) / 150;
+          const arc = (8 + (G.bot - ty) * .3 + p * 14) * (mode === 'falta' ? .9 + dist * .35 : 1);
+          const f = { t0: now(), dur: dur * (mode === 'falta' ? .85 + dist * .3 : 1), bx: ballPos.x, by: ballPos.y, tx, ty, arc, dip: mode === 'falta' ? 10 + dist * 8 : 0, p, outcome: '', spin: 0 };
+          if (wall) f.wallJump = Math.random() < .65;
           // pared
           if (wall) {
-            const tw = .4;
-            const x = lerp(f.bx, tx, tw), y = lerp(f.by, ty, tw) - arc * Math.sin(Math.PI * tw);
-            if (Math.abs(x - wall.x) < wall.w / 2 + 3 && y > wall.y - wall.h && y < wall.y + 6) {
-              f.outcome = 'wall'; f.stopT = tw;
+            const tw = .5;
+            const pp = pathPos(f, tw);
+            const jumpH = f.wallJump ? 12 * (1 - .4 * dist) : 0;
+            if (Math.abs(pp.x - wall.x) < wall.w / 2 + 3 && pp.y > wall.y - wall.h - jumpH && pp.y < wall.y + 6) {
+              f.outcome = 'wall'; f.stopT = tw; f.rvx = rnd(-110, 110);
             }
           }
           if (!f.outcome) {
@@ -3622,11 +3732,13 @@
               const d = Math.hypot((tx - kx) / 50, (ty - ky) / 42);
               saved = d < 1;
               if (escuadra && saved && Math.random() > .18) saved = false;
+              if (mode === 'para') { saved = true; kx = tx + rnd(-6, 6); ky = ty; f.sergio = true; }
               if (saved) f.outcome = 'save'; else f.outcome = 'goal';
               f.kx = kx; f.ky = ky;
               if (!saved) { // si no la para, que se tire igualmente
                 f.kx = clamp(kx, G.l + 14, G.r - 14);
               }
+              if (saved) { f.kx = clamp(kx, G.l + 14, G.r - 14); f.ky = ky; }
             }
           }
           if (f.kx != null) {
@@ -3644,6 +3756,14 @@
           const f = fl; if (!f || f.done) return;
           f.done = true; f.doneAt = now();
           let msg = '';
+          if (mode === 'tira') {
+            goals++; netWob = now(); sfx.goal(); flash = 'GOL DE SERGIO'; flashT = now();
+            say(SERGIO_TIRA[(goals - 1) % SERGIO_TIRA.length]); updateHud(); return;
+          }
+          if (f.sergio) {
+            streak = 0; sfx.save(); flash = 'PARADÓN'; flashT = now();
+            say(SERGIO_PARA[shot - 1 < 0 ? 0 : (shot - 1) % SERGIO_PARA.length]); updateHud(); return;
+          }
           if (f.outcome === 'goal') {
             const pts = Math.round(100 * (1 + .25 * Math.min(streak, 4))) + (f.escuadra ? 50 : 0);
             streak++; goals++; score += pts; level = Math.min(8, Math.floor(goals / 2));
@@ -3666,6 +3786,7 @@
         function afterShot() {
           const f = fl;
           if (mode === 'sudden' && f.outcome !== 'goal') return endGame('Eliminado');
+          if (mode === 'tira' && shot >= shotsMax) return endGame('Sergio 5 - Tú 0');
           if (shotsMax !== Infinity && shot >= shotsMax) return endGame('Fin de la tanda');
           nextShot();
         }
@@ -3675,7 +3796,9 @@
           const r = cvs.getBoundingClientRect();
           return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
         }
-        function setAim(p) { aim.x = clamp(p.x, G.l - 50, G.r + 50); aim.y = clamp(p.y, G.top - 35, G.bot + 5); }
+        let touchOff = 0;
+        function setAim(p) {
+          p = { x: p.x, y: p.y - touchOff }; aim.x = clamp(p.x, G.l - 50, G.r + 50); aim.y = clamp(p.y, G.top - 35, G.bot + 5); }
         function beginCharge() {
           if (state !== 'ready') return false;
           state = 'charging'; charging = true; chargeT0 = now(); return true;
@@ -3683,7 +3806,9 @@
         cvs.addEventListener('pointerdown', e => {
           if (state !== 'ready') return;
           e.preventDefault();
+          if (mode === 'tira') { touchOff = 0; setAim(toLogical(e)); defend(); return; }
           try { cvs.setPointerCapture(e.pointerId); } catch (_) { }
+          touchOff = e.pointerType === 'touch' ? 64 * H / cvs.getBoundingClientRect().height : 0;
           setAim(toLogical(e)); beginCharge();
         });
         cvs.addEventListener('pointermove', e => { if (state === 'charging' || state === 'ready') setAim(toLogical(e)); });
@@ -3697,9 +3822,10 @@
           else if (e.key === 'ArrowDown') { aim.y = clamp(aim.y + step, G.top - 35, G.bot + 5); e.preventDefault(); }
         });
         cvs.addEventListener('keydown', e => {
-          if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); beginCharge(); }
+          if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); if (mode !== 'tira') beginCharge(); }
         });
         cvs.addEventListener('keyup', e => {
+          if (mode === 'tira' && state === 'ready' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); defend(); return; }
           if ((e.key === ' ' || e.key === 'Enter') && state === 'charging') { e.preventDefault(); shoot(); }
         });
         $$('[data-fb-mode]').forEach(b => b.addEventListener('click', () => startGame(b.dataset.fbMode)));
@@ -3774,6 +3900,8 @@
           const x = lerp(k.fromX, k.toX, e), y = lerp(k.fromY, k.toY, e), rot = lerp(0, k.rotTo, e);
           g.save();
           g.translate(x, y); g.rotate(rot);
+          const big = mode === 'para';
+          if (big) { g.translate(0, 28); g.scale(1.3, 1.3); g.translate(0, -28); }
           g.fillStyle = 'rgba(0,0,0,.25)';
           g.beginPath(); g.ellipse(0, 28 - (k.toY < 179 ? 0 : 0), 20, 5, 0, 0, 7); g.fill();
           // piernas
@@ -3790,6 +3918,7 @@
           g.fillStyle = '#f97316';
           g.beginPath(); g.arc(-22 - up * 4, -14 - up * 24, 6.5, 0, 7); g.fill();
           g.beginPath(); g.arc(22 + up * 4, -14 - up * 24, 6.5, 0, 7); g.fill();
+          if (big) { g.fillStyle = '#ffd23f'; g.beginPath(); g.ellipse(-15, -13, 9, 8, 0, 0, 7); g.ellipse(15, -13, 9, 8, 0, 0, 7); g.fill(); }
           // cabeza
           g.fillStyle = '#e0a882'; g.beginPath(); g.arc(0, -26, 9, 0, 7); g.fill();
           g.fillStyle = '#1c1917'; g.beginPath(); g.arc(0, -29, 9, Math.PI, 0); g.fill();
@@ -3800,7 +3929,8 @@
           const n = 4, pw = wall.w / n;
           for (let i = 0; i < n; i++) {
             const cx = wall.x - wall.w / 2 + pw * (i + .5);
-            const top = wall.y - wall.h;
+            const jo = fl && fl.wallJump && !fl.done ? 12 * Math.sin(Math.PI * clamp((now() - fl.t0) / (fl.dur * .6), 0, 1)) : 0;
+            const top = wall.y - wall.h - jo;
             g.fillStyle = 'rgba(0,0,0,.22)';
             g.beginPath(); g.ellipse(cx, wall.y + 2, pw * .55, 4, 0, 0, 7); g.fill();
             g.fillStyle = '#1e3a8a'; g.beginPath(); g.roundRect(cx - pw * .42, top + wall.h * .22, pw * .84, wall.h * .5, 4); g.fill();
@@ -3814,12 +3944,14 @@
           const x = ballPos.x - 34, y = ballPos.y + 22;
           const k = kickAnim && fl ? clamp((now() - kickAnim) / .25, 0, 1) : 0;
           g.save(); g.translate(x, y);
+          if (mode === 'tira') { g.scale(1.3, 1.3); }
           g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(0, 4, 22, 6, 0, 0, 7); g.fill();
           g.fillStyle = '#e0a882';
           g.fillRect(-9, -30, 7, 30);
           g.save(); g.translate(5, -30); g.rotate(-.5 + k * 1.3); g.fillRect(-3, 0, 7, 30); g.fillStyle = '#ff3d6e'; g.fillRect(-4, 27, 11, 5); g.restore();
           g.fillStyle = '#111827'; g.fillRect(-12, -38, 26, 12);
           g.fillStyle = '#ff3d6e'; g.beginPath(); g.roundRect(-14, -74, 30, 38, 7); g.fill();
+          if (mode === 'tira') { g.fillStyle = '#e0a882'; g.beginPath(); g.ellipse(-16, -62, 8, 11, 0, 0, 7); g.ellipse(18, -62, 8, 11, 0, 0, 7); g.fill(); }
           g.fillStyle = '#e0a882'; g.beginPath(); g.arc(1, -84, 9, 0, 7); g.fill();
           g.fillStyle = '#1c1917'; g.beginPath(); g.arc(1, -86, 9.5, Math.PI * .95, Math.PI * 2.05); g.fill();
           g.restore();
@@ -3842,6 +3974,7 @@
           g.restore();
         }
         function drawPower() {
+          return;
           const x = W - 26, y0 = 110, y1 = 330, h = y1 - y0;
           g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.roundRect(x - 9, y0 - 8, 18, h + 16, 9); g.fill();
           const p = charging ? powerNow() : 0;
@@ -3907,8 +4040,8 @@
             let uu = u;
             if (fl.outcome === 'wall') uu = Math.min(u, 1) * fl.stopT;
             const e = uu;
-            bx = lerp(fl.bx, fl.tx, e);
-            by = lerp(fl.by, fl.ty, e) - fl.arc * Math.sin(Math.PI * e);
+            const pp = pathPos(fl, e);
+            bx = pp.x; by = pp.y;
             bs = 1 - .5 * e;
             spin = (t - fl.t0) * 18;
             if (u >= 1) {
@@ -3922,9 +4055,10 @@
               } else if (fl.outcome === 'post') {
                 bx = fl.tx + (fl.tx < 320 ? 1 : -1) * dt * 80; by = fl.ty + (-110) * dt + 420 * dt * dt; by = Math.min(by, G.bot + 10); bs = .5;
               } else if (fl.outcome === 'wall') {
-                bx = lerp(fl.bx, fl.tx, fl.stopT) + dt * (Math.random() < 0 ? 0 : 30);
-                const y0 = lerp(fl.by, fl.ty, fl.stopT) - fl.arc * Math.sin(Math.PI * fl.stopT);
-                by = Math.min(wall.y + 6, y0 + 300 * dt * dt); bs = 1 - .5 * fl.stopT;
+                const p0 = pathPos(fl, fl.stopT);
+                bx = p0.x + fl.rvx * dt;
+                by = Math.min(wall.y + 40, p0.y + (-70) * dt + 520 * dt * dt);
+                bs = (1 - .5 * fl.stopT) + dt * .5;
               } else if (fl.outcome === 'goal') {
                 bx = fl.tx; by = Math.min(G.bot - 2, fl.ty + dt * 60 + 200 * dt * dt); bs = .5;
               } else if (fl.outcome === 'wide' || fl.outcome === 'over') {
@@ -3939,8 +4073,10 @@
           drawBall(bx, by, Math.max(.3, bs), spin);
           drawFrame();
           drawReticle();
-          drawPower();
           drawFlash();
+          const pw = charging ? powerNow() : 0;
+          powFill.style.width = (pw * 100).toFixed(1) + '%';
+          powWrap.classList.toggle('off', mode === 'tira' || state === 'menu');
         }
         function start() { if (running) return; running = true; raf = requestAnimationFrame(frame); }
         function stop() { running = false; cancelAnimationFrame(raf); }
