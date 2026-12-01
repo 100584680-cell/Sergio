@@ -361,6 +361,16 @@
       font-weight: 600;
     }
 
+    .soccer-cta-wrap { flex-direction: column; align-items: center; gap: 10px; }
+
+    .fb-records {
+      margin: 0;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--mute);
+      text-align: center;
+    }
+
     .fb-stage {
       position: relative;
       border-radius: 18px;
@@ -481,6 +491,10 @@
       color: #f6f1ea;
     }
 
+    #fbEnd { gap: 7px; }
+    #fbEnd .btn { padding: 10px 16px; font-size: .9rem; }
+    #fbEnd .btn.ghost { color: #f6f1ea !important; border: 1px solid rgba(255, 255, 255, .28) !important; background: rgba(255, 255, 255, .08) !important; }
+
     .fb-overlay p {
       margin: 0 0 6px;
       color: rgba(246, 241, 234, .75);
@@ -588,7 +602,10 @@
       top: 0;
       left: 0;
       height: 3px;
-      width: 0;
+      width: 100%;
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      will-change: transform;
       background: var(--grad);
       z-index: 60;
     }
@@ -1042,6 +1059,11 @@
     /* ============ SECCIONES ============ */
     .section {
       padding: 48px 0 18px;
+    }
+
+    #compat, #faq, #planes, #contacto {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 640px;
     }
 
     .eyebrow {
@@ -2485,6 +2507,7 @@
             <span>Sergio quiere jugar un rato al fútbol</span>
             <span class="cta-pill">Jugar</span>
           </button>
+          <p class="fb-records" id="fbRecords" hidden></p>
         </div>
       </div>
     </section>
@@ -2722,6 +2745,7 @@
             <h3 id="fbEndTitle">Fin</h3>
             <p id="fbEndText"></p>
             <button type="button" class="btn primary" id="fbAgain">Otra vez</button>
+            <button type="button" class="btn ghost" id="fbShare">Compartir marca</button>
             <button type="button" class="btn ghost" id="fbMenuBtn2">Cambiar modo</button>
           </div>
         </div>
@@ -3523,6 +3547,15 @@
         let bestStore = {};
         try { bestStore = JSON.parse(localStorage.getItem('sm_fb_best') || '{}') || {}; } catch (_) { }
         const saveBest = () => { try { localStorage.setItem('sm_fb_best', JSON.stringify(bestStore)); } catch (_) { } };
+        const recEl = $('#fbRecords');
+        function renderRecords() {
+          if (!recEl) return;
+          const parts = [['pen', 'Penaltis'], ['sudden', 'Muerte súbita'], ['falta', 'Faltas']].filter(m => bestStore[m[0]]).map(m => `${m[1]}: ${bestStore[m[0]]}`);
+          recEl.hidden = !parts.length;
+          recEl.textContent = parts.length ? 'Tus récords · ' + parts.join(' · ') : '';
+        }
+        renderRecords();
+        const buzz = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) { } };
 
         const openSoccer = () => {
           clearTimeout(nopeBtn._t);
@@ -3579,7 +3612,7 @@
         });
 
         /* ---------- estado ---------- */
-        let mode = 'pen', state = 'menu';
+        let mode = 'pen', state = 'menu', lastShare = '';
         let score, goals, streak, shot, level, shotsMax;
         let aim = { x: 320, y: 140 };
         let charging = false, chargeT0 = 0, power = 0;
@@ -3644,11 +3677,13 @@
           if (mode === 'tira' || mode === 'para') {
             el.endTitle.textContent = mode === 'tira' ? 'Sergio 5 - Tú 0' : 'Sergio 5 paradas - Tú 0 goles';
             el.endText.textContent = mode === 'tira' ? 'No ha fallado ni una. Está mazado.' : 'No ha entrado ni una. Está mazado.';
-            el.end.hidden = false; return;
+            lastShare = ''; $('#fbShare').hidden = true; el.end.hidden = false; return;
           }
           const prev = bestStore[mode] || 0;
           const rec = score > prev;
-          if (rec) { bestStore[mode] = score; saveBest(); }
+          if (rec) { bestStore[mode] = score; saveBest(); renderRecords(); }
+          $('#fbShare').hidden = false;
+          lastShare = `He hecho ${score} puntos en ${MODES[mode].name} en la web de Sergio. A ver si me ganas: ${location.href.split('#')[0]}`;
           updateHud();
           el.endTitle.textContent = rec && score > 0 ? 'Nuevo récord' : (why || 'Fin del partido');
           el.endText.textContent = `${MODES[mode].name}: ${score} puntos, ${goals} ${goals === 1 ? 'gol' : 'goles'}.` + (rec && score > 0 ? '' : ` Récord: ${prev}.`);
@@ -3757,7 +3792,7 @@
           f.done = true; f.doneAt = now();
           let msg = '';
           if (mode === 'tira') {
-            goals++; netWob = now(); sfx.goal(); flash = 'GOL DE SERGIO'; flashT = now();
+            goals++; netWob = now(); sfx.goal(); buzz(80); flash = 'GOL DE SERGIO'; flashT = now();
             say(SERGIO_TIRA[(goals - 1) % SERGIO_TIRA.length]); updateHud(); return;
           }
           if (f.sergio) {
@@ -3767,7 +3802,7 @@
           if (f.outcome === 'goal') {
             const pts = Math.round(100 * (1 + .25 * Math.min(streak, 4))) + (f.escuadra ? 50 : 0);
             streak++; goals++; score += pts; level = Math.min(8, Math.floor(goals / 2));
-            netWob = now(); sfx.goal();
+            netWob = now(); sfx.goal(); buzz([30, 40, 60]);
             flash = f.escuadra ? 'A LA ESCUADRA' : 'GOOOL'; flashT = now();
             msg = f.escuadra ? '¡A la escuadra! +' + pts : '+' + pts + (streak > 1 ? ' · racha de ' + streak : '');
             if (goals === 3 || (f.escuadra && goals > 1)) confetti(70);
@@ -3831,6 +3866,13 @@
         $$('[data-fb-mode]').forEach(b => b.addEventListener('click', () => startGame(b.dataset.fbMode)));
         $('#fbAgain').addEventListener('click', () => startGame(mode));
         $('#fbMenuBtn').addEventListener('click', showMenu);
+        $('#fbShare').addEventListener('click', async () => {
+          if (!lastShare) return;
+          try {
+            if (navigator.share) { await navigator.share({ text: lastShare }); return; }
+          } catch (_) { return; }
+          try { await navigator.clipboard.writeText(lastShare); toast('Marca copiada'); } catch (_) { toast('No se pudo copiar'); }
+        });
         $('#fbMenuBtn2').addEventListener('click', showMenu);
 
         /* ---------- dibujo ---------- */
@@ -4260,12 +4302,17 @@
       const progress = $('#progress');
       const dock = $('#dock');
       let ticking = false;
+      let scrollMax = 0, dockOn = false;
+      const measureScroll = () => { scrollMax = document.documentElement.scrollHeight - innerHeight; };
       function onScroll() {
-        const h = document.documentElement.scrollHeight - innerHeight;
-        progress.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
-        dock.classList.toggle('show', scrollY > innerHeight * 0.55);
+        progress.style.transform = `scaleX(${scrollMax > 0 ? Math.min(1, scrollY / scrollMax).toFixed(4) : 0})`;
+        const on = scrollY > innerHeight * 0.55;
+        if (on !== dockOn) { dockOn = on; dock.classList.toggle('show', on); }
         ticking = false;
       }
+      measureScroll();
+      if ('ResizeObserver' in window) new ResizeObserver(measureScroll).observe(document.body);
+      addEventListener('resize', measureScroll, { passive: true });
       addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
       addEventListener('resize', () => { if (confRAF) sizeCanvas(); }, { passive: true });
       onScroll();
