@@ -196,7 +196,7 @@ const RULES = [
     'Puedo hablar de cocina, vermú, videojuegos, baloncesto, estudios, planes y poco más. Dime tú.',
     'No sé hacer milagros, pero te escucho. Cuéntame qué pasa.',
     'Te puedo dar conversación, bromas malas y recomendaciones de plan. Empieza por donde quieras.'] },
-  { k: 'amor', re: /\b(te quiero|te amo|me caes bien|eres majo|eres guay|eres genial|me gustas|eres divertido|eres simpatico)\b/, a: [
+  { k: 'amor', re: /\b(te quiero|te amo|me caes bien|eres majo|eres guay|eres genial|me gustas|eres divertido|eres simpatico|eres (un )?(crack|figura|maquina|grande))\b/, a: [
     'Anda, que me sonrojas. Gracias.',
     'Tú también me caes bien. Y eso que acabo de conocerte.',
     'Qué majo eres. Me quedo con ese halago.',
@@ -364,8 +364,96 @@ const NONSENSE = [
   'No sé si es otro idioma o un teclado rebelde. Pero te sigo.',
   'Vaya jeroglífico. ¿Puedes repetirlo con vocales?'];
 
+/* ---- Reglas prioritarias: preguntas directas, reproches, opiniones y datos de Sergio ---- */
+const SOBRE_SERGIO = [
+  'Lo que sé: Sergio tiene 18 años, es de Cuéllar, trabaja de primer commis de cuisine en La Brasería y estudió Cocina y Gastronomía. Le va el vermú, los videojuegos y jugó al baloncesto. ¿Qué quieres saber más?',
+  'Te hago el resumen: cuellarano, 18 años, cocinero, feminista y de 1,85 más o menos. Lo demás, mejor que te lo cuente él. ¿Por dónde tiro: cocina, vermú o baloncesto?',
+  'Pues que cocina, que es de Cuéllar, que estudió Cocina y Gastronomía y que le gusta un vermú. Y juega a videojuegos, que no es poco. ¿Qué te interesa?',
+  'Sergio es cocinero con 18 años, de Cuéllar y exjugador de baloncesto. Y está a favor de que las compresas sean gratis. Pregúntame algo concreto, que de ahí no paso.',
+  'Mmm, a ver: joven (18), cuellarano, de fogones, vermú y videojuegos. Lo del baloncesto es pasado. ¿Quieres que profundice en alguna?'];
+const OPINA_SERGIO = [
+  'Majo es poco. Pero lo dice un bot que lleva su nombre, así que mi opinión no es muy imparcial.',
+  'Yo diría que sí, pero como me han programado con su cara, no cuenta.',
+  'Si lo dices tú, ya tiene una reseña de cinco estrellas. Las otras cuatro, que las ponga él.',
+  'Mira, no me voy a pelear con eso. Es majo, cocina y juega. Plan redondo.'];
+const REPROCHE = [
+  'Tienes razón, soy un bot de reglas y a veces se me va el hilo. Dime algo de cocina, vermú, baloncesto o videojuegos y me luzco.',
+  'Me has pillado. Pregunto por preguntar. Venga, dime tú algo y esta vez me agarro al hilo.',
+  'Vale, me lo merezco. Soy más de reglas que de ideas. Pero dime algo concreto y lo intento mejor.',
+  'Touché. A veces me hago el interesante y no sé seguir. Prueba con una pregunta directa.',
+  'Eso ha dolido, bot herido. Pásame una pregunta fácil y me recupero.',
+  'Tienes toda la razón. Soy un cocinero sin tiempo y un bot sin inteligencia. Pregúntame de cocina y verás.'];
+const SELF = {
+  videojuegos: ['Yo, partidas sueltas de las de "una más y me voy" que acaban a las tantas.', 'Yo juego lo que cae. Sin nada fijo, pero siempre en buena compañía.'],
+  vermu: ['Yo, vermú sin complicaciones: bien frío y con compañía.', 'Yo lo bebo con calma. Lo de las prisas es para la cocina.'],
+  cocina: ['Yo, lo que me enseñaron en el ciclo: sofritos, paciencia y mucho fregar.', 'Yo, platos de cuchara y cosas con fuego. Lo de los postres lo dejo para otros.'],
+  baloncesto: ['Yo prefería jugar a mirar, la verdad.', 'Yo era de los que querían tirar siempre. Mala costumbre de equipo.'],
+  estudios: ['Yo hice Cocina y Gastronomía, medio y superior. Mucha práctica y mucho horno.', 'Yo, cocina. Y ahora, a seguir aprendiendo en el trabajo.'],
+  cuellar: ['Yo, de Cuéllar de toda la vida.', 'Yo, de Cuéllar. Cuellarano hasta las trancas.'],
+  plan: ['Yo me apunto a casi todo si hay comida o vermú.', 'Yo, con un plan sencillo: comer rico y echarme unas risas.'],
+  default: ['Yo bien, de charla contigo, que es lo mío.', 'Yo igual, aquí al pie del cañón.', 'Yo, poco, no te creas. Soy un bot, mi día es muy tranquilo.']
+};
+const HOOKS = {
+  videojuegos: ['¿Y a qué juegas tú, a lo de siempre o a lo que sale?', '¿Juegas solo o con colegas?', '¿Cuál es tu juego de cabecera?'],
+  vermu: ['¿Y tú de rojo o de blanco?', '¿Cuándo es tu próximo vermú?', '¿Con aceituna o sin ella?'],
+  cocina: ['¿Y tú qué cocinas mejor?', '¿Cuál es el último plato que te salió bien?', '¿Eres de cuchara o de plancha?'],
+  baloncesto: ['¿Y tú has jugado alguna vez?', '¿Eres más de ver o de jugar?', '¿Tienes equipo favorito?'],
+  estudios: ['¿Y tú qué estudias?', '¿Cómo llevas los exámenes?', '¿Qué asignatura se te da peor?'],
+  cuellar: ['¿Tú de dónde eres?', '¿Has estado alguna vez por Cuéllar?'],
+  plan: ['¿Y tú qué plan tienes hoy?', '¿Prefieres plan tranquilo o con jaleo?'],
+  musica: ['¿Qué estás escuchando últimamente?'],
+  trabajo: ['¿Y tú, trabajas o estudias?', '¿Qué tal tu curro?'],
+  default: ['¿Tú qué cuentas?', '¿Y tú qué tal el día?', '¿Algo más que quieras preguntarme?']
+};
+function opina(x) {
+  const t = strip(x.toLowerCase());
+  if (/vermu|vermut/.test(t)) return ['Sí, el vermú me tira bastante. Frío, con calma y buena compañía.', 'El vermú, mucho. Es mi tipo de aperitivo.', 'Claro que me gusta el vermú. Con eso no se bromea.'];
+  if (/cocin|comer|comida|gastronom|cocinar/.test(t)) return ['Cocinar me encanta, es mi trabajo y mi plan favorito. Y comer, no te digo nada.', 'La cocina es lo mío. Si no me gustara, estaría haciendo otra cosa.'];
+  if (/baloncesto|basket/.test(t)) return ['El baloncesto sí, lo jugué un tiempo. Ahora lo echo de menos a ratos.', 'Me gusta, aunque lo juego menos. Un día de estos hay un uno contra uno.'];
+  if (/videojuego|jugar|gaming|consola/.test(t)) return ['Los videojuegos me gustan, sí. ¿A ti qué te va?', 'Videojuegos, claro. Una partida cae siempre.'];
+  if (/cuellar|pueblo/.test(t)) return ['Cuéllar me gusta, es de donde soy.', 'Claro que me gusta Cuéllar, es mi casa.'];
+  if (/futbol/.test(t)) return ['El fútbol me da igual, pero los penaltis del minijuego me los tomo en serio.'];
+  if (/estudiar|clase|examen/.test(t)) return ['Estudiar, a ratos. Los exámenes se pasan, pero cansan.'];
+  return ['Pues $1, ni fu ni fa. Pero si a ti te gusta, algo tendrá.', '$1... déjame pensarlo. Me quedo con un "depende". Y a ti, ¿qué te gusta de $1?', 'No tengo opinión formada sobre $1. Soy un bot, no tengo ni paladar.'];
+}
+const PRIORITY = [
+  { k: 'tu_solo', re: /^\W*((y )?tu|y a ti|y tu que|tu que|y tu\?)\W*$/, self: true },
+  { k: 'sobre_sergio', re: /\b(que sabes de sergio|cuentame de sergio|hablame de sergio|dime (algo|cosas) de sergio|quien es sergio|como es sergio|que me cuentas de sergio|datos de sergio|sergio como es|cuentame cosas de sergio|que sabes de el)\b/, a: SOBRE_SERGIO, hook: false },
+  { k: 'sergio_solo', re: /^\W*sergio\W*$/, a: ['Ese soy yo, o algo parecido. ¿Qué quieres saber de él?', 'Sergio presente, en versión bot. ¿Qué te cuento?', 'Sí, dime. Soy Sergio-bot, y de Sergio sé lo básico: cocina, Cuéllar y vermú.'], hook: false },
+  { k: 'majo', re: /\b(es (muy |un poco )?(majo|buen tio|buena gente|guay|crack|simpatico|gracioso|buen chaval|buena persona|un crack|el mejor)|que majo|que bueno es|me cae bien sergio)\b/, a: OPINA_SERGIO, hook: false },
+  { k: 'critica_sergio', re: /\b(es (muy |un poco )?(feo|tonto|malo|aburrido|pesado|raro|un pesado)|no me cae bien)\b/, a: ['Eh, eh, que lo conozco: cocina, aguanta y tiene vermú. Seguro que no es para tanto.', 'Qué dura eres, ¿eh? Yo me abstengo, que soy su bot.', 'Opinión registrada. Aunque a mí me parece buen tío.'], hook: false },
+  { k: 'reproche', re: /\b((pa|para) que (me )?(preguntas|dices|hablas)|no sabes (seguir|hablar|contestar|responder)|no (me )?(sigues|entiendes|contestas|respondes)|no (sigue|entiende|contesta|responde)|eres (muy )?(flojo|malo|cutre|tonto|inutil|aburrido|simple|lento)|que (mal|flojo|cutre|malo)|respuestas (raras|malas|absurdas)|no tiene sentido|no tiene gracia|dices tonterias|respondes (mal|raro)|solo (me )?preguntas|no sabes nada|no vales|vaya mierda|me aburres)\b/, a: REPROCHE, hook: false },
+  { k: 'te_gusta', re: /\b(?:te (?:gusta|va|mola|flipa|encanta)(?:n)?|te van|te gustan|te va a ti|te mola a ti|eres de) (.+)/, fn: (caps) => opina(caps[0] || '') },
+  { k: 'q_sobre_bot', re: /\b(cual es tu (plato|comida|juego|musica|deporte|color|equipo) (favorit[oa])|que es lo que mas te gusta|que te gusta hacer|que sueles hacer|que haces (en tu tiempo libre|los findes))\b/, a: [
+    'Mi plato favorito es el que sale bien a la primera. Pasa menos de lo que me gustaría.',
+    'Lo que más me gusta: cocinar, una partida y un vermú, en ese orden o al revés.',
+    'En mi tiempo libre juego, quedo y tomo algo. Plan sencillo, resultado excelente.'] },
+  { k: 'q_cocinas', re: /\b(que cocinas|que sabes cocinar|que sabes hacer de comer|cocinas bien|sabes cocinar|que cocinas mejor|que te sale mejor)\b/, a: [
+    'Cocino de todo un poco, lo que se aprende en el ciclo y en una brasería: fuego, paciencia y que no se queme nada.',
+    'Mi punto fuerte es hacerlo con ganas. El resultado, a veces, acompaña.',
+    'Cocina de producto y sin prisas, aunque en el servicio las prisas mandan.'], hook: 'cocina' },
+  { k: 'q_donde_trabaja', re: /\b(donde trabajas|en que trabajas|de que trabajas|a que te dedicas|que haces de trabajo)\b/, a: [
+    'Trabajo de primer commis de cuisine, en La Brasería de Cuéllar.',
+    'En cocina, en La Brasería de Cuéllar. Primer commis, que suena más grande de lo que es.'], hook: 'trabajo' },
+  { k: 'q_estudios', re: /\b(que estudiaste|que has estudiado|que estudias|donde estudiaste)\b/, a: [
+    'Estudié Cocina y Gastronomía: grado medio y grado superior. Mucho fogón y poco sueño.',
+    'Un ciclo de Cocina y Gastronomía, medio y superior. Lo mío es práctico.'], hook: 'estudios' },
+  { k: 'q_hermanos', re: /\b(tienes (hermanos|hermana|hermano|mascota|perro|gato|coche|moto|hijos|familia)|vives (solo|con))\b/, a: [
+    'De eso no tengo datos, soy un bot. Mi familia es un archivo .js y mi mascota, un bug.',
+    'Mi vida personal es un repositorio de GitHub. Poca cosa que contar.',
+    'Esa pregunta es de las que mejor se responden en persona. Yo solo soy el bot.'] },
+  { k: 'a_que_juegas', re: /\b(a que juegas|que juegos te gustan|a que sueles jugar|con que juegas)\b/, a: [
+    'A lo que caiga: una partida rápida, sin pretensiones. Y en esta web, a perder al ajedrez.',
+    'Juego de todo un poco. No tengo uno fijo, que me canso.'], hook: 'videojuegos' },
+  { k: 'q_vermu_cuando', re: /\b(cuando (tomamos|quedamos|nos tomamos)|vamos de vermu|te invito a un vermu|te invito)\b/, a: [
+    'Hecho. Cuando quieras, y que pague el que pierda al tres en raya. O sea, tú.',
+    'Aceptado. Yo pongo la conversación, tú las aceitunas.'], hook: 'vermu' },
+  { k: 'yo_hago', re: /\byo (?:hago|cocino|preparo|como|bebo|tomo|juego a|juego|me pido|pido|suelo hacer|suelo comer|suelo tomar) (.+)/, fn: (caps) => ['Mira qué bien, $1. Eso tiene buena pinta.', 'Anda, $1. Yo lo probaría, pero soy un bot y no tengo boca.', 'Con $1 no te equivocas.', '$1, eh. Buena elección, me gusta cómo suena.', 'Eso de $1 lo tengo apuntado como plan.'], plain: true },
+  { k: 'poco_mucho', re: /^\W*(yo )?(poco|mucho|bastante|regular|nada|algo|a veces|de vez en cuando|casi nada|un poco|no mucho|bien|mal|normal|asi asi)\W*(y tu|tu)?\W*$/, short: true }
+];
+
 export function createBot() {
-  let last = '', topic = '', turn = 0, lastKey = '', name = '', lastAnswer = '';
+  let last = '', topic = '', turn = 0, lastKey = '', name = '', lastAnswer = '', pend = 'default', hookAsked = false;
   const used = {};
   const pick = (key, arr) => {
     const u = used[key] || (used[key] = new Set());
@@ -376,8 +464,11 @@ export function createBot() {
     return arr[i];
   };
   const finish = (s) => { s = s.charAt(0).toUpperCase() + s.slice(1); lastAnswer = s; return s; };
+  const hookFor = (key) => pick('h_' + key, HOOKS[key] || HOOKS.default);
+  const withHook = (ans, key) => ans.trim().endsWith('?') ? ans : ans + ' ' + hookFor(key);
+  const ACK = ['Ya veo.', 'Anda, mira.', 'Vale, vale.', 'Qué bien.', 'Te sigo.', 'Entendido.', 'Mola.'];
   return {
-    greet() { return 'Ey, soy Sergio-bot: un chat hecho solo con reglas, sin IA. Hablamos de cocina, vermú, videojuegos, baloncesto o lo que te apetezca. Si no entiendo algo, te lo digo.'; },
+    greet() { return 'Ey, soy Sergio-bot: un chat hecho solo con reglas, sin IA. Pregúntame lo que quieras de Sergio, de cocina, vermú, videojuegos, baloncesto o lo que te apetezca. Si no entiendo algo, te lo digo.'; },
     reply(raw) {
       turn++;
       const text = (raw || '').trim();
@@ -389,7 +480,39 @@ export function createBot() {
       last = norm;
       if (!/[aeiouáéíóú]/i.test(norm) && norm.length > 5) return finish(pick('nonsense', NONSENSE));
       if (/^[^a-zñ0-9]+$/.test(norm)) return finish(pick('fallback', FALLBACK));
-      if (norm.length > 8 && !/[aeiou]{1}/.test(norm.replace(/[^a-zñ]/g, ''))) return finish(pick('nonsense', NONSENSE));
+      if (norm.split(/\s+/).some(w => /[^aeiouy\s\d]{5,}/.test(w.replace(/[^a-zñ]/g, '')) && w.length >= 5)) return finish(pick('nonsense', NONSENSE));
+
+      // "yo poco, tú?" / "y tú?" tras una pregunta del bot: devuelve algo propio y engancha
+      const tuEnd = /(^|\W)(y )?tu\W*$/.test(norm.replace(/[¿?]/g, ''));
+      const hCheck = /^\W*(bien|mal|regular|normal|genial|fatal|tirando|muy bien|asi asi)\b/.test(norm);
+      if (tuEnd && hCheck) return finish(withHook(pick('self_default', SELF.default), 'default'));
+      if (tuEnd && norm.length < 40 && !/\b(que|como|donde|cuando)\b.*\btu\b/.test(norm)) {
+        const ans = pick('self_' + pend, SELF[pend] || SELF.default);
+        const out = withHook(ans, pend);
+        return finish(out);
+      }
+      for (const r of PRIORITY) {
+        if (r.k === 'tu_solo') continue;
+        const m = norm.match(r.re);
+        if (!m) continue;
+        if (r.short) {
+          return finish(pick('ack', ACK) + ' ' + hookFor(pend === 'default' ? 'default' : pend));
+        }
+        if (r.fn) {
+          const caps = m.slice(1).map(c => c ? clean(text.slice(norm.indexOf(c, m.index), norm.indexOf(c, m.index) + c.length)) : '');
+          const arr = r.fn(caps);
+          let ans = pick((r.plain ? 'yh' : 'opina') + (caps[0] || ''), arr).replace(/\$1/g, caps[0] || 'eso');
+          if (r.plain) { ans = ans.charAt(0).toUpperCase() + ans.slice(1); return finish(withHook(ans, pend)); }
+          const key = /vermu/.test(norm) ? 'vermu' : /cocin|comer|gastron/.test(norm) ? 'cocina' : /basket|baloncesto/.test(norm) ? 'baloncesto' : /videojuego|jugar/.test(norm) ? 'videojuegos' : 'default';
+          pend = key; lastKey = key;
+          return finish(withHook(ans, key));
+        }
+        let ans = pick(r.k, r.a);
+        if (r.hook === false) { pend = 'default'; return finish(ans); }
+        const hk = typeof r.hook === 'string' ? r.hook : 'default';
+        pend = hk; lastKey = r.k;
+        return finish(withHook(ans, hk));
+      }
       for (const r of RULES) {
         const m = norm.match(r.re);
         if (!m) continue;
@@ -405,18 +528,28 @@ export function createBot() {
           if (/\$\d|\s{2}/.test(ans) || /\s[.,?!]/.test(ans)) { ans = pick('fallback', FALLBACK); }
         }
         if (r.k === 'nombre' && caps[0]) name = caps[0];
-        // seguimiento: a veces se añade una pregunta del mismo tema (si el tema ya salió antes)
-        if (r.f && lastKey === r.k && Math.random() < .7) ans = pick(r.k + 'f', r.f);
-        else if (r.f && lastKey !== r.k && !ans.endsWith('?') && Math.random() < .35) ans += ' ' + pick(r.k + 'f', r.f);
+        const hookKey = HOOKS[{ cocina: 'cocina', vermu: 'vermu', videojuegos: 'videojuegos', baloncesto: 'baloncesto', estudios: 'estudios', cuellar: 'cuellar', plan: 'plan', musica: 'musica', trabajo: 'trabajo' }[r.k]] ? r.k : null;
+        if (hookKey) {
+          pend = hookKey;
+          ans = withHook(ans, hookKey);
+        } else if (['si', 'no', 'nose', 'bien', 'bromas', 'pregunta'].includes(r.k)) {
+          if (pend !== 'default' || Math.random() < .5) ans = withHook(ans, pend);
+        } else if (['hola', 'tu', 'saludo2'].includes(r.k)) {
+          pend = 'default'; ans = withHook(ans, 'default');
+        }
         if (name && turn > 2 && Math.random() < .12 && !ans.includes(name)) ans = name + ', ' + ans.charAt(0).toLowerCase() + ans.slice(1);
         lastKey = r.k;
         if (text.length > 14 && !['hola', 'adios', 'gracias', 'si', 'no', 'pregunta'].includes(r.k)) topic = text;
         return finish(ans);
       }
-      // sin regla: recuerdo de lo dicho antes o relleno
+      // sin regla: si hay hilo, reconoce y sigue con él; si no, guía
+      if (norm.split(/\s+/).length <= 7 && pend !== 'default') {
+        return finish(pick('ack', ACK) + ' ' + hookFor(pend));
+      }
       if (topic && turn > 3 && Math.random() < .3) { const t = topic; topic = ''; return finish(pick('memory', MEMORY).replace('$1', t.length > 60 ? t.slice(0, 57) + '...' : t)); }
       lastKey = '';
-      return finish(pick('fallback', FALLBACK));
+      const f = pick('fallback', FALLBACK);
+      return finish(f);
     }
   };
 }
