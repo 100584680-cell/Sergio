@@ -320,9 +320,51 @@ setTimeout(renderExtraRecords, 0);
     log.scrollTop = log.scrollHeight;
     return d;
   };
+  /* Estado de la despedida/mantenimiento (persiste al recargar) */
+  const KEY = 'sbImanol';
+  const MAINT_DELAY = 5000, LOCK_MS = 180000, SAD_MS = 600000;
+  const MAINT_TXT = 'Sergio-bot está en mantenimiento y no se puede usar temporalmente. Vuelve en unos minutos.';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) { return {}; } };
+  const save = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (_) { } };
+  let timers = [], maintShown = false;
+  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+  const setDisabled = (on) => {
+    inp.disabled = on;
+    form.querySelector('.chat-send').disabled = on;
+    $$('.chat-chip', dlg).forEach(c => { c.disabled = on; });
+  };
+  function showMaint() {
+    if (maintShown) return; maintShown = true;
+    const d = add('bot', MAINT_TXT); d.classList.add('maint');
+  }
+  function unlock() {
+    const st = load();
+    if (!st.lockUntil || Date.now() < st.lockUntil) return;
+    clearTimers(); maintShown = false;
+    bot.sad = true;
+    setDisabled(false);
+    add('bot', bot.greet());
+  }
+  /* Programa los avisos según el estado guardado */
+  function applyState(fresh) {
+    clearTimers(); maintShown = false;
+    const st = load(), now = Date.now();
+    if (st.lockUntil && now < st.lockUntil) {
+      setDisabled(true);
+      const wait = Math.max(0, (st.maintAt || 0) - now);
+      if (wait === 0) showMaint(); else timers.push(setTimeout(showMaint, wait));
+      timers.push(setTimeout(unlock, st.lockUntil - now + 50));
+      return true;
+    }
+    setDisabled(false);
+    if (st.sadUntil && now < st.sadUntil) bot.sad = true;
+    return false;
+  }
   function send(text) {
     text = text.trim();
     if (!text || busy) return;
+    const st0 = load();
+    if (st0.lockUntil && Date.now() < st0.lockUntil) return;
     add('me', text); inp.value = '';
     busy = true;
     const t = add('bot typing', '');
@@ -330,8 +372,16 @@ setTimeout(renderExtraRecords, 0);
     t.setAttribute('aria-label', 'Sergio-bot está escribiendo');
     setTimeout(() => {
       t.remove();
-      add('bot', bot.reply(text));
+      const r = bot.reply(text);
+      add('bot', r);
       busy = false;
+      if (bot.farewell) {
+        bot.farewell = false;
+        const now = Date.now();
+        save({ maintAt: now + MAINT_DELAY, lockUntil: now + LOCK_MS, sadUntil: now + LOCK_MS + SAD_MS });
+        applyState();
+        return;
+      }
       if (!matchMedia('(pointer: coarse)').matches) inp.focus();
     }, 450 + Math.random() * 600);
   }
@@ -340,7 +390,8 @@ setTimeout(renderExtraRecords, 0);
   wireDlg(dlg);
   $$('[data-open-chat]').forEach(btn => btn.addEventListener('click', () => {
     bot = createBot(); log.innerHTML = ''; busy = false;
-    add('bot', bot.greet());
+    const locked = applyState();
+    if (!locked) add('bot', bot.greet());
     openDlg(dlg);
   }));
 })();

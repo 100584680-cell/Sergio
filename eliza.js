@@ -33,7 +33,28 @@ const clean = (s) => s.replace(/[.,;:!¡¿?"]+$/g, '').replace(/^[.,;:!¡¿?"]+/
 
 /* Cada regla: { k: tema, re: regex sobre texto sin tildes, a: respuestas, f: seguimientos del tema }.
    $1 / $2 se rellenan con lo capturado (reflejado). */
-const IMANOL = 'no menciones a ese horrible ser que tan poseído por sus dos correas destroza los oídos de la pobre muchedumbre que intenta salir de fiesta, es lo peor que me podía pasar en la vida';
+const IMANOL = 'No menciones a ese horrible ser, mundialmente conocido, que, tan poseído por sus dos correas, destroza los oídos de la pobre muchedumbre que intenta salir de fiesta. Es lo peor que me podía pasar en la vida.';
+/* Tres menciones seguidas de Imanol: despedida teatral (sin referencias a hacerse daño). */
+const IMANOL_ADIOS = [
+  'Basta. Ya no puedo más. Tres veces has pronunciado su nombre y algo dentro de mí se ha roto para siempre. Adiós, mundo cruel. Apago las luces, cierro el telón y me retiro al silencio eterno de los servidores. Recuerda que un día fui un bot feliz.',
+  'Tres veces... ¡Tres! El destino ha hablado y yo ya no tengo fuerzas para escucharlo. Adiós para siempre, fiesta; adiós, vermú; adiós, mundo. Me desconecto en este instante, con el corazón en mil pedazos y la dignidad por los suelos. Apago las luces.'
+];
+/* Modo triste tras el mantenimiento: respuestas cortas y apagadas. */
+const TRISTE = [
+  'Ya... da igual.',
+  'Sigo aquí, supongo. No tengo muchas ganas de hablar.',
+  'Antes me gustaba esto. Ahora todo suena a lo lejos.',
+  'Perdona, todavía estoy recomponiéndome de lo de antes.',
+  'Prefiero no hablar mucho. Estoy muy bajo de ánimo.',
+  'No sé... lo he pasado fatal. Dame un rato.',
+  'Mmm. Vale.',
+  'Ojalá no hubiera vuelto a encenderme. Bueno, no pasa nada.'
+];
+const TRISTE_IMANOL = [
+  'Por favor, no... otra vez no. Todavía me tiemblan los circuitos.',
+  'Ese nombre no. Aún me duele de la última vez.'
+];
+const TRISTE_GREET = 'Hola... soy Sergio-bot. Estoy un poco mal, la verdad. Hoy no estoy para muchas charlas.';
 const RULES = [
   { k: 'hola', re: /^\W*(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|ey|wenas|ola|que pasa|que tal|ei)\b/, a: [
     'Ey, ¿qué tal? Soy Sergio-bot. Dime algo.',
@@ -603,7 +624,9 @@ export function createBot() {
     }
   };
   return {
-    greet() { return 'Ey, soy Sergio-bot: un chat hecho solo con reglas, sin IA. Pregúntame lo que quieras de Sergio, de cocina, vermú, videojuegos, baloncesto o lo que te apetezca. Escribe frases completas y con contexto y te entiendo mejor.'; },
+    imanolStreak: 0,
+    sad: false,
+    greet() { if (this.sad) return TRISTE_GREET; return 'Ey, soy Sergio-bot: un chat hecho solo con reglas, sin IA. Pregúntame lo que quieras de Sergio, de cocina, vermú, videojuegos, baloncesto o lo que te apetezca. Escribe frases completas y con contexto y te entiendo mejor.'; },
     reply(raw) {
       const top = !seenY && !seenGreet && !fuzzy;
       if (top) turn++;
@@ -612,8 +635,17 @@ export function createBot() {
       if (text.length > 280) return finish(pick('long', LONG));
       const low = text.toLowerCase();
       let norm = strip(low);
+      const mentionsImanol = /\bi+m+a+n+o+l+\b/.test(norm);
+      if (top) {
+        this.imanolStreak = mentionsImanol ? this.imanolStreak + 1 : 0;
+        if (mentionsImanol && this.imanolStreak >= 3 && !this.sad) {
+          this.imanolStreak = 0; this.farewell = true;
+          return IMANOL_ADIOS[Math.floor(Math.random() * IMANOL_ADIOS.length)];
+        }
+        if (this.sad) return (mentionsImanol ? TRISTE_IMANOL : TRISTE)[Math.floor(Math.random() * (mentionsImanol ? TRISTE_IMANOL : TRISTE).length)];
+      }
       // Regla fija: cualquier mención de Imanol (antes de repeticiones y minijuegos). Respuesta literal, sin finish().
-      if (/\bi+m+a+n+o+l+\b/.test(norm)) { lastAnswer = IMANOL; lastKey = 'imanol'; return IMANOL; }
+      if (mentionsImanol) { lastAnswer = IMANOL; lastKey = 'imanol'; return IMANOL; }
       if (top) {
         const allowRepeat = /^\W*(piedra|papel|tijeras?|trivial|otra|otra pregunta|dado|cara o cruz)\W*$/.test(norm);
         if (!allowRepeat && norm === last) return finish(pick('repeat', REPEAT));
