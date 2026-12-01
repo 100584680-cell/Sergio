@@ -7,6 +7,7 @@ import { EXTRA2, HOOKS3, SELF3, FOLLOW, NEGACK, YESACK, MAYBEACK, FALLBACK_Q, FA
 import { EXTRA3, HOOKS4, SELF4, FOLLOW2 } from './eliza-temas3.js';
 import { EXTRA4, PRIOR4, POSACK, EMPACK, REACT_POS, REACT_EMP, REACT_NEU } from './eliza-temas4.js';
 import { EXTRA5, RECIPES5, HOOKS5, SELF5, FOLLOW5, TRIVIAL_Q, CENAS, BOLA8 } from './eliza-temas5.js';
+import { analyze, respond, followUp, keywordReply, statementReply } from './eliza-comprende.js';
 const ALLX = [...EXTRA4, ...RECIPES5, ...EXTRA2, ...EXTRA3, ...EXTRA, ...EXTRA5];
 
 const strip = (s) => s.replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u').replace(/ç/g, 'c');
@@ -572,9 +573,55 @@ function convertUnit(valStr, u1Raw, u2Raw) {
   return `${valStr} ${a[2]} son aproximadamente ${fmt} ${b[2]}.`;
 }
 
+const AMIGOS = [
+  'Los amigos de Sergio: Nicolás "el rallado", Nicolás "Tesla", David, Dani, José, Abel, Jairo, Pedro, Pablo, Yeray, Vasil e Imanol. Pregúntame la opinión de alguno si quieres.',
+  'La panda de Sergio la forman Nicolás "el rallado", Nicolás "Tesla", David, Dani, José, Abel, Jairo, Pedro, Pablo, Yeray, Vasil e Imanol. Si quieres, te doy mi opinión de alguno.',
+  'Su grupo de amigos: Nicolás "el rallado", Nicolás "Tesla", David, Dani, José, Abel, Jairo, Pedro, Pablo, Yeray, Vasil e Imanol. Pídeme la opinión de quien quieras.'
+];
+/* Opiniones de broma sobre amigos concretos (texto pedido por Daniel; Abel, Pablo y Vasil, solo bromas genéricas). */
+const AMIGO_OP = {
+  rallado: ['Nicolás "el rallado" anda por Burgos. El mote ya dice bastante.', 'Nicolás "el rallado": está en Burgos y le sienta bien el apodo.'],
+  tesla: ['Nicolás "Tesla" mide 4 metros y fuma más que un camionero. Lo de los 4 metros es dato de la casa.', 'Nicolás "Tesla": 4 metros de altura y más humo que un camionero.'],
+  david: ['David es el de las panchitas. Con ese título no hace falta más.', 'David, el de las panchitas. Una leyenda del aperitivo.'],
+  dani: ['Dani es bien majo. Y lo digo sin que me obliguen... bueno, un poco sí.', 'Dani, bien majo. Cinco estrellas, sin letra pequeña.'],
+  jose: ['José es el de las hachas y esas cosas. Mejor llevarse bien con él.', 'José, el de las hachas y esas cosas. Yo, con respeto.'],
+  jairo: ['Jairo no sale de casa y tiene una rata de mascota. Plan tranquilo y compañía peluda.', 'Jairo, que no sale de casa y tiene de mascota una rata. Cada uno con su rollo.'],
+  pedro: ['Pedro, que si fuese mujer sería un quesito. Lo dice la gente, yo solo lo repito.', 'De Pedro dicen que, si fuese mujer, sería un quesito. Yo me limito a pasar el mensaje.'],
+  yeray: ['Yeray es el que va diciendo cosas del PP. Cada uno con sus aficiones.', 'Yeray, el de las cosas del PP. Nunca se queda sin tema.'],
+  nicolas: ['Hay dos Nicolás: "el rallado", que anda por Burgos, y "Tesla", que mide 4 metros y fuma más que un camionero. ¿De cuál quieres opinión?'],
+  abel: ['De Abel prefiero no opinar, que luego se entera.', 'Abel es un amigo de Sergio. De ahí no paso, que luego se entera.'],
+  pablo: ['De Pablo prefiero no opinar, que luego se entera.', 'Pablo es un amigo de Sergio. Más no digo, que luego se entera.'],
+  vasil: ['De Vasil prefiero no opinar, que luego se entera.', 'Vasil es un amigo de Sergio. Más no digo, que luego se entera.']
+};
+const AMIGO_RE = /\b(?:(?:el )?rallado|tesla|david|dani|jose|jairo|pedro|yeray|abel|pablo|vasil|nicolas)\b/g;
+
+/* Fuerza de la regla existente: fracción del mensaje que cubre la mejor coincidencia (0 si es genérica o comodín). */
+function strength(norm) {
+  const n = Math.max(norm.length, 1);
+  for (const r of PRIORITY) { if (r.k === 'tu_solo') continue; if (r.re.test(norm)) return { cov: 1, key: 'P:' + r.k }; }
+  let best = { cov: 0, key: '', catchall: false };
+  const x = rankX(norm);
+  if (x.length) {
+    const [r, m] = x[0];
+    const c = (GENERIC.has(r.k) || r.k === 'absurdos') ? 0 : (UTIL.has(r.k) ? 1 : m[0].trim().length / n);
+    best = { cov: c, key: 'X:' + r.k, catchall: false };
+  }
+  if (!x.length) for (const r of RULES) {
+    const m = norm.match(r.re);
+    if (!m) continue;
+    const catchall = CATCH.has(r.k);
+    const c = (catchall || r.k === 'porque_q') ? 0 : m[0].trim().length / n;
+    best = { cov: c, key: 'R:' + r.k, catchall };
+    break;
+  }
+  return best;
+}
+const UTIL = new Set(['mates', 'porcentaje', 'raiz', 'aleatorio', 'moneda', 'horafecha', 'diafecha', 'elige', 'que_ceno', 'bola8', 'conversor', 'secreto', 'sorprendeme', 'adivina']);
+const CATCH = new Set(['soy', 'estoy', 'siento', 'necesito', 'quiero', 'nopuedo', 'creo', 'tengo', 'porque', 'gusta', 'odio', 'pregunta']);
+
 export function createBot() {
   let negRun = 0, negIdx = 0, last = '', topic = '', turn = 0, lastKey = '', lastAnswer = '', pend = 'default';
-  let guess = null, trivia = null;
+  let guess = null, trivia = null, uctx = null, uprev = null, addrAsked = false, addrPrev = false, friendsCtx = false;
   const rps = { u: 0, b: 0 }, triviaScore = { ok: 0, total: 0 };
   const user = { name: '', city: '', age: '', team: '', likes: [], dislikes: [] };
   const capName = (s) => s.replace(/(^|\s)([a-zñ])/g, (_, a, b) => a + b.toUpperCase());
@@ -629,7 +676,7 @@ export function createBot() {
     greet() { if (this.sad) return TRISTE_GREET; return 'Ey, soy Sergio-bot: un chat hecho solo con reglas, sin IA. Pregúntame lo que quieras de Sergio, de cocina, vermú, videojuegos, baloncesto o lo que te apetezca. Escribe frases completas y con contexto y te entiendo mejor.'; },
     reply(raw) {
       const top = !seenY && !seenGreet && !fuzzy;
-      if (top) turn++;
+      if (top) { turn++; uprev = uctx; uctx = null; addrPrev = addrAsked; addrAsked = false; }
       const text = (raw || '').trim();
       if (!text) return finish(pick('empty', EMPTY));
       if (text.length > 280) return finish(pick('long', LONG));
@@ -646,6 +693,13 @@ export function createBot() {
       }
       // Regla fija: cualquier mención de Imanol (antes de repeticiones y minijuegos). Respuesta literal, sin finish().
       if (mentionsImanol) { lastAnswer = IMANOL; lastKey = 'imanol'; return IMANOL; }
+      // Seguridad: ideas de suicidio o autolesión. Respuesta seria con recursos (024 en España, 112 si es urgente).
+      if (/\b(me quiero (morir|matar|suicidar)|quiero (morirme|matarme|suicidarme|morir|desaparecer para siempre|acabar con mi vida|acabar con todo)|voy a (suicidarme|matarme)|pienso en (suicidarme|matarme|suicidio)|quitarme la vida|hacerme da[nñ]o|hacerme algo malo|cortarme las venas|autolesion|no quiero vivir|ya no quiero vivir|me quiero hacer da[nñ]o|suicidio)\b/.test(norm) && !/\b(no quiero morirme|que es el suicidio)\b/.test(norm)) {
+        return finish(pick('crisis', [
+          'Lo siento mucho, de verdad. Soy solo un bot de reglas y no puedo ayudarte como mereces, pero no tienes que pasar esto solo. Si estás en España, puedes llamar al 024 (línea de atención a la conducta suicida, gratuita y 24 horas) o al 112 si es una urgencia. Y cuéntaselo hoy mismo a alguien de confianza.',
+          'Me importa que estés bien, aunque yo sea un bot. Esto es más grande que yo: llama al 024 (atención a la conducta suicida, gratis y a cualquier hora) o al 112 si estás en peligro ahora. Y habla con alguien cercano, por favor.'
+        ]));
+      }
       if (top) {
         const allowRepeat = /^\W*(piedra|papel|tijeras?|trivial|otra|otra pregunta|dado|cara o cruz)\W*$/.test(norm);
         if (!allowRepeat && norm === last) return finish(pick('repeat', REPEAT));
@@ -733,6 +787,31 @@ export function createBot() {
         }
       }
 
+      // Dirección exacta de Sergio: solo ante preguntas explícitas (dirección exacta, calle, número)
+      { const nA = norm.replace(/[¿?¡!]/g, ' ');
+        const calle = /\b(direccion|calle|domicilio)\b/.test(nA) && /\b(sergio|vive|vives|viven|esta|es|cual|cuál|dime|dame|pasame|sabes|tienes|tiene|exacta|exacto)\b/.test(nA) && !/\b(correo|email|mail|ip|web|pagina|url|enlace|link|instagram|twitter|github|telefono|movil|whatsapp)\b/.test(nA) && !/\bmi (direccion|calle|casa|domicilio)\b/.test(nA) && !/\b(tu|vuestra) (direccion|calle)\b/.test(nA);
+        const numero = (addrPrev && /^\W*(?:y )?(?:el |en que |que |cual es el |cual es su )?(?:numero|portal|n[uú]mero)\b.{0,25}$/.test(nA)) || /\b(?:en que numero|que numero|numero de (?:la )?(?:calle|casa|portal)|numero de su (?:casa|calle)|numero exacto)\b.*\b(sergio|vive|calle|casa|direccion)\b|\b(sergio|vive|calle|direccion)\b.*\b(?:en que numero|que numero|numero exacto|numero de (?:la )?(?:calle|casa|portal))\b/.test(nA);
+        if (numero && (calle || addrPrev || /\bsergio\b|\bvive\b/.test(nA))) { addrAsked = true; return finish(pick('addr_n', ['Calle Hirijuelas, número 2.', 'El número 2, en la calle Hirijuelas.', 'Número 2, calle Hirijuelas.'])); }
+        if (calle && /\bsergio\b|\bvive\b|\bsu\b|\bexact/.test(nA)) { addrAsked = true; return finish(pick('addr', ['Calle Hirijuelas.', 'Vive en la calle Hirijuelas.', 'La calle es calle Hirijuelas.'])); }
+      }
+      // Grupo de amigos de Sergio (humor, pedido por Daniel): lista solo de nombres; opinión de uno concreto bajo petición
+      { const nA = norm.replace(/[¿?¡!]/g, ' ');
+        const names = [...new Set((nA.match(AMIGO_RE) || []).map(x => /rallado/.test(x) ? 'rallado' : x))];
+        const askOp = /\b(opinion|opinas|piensas|te parece|que tal es|que tal|como es|que sabes|que me cuentas|que me dices|hablame|cuentame|quien es|dime algo|que opinas)\b/.test(nA);
+        const ctxF = friendsCtx || /\b(sergio|amigo|amigos|colega|colegas|panda|grupo)\b/.test(nA);
+        if (names.length && askOp && ctxF && !/\b(me llamo|mi nombre|soy)\b/.test(nA)) {
+          friendsCtx = true;
+          const outs = names.slice(0, 3).map(n => pick('amigo_' + n, AMIGO_OP[n]));
+          return finish(outs.join(' '));
+        }
+        if (/\b(amigos|amigas|colegas|panda|pandilla|cuadrilla|grupo de amigos|gente de sergio)\b/.test(nA) && /\bsergio\b/.test(nA)) {
+          friendsCtx = true;
+          return finish(pick('amigos', AMIGOS));
+        }
+      }
+      // Seguimientos de una respuesta comprendida ("y por qué", "y tú", "en serio", "cuéntame más")
+      if (uprev) { const fu = followUp(norm, uprev, pick); if (fu) { uctx = uprev; return finish(fu); } }
+
       // Preguntas sobre lo que el bot recuerda del usuario en esta conversación
       if (/\b(como me llamo|cual es mi nombre|te acuerdas de mi nombre|sabes como me llamo|recuerdas mi nombre)\b/.test(norm)) {
         return finish(user.name
@@ -795,6 +874,24 @@ export function createBot() {
       if (!fuzzy && /\b(receta|como se hace|como hacer|como preparar|como cocinar)\b/.test(norm)) {
         const fx = fixTypos(norm);
         if (fx !== norm) { fuzzy = true; try { const rRec = this.reply(fx); fuzzy = false; return rRec; } catch (e) { fuzzy = false; } }
+      }
+      // Comprensión: preguntas inusuales o afirmaciones largas que ninguna regla específica cubre bien
+      if (!fuzzy) {
+        const an = analyze(text);
+        if (an) {
+          const st = strength(norm);
+          const isQ = an.kind !== 'afirmacion' && an.kind !== 'emocion';
+          const TH = { sergio: 0.15, peticion: 0.2, quien_es: 0.3, definicion: 0.3 };
+          const ok = (an.kind === 'eleccion' && st.key === 'X:elige') ? true : isQ ? st.cov < (TH[an.kind] || 0.5) : (st.cov < 0.4 && !st.catchall);
+          if (ok && an.kind === 'opinion') {
+            const oa = opina(an.c);
+            if (!/\$1/.test(oa[0])) { pend = 'default'; return finish(withHook(pick('opina' + an.c, oa), 'default')); }
+          }
+          if (ok) {
+            const u = respond(an, pick);
+            if (u && u.text) { uctx = { topic: u.topic, stance: u.stance, self: u.self }; lastKey = ''; return finish(u.text, true); }
+          }
+        }
       }
       for (const r of PRIORITY) {
         if (r.k === 'tu_solo') continue;
@@ -898,12 +995,19 @@ export function createBot() {
       }
       // Antes de caer en respuesta genérica, intenta corregir erratas de 1 letra
       if (!fuzzy) { const fx = fixTypos(norm); if (fx !== norm) { fuzzy = true; try { const r3 = this.reply(fx); fuzzy = false; return r3; } catch (e) { fuzzy = false; } } }
-      // sin regla: si hay hilo, reconoce y sigue con él; si no, guía
-      if (norm.split(/\s+/).length <= 7 && pend !== 'default') {
+      // sin regla: intenta entender la frase (reflejo estilo ELIZA) antes de recurrir al hilo o a un fallback
+      { const an2 = analyze(text);
+        if (an2) { const u2 = respond(an2, pick); if (u2 && u2.text) { uctx = { topic: u2.topic, stance: u2.stance, self: u2.self }; lastKey = ''; return finish(u2.text, true); } } }
+      if (uprev && norm.split(/\s+/).length >= 2 && norm.split(/\s+/).length <= 14 && !/\?/.test(text)) {
+        const u3 = statementReply(text, pick);
+        if (u3 && u3.text) { uctx = { topic: uprev.topic, stance: uprev.stance, self: null }; return finish(u3.text, true); }
+      }
+      if (norm.split(/\s+/).length <= 7 && pend !== 'default' && !uprev) {
         return finish(pick('ack', ACK) + ' ' + hookFor(pend));
       }
       if (topic && turn > 3 && Math.random() < .3) { const t = topic; topic = ''; return finish(pick('memory', MEMORY).replace('$1', t.length > 60 ? t.slice(0, 57) + '...' : t)); }
       lastKey = '';
+      if (Math.random() < .6) { const kr = keywordReply(text, pick); if (kr && kr.text) { uctx = { topic: kr.topic, stance: kr.stance, self: null }; return finish(kr.text, true); } }
       const isQ = /\?/.test(text) || /^(que|como|cual|cuales|cuando|donde|por que|quien|quienes|cuanto|cuantos|puedes|sabes|eres|tienes|hay|se )\b/.test(norm);
       const f = isQ ? pick('fallbackq', FALLBACK_Q) : pick('fallback', FALLBACK_S.concat(FALLBACK));
       return finish(f);
