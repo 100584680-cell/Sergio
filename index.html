@@ -1132,8 +1132,12 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 32px;
-        align-items: start;
+        align-items: stretch;
       }
+      .duo > #sobre, .duo > .duo-col, .duo #compat { display: flex; flex-direction: column; }
+      .duo > #sobre > .wrap, .duo #compat > .wrap { display: flex; flex-direction: column; flex: 1; }
+      .duo #sobre, .duo > .duo-col, .duo #compat { flex: 1; }
+      .duo #sobre .about-card, .duo #compat .compat { flex: 1; display: flex; flex-direction: column; justify-content: center; }
       .duo .h2 { font-size: clamp(2.2rem, 4.4vw, 4.2rem); }
       .duo .about-card, .duo .compat { max-width: none; }
     }
@@ -2653,6 +2657,9 @@
       </div>
     </section>
 
+    </div>
+    </div>
+
     <!-- ============ FAQ ============ -->
     <section class="section" id="faq">
       <div class="wrap">
@@ -2686,8 +2693,7 @@
         </div>
       </div>
     </section>
-    </div>
-    </div>
+
 
     <!-- ============ PLANES ============ -->
     <section class="section" id="planes">
@@ -3826,11 +3832,12 @@
         }
         const wallJump = (o, t) => o.wallJump ? .42 * Math.sin(Math.PI * clamp((t - .12) / .5, 0, 1)) : 0;
         // Ángulo de salida para que, a la velocidad de referencia, el balón llegue al punto apuntado
-        function loftAngle(hd, ty) {
+        function loftAngle(hd, ty, v0) {
+          v0 = v0 || REF_V;
           let lo = 0, hi = 1.25;
           for (let n = 0; n < 22; n++) {
             const ph = (lo + hi) / 2;
-            let s = 0, y = BALL_R, vs = REF_V * Math.cos(ph), vy = REF_V * Math.sin(ph);
+            let s = 0, y = BALL_R, vs = v0 * Math.cos(ph), vy = v0 * Math.sin(ph);
             for (let i = 0; i < 600 && s < hd; i++) {
               const sp = Math.hypot(vs, vy), dt = 1 / FPS;
               vs -= DRAG * sp * vs * dt; vy -= (GRAV + DRAG * sp * vy) * dt;
@@ -3851,7 +3858,7 @@
         // Simula un tiro. o: X0, d0, tx, ty, v, wall (bool), wallJump, wr1, wr2, keeper (plan o null), reach
         function simulate(o) {
           const dX = o.tx - o.X0, hd = Math.hypot(dX, o.d0);
-          const phi = loftAngle(hd, o.ty);
+          const phi = loftAngle(hd, o.ty, o.v);
           const vh = o.v * Math.cos(phi);
           let vx = vh * dX / hd, vy = o.v * Math.sin(phi), vz = vh * o.d0 / hd;
           let X = o.X0, Y = BALL_R, Z = 0, t = 0, ang = 0;
@@ -3961,8 +3968,8 @@
           if (state !== 'charging') return;
           const p = power = powerNow();
           charging = false;
-          let sig = 5;
-          if (p > .88) sig += 78 * (p - .88) / .12;
+          let sig = 3;
+          if (p > .88) sig += 55 * (p - .88) / .12;
           if (p < .3) sig += 26 * (.3 - p) / .3;
           let ax = aim.x + rnd(-1, 1) * sig, ay = aim.y + rnd(-1, 1) * sig * .8;
           if (p > .94) ay -= 40 * (p - .94) / .06;
