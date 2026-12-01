@@ -1,7 +1,7 @@
 /* Sergio-bot: chat de reglas estilo ELIZA. Sin modelo, sin API.
-   Solo afirma de Sergio lo que ya es público en la web: cuellarano, 18 años, cocinero (commis en
-   La Brasería de Cuéllar, ciclos de Cocina y Gastronomía), videojuegos, vermú, gastronomía, antiguo
-   jugador de baloncesto, feminista, ~1,85 m, compresas gratis. Todo lo demás son bromas sobre el propio bot. */
+   Solo afirma de Sergio lo confirmado: 18 años, de Cuéllar, estudia (y estudió) Cocina y Gastronomía,
+   videojuegos, vermú, antiguo jugador de baloncesto, feminista, ~1,85 m, compresas gratis, en fútbol es del Madrid.
+   Nada de trabajo actual. Todo lo demás son bromas sobre el propio bot. */
 import { EXTRA, HOOKS2 } from './eliza-temas.js';
 import { EXTRA2, HOOKS3, SELF3, FOLLOW, NEGACK, YESACK, MAYBEACK, FALLBACK_Q, FALLBACK_S } from './eliza-temas2.js';
 import { EXTRA3, HOOKS4, SELF4, FOLLOW2 } from './eliza-temas3.js';
@@ -91,7 +91,7 @@ const RULES = [
     'Casi 1,85. Sin medir con cinta, claro.'] },
   { k: 'edad', re: /\b(cuantos a[nñ]os|que edad|tu edad|cuando naciste|eres joven|eres mayor)\b/, a: [
     '18. Edad de opinar de todo y de saber poco.',
-    'Tengo 18, y ya cocino. Algo es algo.',
+    'Tengo 18 y sigo estudiando. Algo es algo.',
     '18 años. Joven para el vermú, pero no digo nada.'] },
   { k: 'cuellar', re: /\b(cuellar|segovia|pueblo|castilla|donde vives|de donde eres|donde eres)\b/, a: [
     'De Cuéllar, cuellarano de nacimiento. Ya sabes, el pueblo.',
@@ -121,20 +121,20 @@ const RULES = [
     'Si hay vermú de por medio, cuenta conmigo.',
     'El aperitivo es un arte. Y a mí me sale muy bien, sobre todo bebiendo.'] , f: ['¿Y tú qué sueles pedir?', '¿Cuándo es el próximo vermú?'] },
   { k: 'cocina', re: /\b(cocin|receta|comida|comer|hambre|cena|plato|tortilla|asado|cordero|lechazo|restaurante|chef|gastronomia|menu|paella|croqueta|fogones|sarten|horno|postre|comida|almuerzo|desayuno|sopa|carne|pescado|ensalada|pizza|hamburguesa|salsa|ingrediente)/, a: [
-    'Cocinar es lo mío. Soy primer commis de cuisine en La Brasería de Cuéllar.',
+    'Cocinar me tira mucho. Y lo estoy estudiando, que ayuda.',
     'Si hablas de comer, me tienes. Dime qué te apetece y lo vamos montando.',
     'De cocina podría hablar horas. ¿Qué te gustaría hacer?',
     'La buena cocina es paciencia y mantequilla. Sobre todo mantequilla.',
-    'Yo estudié Cocina y Gastronomía. No es solo hacer cosas ricas, también es fregar mucho.',
+    'Yo estudio Cocina y Gastronomía. No es solo hacer cosas ricas, también es fregar mucho.',
     'Ahora mismo tengo hambre, y no tengo estómago. Qué ironía.',
     '¿Cocina? Qué buen tema. ¿Eres de platos de cuchara o de cosas rápidas?'] , f: ['¿Y tú qué cocinas mejor?', '¿Qué es lo último que has comido y que te haya gustado?'] },
   { k: 'trabajo', re: /\b(trabajo|curro|laboral|empleo|contratar|experiencia|jefe|sueldo|turno)\b/, a: [
-    'Estoy en cocina, de primer commis. Es mucho curro, pero me gusta.',
+    'Ahora mismo estoy estudiando, así que lo de currar viene después.',
     'Experiencia seria todavía no, pero ganas hay.',
-    'El curro en cocina es intenso. Pasa el servicio y dices: ¿ya?',
-    'Trabajo en La Brasería de Cuéllar, en cocina. Calor y prisas, pero me gusta.'] },
+    'Dicen que el curro en cocina es intenso. De momento, yo estudio.',
+    'De trabajo, poco que contar: ahora toca estudiar.'] },
   { k: 'estudios', re: /\b(estudio|estudios|instituto|ciclo|formacion|felipe vi|clase|examen|profesor|aprobar|suspender|universidad|fp|grado)\b/, a: [
-    'Estudié el ciclo de Cocina y Gastronomía, medio y superior. Mucha práctica.',
+    'Estudio Cocina y Gastronomía. Mucha práctica y mucho fregar.',
     'Estudiar es un rollo hasta que te sirve para algo. A mí me sirvió para cocinar.',
     'Los exámenes son como un servicio de cocina: nervios, prisas y a ver qué sale.',
     '¿Estudios? Dime tú qué estudias y cuéntame, que ahí soy todo oídos.'] , f: ['¿Qué estás estudiando tú?', '¿Y te gusta o lo haces por obligación?'] },
@@ -302,7 +302,7 @@ const RULES = [
     'Pues empatamos. Cuéntame lo que sí sabes.'] },
   { k: 'cuentame', re: /\b(cuentame mas|sigue|sigue contando|y luego|y despues|continua|cuentame algo|dime algo|habla)\b/, a: [
     'Pues mira, que me gusta cocinar, jugar y tomar un vermú. De lo demás, poco.',
-    'Algo sobre mí: cocinero de 18 años en Cuéllar. Todo lo demás, bromas.',
+    'Algo sobre mí: 18 años, de Cuéllar y estudiando Cocina y Gastronomía. Todo lo demás, bromas.',
     'Empieza tú, que yo soy más de escuchar. Bueno, de leer.',
     'Hmm, déjame pensar… No. Mejor empieza tú.'] },
   { k: 'gracioso', re: /\b(que gracioso|buen chiste|me has hecho reir|ja ja|ja ja ja|que bueno)\b/, a: [
@@ -369,11 +369,11 @@ const NONSENSE = [
 
 /* ---- Reglas prioritarias: preguntas directas, reproches, opiniones y datos de Sergio ---- */
 const SOBRE_SERGIO = [
-  'Lo que sé: Sergio tiene 18 años, es de Cuéllar, trabaja de primer commis de cuisine en La Brasería y estudió Cocina y Gastronomía. Le va el vermú, los videojuegos y jugó al baloncesto. ¿Qué quieres saber más?',
-  'Te hago el resumen: cuellarano, 18 años, cocinero, feminista y de 1,85 más o menos. Lo demás, mejor que te lo cuente él. ¿Por dónde tiro: cocina, vermú o baloncesto?',
-  'Pues que cocina, que es de Cuéllar, que estudió Cocina y Gastronomía y que le gusta un vermú. Y juega a videojuegos, que no es poco. ¿Qué te interesa?',
-  'Sergio es cocinero con 18 años, de Cuéllar y exjugador de baloncesto. Y está a favor de que las compresas sean gratis. Pregúntame algo concreto, que de ahí no paso.',
-  'Mmm, a ver: joven (18), cuellarano, de fogones, vermú y videojuegos. Lo del baloncesto es pasado. ¿Quieres que profundice en alguna?'];
+  'Lo que sé seguro: Sergio tiene 18 años, es de Cuéllar y estudia Cocina y Gastronomía. Le va el vermú y los videojuegos, y jugó al baloncesto. ¿Qué quieres saber más?',
+  'Te hago el resumen: cuellarano, 18 años, estudiante de Cocina y Gastronomía, feminista y de 1,85 más o menos. Lo demás, mejor que te lo cuente él. ¿Por dónde tiro: cocina, vermú o baloncesto?',
+  'Pues que es de Cuéllar, que estudia Cocina y Gastronomía y que le gusta un vermú. Y juega a videojuegos, que no es poco. ¿Qué te interesa?',
+  'Sergio tiene 18 años, es de Cuéllar y es exjugador de baloncesto. Y está a favor de que las compresas sean gratis. Pregúntame algo concreto, que de ahí no paso.',
+  'Mmm, a ver: joven (18), cuellarano, estudiando Cocina y Gastronomía, con vermú y videojuegos. Lo del baloncesto es pasado. ¿Quieres que profundice en alguna?'];
 const OPINA_SERGIO = [
   'Majo es poco. Pero lo dice un bot que lleva su nombre, así que mi opinión no es muy imparcial.',
   'Yo diría que sí, pero como me han programado con su cara, no cuenta.',
@@ -385,14 +385,14 @@ const REPROCHE = [
   'Vale, me lo merezco. Soy más de reglas que de ideas. Pero dime algo concreto y lo intento mejor.',
   'Touché. A veces me hago el interesante y no sé seguir. Prueba con una pregunta directa.',
   'Eso ha dolido, bot herido. Pásame una pregunta fácil y me recupero.',
-  'Tienes toda la razón. Soy un cocinero sin tiempo y un bot sin inteligencia. Pregúntame de cocina y verás.'];
+  'Tienes toda la razón. Soy un bot sin demasiada inteligencia. Pregúntame de cocina y verás.'];
 const SELF = {
   videojuegos: ['Yo, partidas sueltas de las de "una más y me voy" que acaban a las tantas.', 'Yo juego lo que cae. Sin nada fijo, pero siempre en buena compañía.'],
   vermu: ['Yo, vermú sin complicaciones: bien frío y con compañía.', 'Yo lo bebo con calma. Lo de las prisas es para la cocina.'],
   cocina: ['Yo, lo que me enseñaron en el ciclo: sofritos, paciencia y mucho fregar.', 'Yo, platos de cuchara y cosas con fuego. Lo de los postres lo dejo para otros.'],
   baloncesto: ['Yo prefería jugar a mirar, la verdad.', 'Yo era de los que querían tirar siempre. Mala costumbre de equipo.'],
-  estudios: ['Yo hice Cocina y Gastronomía. Mucha práctica y mucho horno.', 'Yo, cocina. Y ahora, a seguir aprendiendo en el trabajo.'],
-  cuellar: ['Yo, de Cuéllar de toda la vida.', 'Yo, de Cuéllar. Cuellarano hasta las trancas.'],
+  estudios: ['Yo hice Cocina y Gastronomía. Mucha práctica y mucho horno.', 'Yo, cocina. Y ahora, a seguir aprendiendo en clase.'],
+  cuellar: ['Yo, de Cuéllar.', 'Yo, de Cuéllar. Cuellarano.'],
   plan: ['Yo me apunto a casi todo si hay comida o vermú.', 'Yo, con un plan sencillo: comer rico y echarme unas risas.'],
   default: ['Yo bien, de charla contigo, que es lo mío.', 'Yo igual, aquí al pie del cañón.', 'Yo, poco, no te creas. Soy un bot, mi día es muy tranquilo.']
 };
@@ -432,15 +432,15 @@ const PRIORITY = [
     'Lo que más me gusta: cocinar, una partida y un vermú, en ese orden o al revés.',
     'En mi tiempo libre juego, quedo y tomo algo. Plan sencillo, resultado excelente.'] },
   { k: 'q_cocinas', re: /\b(que cocinas|que sabes cocinar|que sabes hacer de comer|cocinas bien|sabes cocinar|que cocinas mejor|que te sale mejor)\b/, a: [
-    'Cocino de todo un poco, lo que se aprende en el ciclo y en una brasería: fuego, paciencia y que no se queme nada.',
+    'Cocino de todo un poco, lo que se aprende en el ciclo: fuego, paciencia y que no se queme nada.',
     'Mi punto fuerte es hacerlo con ganas. El resultado, a veces, acompaña.',
     'Cocina de producto y sin prisas, aunque en el servicio las prisas mandan.'], hook: 'cocina' },
   { k: 'q_donde_trabaja', re: /\b(donde trabajas|en que trabajas|de que trabajas|a que te dedicas|que haces de trabajo)\b/, a: [
-    'Trabajo de primer commis de cuisine, en La Brasería de Cuéllar.',
-    'En cocina, en La Brasería de Cuéllar. Primer commis, que suena más grande de lo que es.'], hook: 'trabajo' },
+    'Ahora mismo, estudiando Cocina y Gastronomía.',
+    'De trabajo, de momento nada que contar: estoy en plan estudiante.'], hook: 'trabajo' },
   { k: 'q_estudios', re: /\b(que estudiaste|que has estudiado|que estudias|donde estudiaste)\b/, a: [
-    'Estudié Cocina y Gastronomía: grado medio y grado superior. Mucho fogón y poco sueño.',
-    'Un ciclo de Cocina y Gastronomía, medio y superior. Lo mío es práctico.'], hook: 'estudios' },
+    'Estudio Cocina y Gastronomía. Mucho fogón y poco sueño.',
+    'Cocina y Gastronomía. Lo mío es práctico.'], hook: 'estudios' },
   { k: 'q_hermanos', re: /\b(tienes (hermanos|hermana|hermano|mascota|perro|gato|coche|moto|hijos|familia)|vives (solo|con))\b/, a: [
     'De eso no tengo datos, soy un bot. Mi familia es un archivo .js y mi mascota, un bug.',
     'Mi vida personal es un repositorio de GitHub. Poca cosa que contar.',

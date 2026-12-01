@@ -234,7 +234,7 @@ export const EXTRA2 = [
     'Las horas extra, mejor pagadas. Es una regla que no está escrita pero debería.',
     'Emprender da vértigo, pero también da libertad. Y mucho que hacer.'], 'trabajo'),
   T('cocina_trabajo', /\b(cocinero|cocinera|jefe de cocina|chef|commis|brigada|fogones|mise en place|mise|comanda|comandas|oido chef|oido|restaurante|restauracion|hosteleria|camarero|camarera|barman|sumiller|postre de restaurante)\b/, [
-    'La cocina profesional es calor, ritmo y trabajo en equipo. Hay que valer. Sergio lo sabe, que es primer commis.',
+    'La cocina profesional es calor, ritmo y trabajo en equipo. Hay que valer. Mucho respeto a quien lo hace.',
     'En hostelería se aprende rápido o se aprende rápido. No hay otra. Mucho respeto a quien lo hace.',
     'Un buen servicio es como una orquesta: todos a su tiempo, y nadie se pisa.',
     'Detrás de cada plato hay horas de curro. Cuando sale bien, merece la pena.'], 'cocina'),
