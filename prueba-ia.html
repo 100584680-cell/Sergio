@@ -12,9 +12,10 @@ button:disabled{opacity:.5;cursor:default}#log{white-space:pre-wrap;background:#
 progress{width:100%}
 </style></head><body>
 <h1>Sergio-bot con IA (prueba)</h1>
-<div class="warn"><b>Aviso.</b> Prueba aparte del bot de reglas, solo para <b>ordenador</b> con WebGPU (Chrome o Edge recientes). Descarga entre 0,5 y 1,5 GB la primera vez según el modelo (usa wifi) y necesita memoria libre de sobra. <b>Es un bot, no el Sergio real, y puede equivocarse.</b> Todo corre en tu dispositivo; no se envía nada. Los modelos se descargan de Hugging Face. Compáralos tú: ninguno es perfecto.</div>
+<div class="warn"><b>Aviso.</b> Prueba aparte del bot de reglas, solo para <b>ordenador</b> con WebGPU (Chrome o Edge recientes). Descarga entre 0,8 y 2,1 GB la primera vez según el modelo (usa wifi) y necesita memoria libre de sobra. <b>Es un bot, no el Sergio real, y puede equivocarse.</b> Todo corre en tu dispositivo; no se envía nada. Los modelos se descargan de Hugging Face. Compáralos tú: ninguno es perfecto.</div>
 <p class="note" id="nogpu" hidden>Este navegador no tiene WebGPU, así que esta prueba no funciona aquí. Prueba en un ordenador con Chrome o Edge.</p>
 <p class="note"><label for="mod">Modelo: </label><select id="mod"></select></p>
+<p class="note"><label for="dt">Precisión (dtype): </label><select id="dt"><option value="q4" selected>q4 (recomendado, funciona mejor)</option><option value="q4f16">q4f16 (puede dar texto basura en algunas GPUs)</option><option value="fp16">fp16 (pesa el doble)</option><option value="q8cpu">q8 en CPU/WASM (lento, para comparar)</option></select></p>
 <p class="note" id="diag"></p>
 <p><button id="load">Cargar el modelo elegido</button></p>
 <progress id="pg" value="0" max="100" hidden></progress>
@@ -23,11 +24,11 @@ progress{width:100%}
 <div id="log"></div>
 <script type="module">
 const MODELS={
- q05:{n:'Qwen2.5 0.5B (~0,5 GB, Apache-2.0)',id:'onnx-community/Qwen2.5-0.5B-Instruct',d:['q4f16','q4']},
- tiny:{n:'TinyLlama 1.1B (~0,7 GB, Apache-2.0, flojo en español)',id:'onnx-community/TinyLlama-1.1B-Chat-v1.0-ONNX',d:['q4f16','q4']},
- g1:{n:'Gemma 3 1B (~0,8 GB, licencia Gemma)',id:'onnx-community/gemma-3-1b-it-ONNX',d:['q4f16','q4']},
- q15:{n:'Qwen2.5 1.5B (~1,2 GB, Apache-2.0)',id:'onnx-community/Qwen2.5-1.5B-Instruct',d:['q4f16','q4']},
- q17:{n:'Qwen3 1.7B, el de "2B" (~1,4 GB, Apache-2.0)',id:'onnx-community/Qwen3-1.7B-ONNX',d:['q4f16','q4'],think:true}
+ q05:{n:'Qwen2.5 0.5B (q4 ~0,8 GB, Apache-2.0)',id:'onnx-community/Qwen2.5-0.5B-Instruct',d:['q4f16','q4']},
+ tiny:{n:'TinyLlama 1.1B (q4 ~0,9 GB, Apache-2.0, flojo en español)',id:'onnx-community/TinyLlama-1.1B-Chat-v1.0-ONNX',d:['q4f16','q4']},
+ g1:{n:'Gemma 3 1B (q4 ~0,9 GB, licencia Gemma)',id:'onnx-community/gemma-3-1b-it-ONNX',d:['q4f16','q4']},
+ q15:{n:'Qwen2.5 1.5B (q4 ~1,8 GB, Apache-2.0)',id:'onnx-community/Qwen2.5-1.5B-Instruct',d:['q4f16','q4']},
+ q17:{n:'Qwen3 1.7B, el de "2B" (q4 ~2,1 GB, Apache-2.0, puede no caber)',id:'onnx-community/Qwen3-1.7B-ONNX',d:['q4f16','q4'],think:true}
 };
 const SYSTEM=`Eres Sergio-bot, un bot de broma en una web hecha por un amigo de Sergio. No eres el Sergio real ni una persona: si te lo preguntan, di que eres un bot.
 Habla en español de España, informal, amable, en 1 a 3 frases cortas.
@@ -44,27 +45,31 @@ const hasSergio=t=>/sergio|\bel\b|\bsu\b/.test(strip(t));
 window.__filter={BLOCK,strip,REFUSAL};
 (async()=>{let t='WebGPU: ';if(!navigator.gpu){t+='NO';$('nogpu').hidden=false;$('load').disabled=true}else{try{const ad=await navigator.gpu.requestAdapter();if(!ad){t+='sin adaptador';$('load').disabled=true}else{F16=ad.features.has('shader-f16');t+='sí; shader-f16: '+(F16?'sí':'no (usaré q4)')+'; buffer máx: '+Math.round(ad.limits.maxBufferSize/1e6)+' MB'+(navigator.deviceMemory?'; RAM aprox: '+navigator.deviceMemory+' GB':'')}}catch(e){t+='error '+(e.message||e)}}$('diag').textContent=t})();
 $('load').onclick=async()=>{
-  $('load').disabled=true;$('mod').disabled=true;$('pg').hidden=false;gen=null;hist=[];$('q').disabled=true;$('send').disabled=true;
+  $('load').disabled=true;$('mod').disabled=true;$('dt').disabled=true;$('pg').hidden=false;gen=null;hist=[];$('q').disabled=true;$('send').disabled=true;
   const M=MODELS[$('mod').value];cur=M;const errs=[];
   try{
     const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6');
-    const order=F16?M.d:M.d.filter(x=>x!=='q4f16');
+    const sel=$('dt').value;const order=[sel];
     for(const dtype of order){
       try{
+        if((dtype==='q4f16'||dtype==='fp16')&&!F16)throw new Error('tu GPU no tiene shader-f16, elige q4');
+        const dev=dtype==='q8cpu'?'wasm':'webgpu',dt=dtype==='q8cpu'?'q8':dtype;
         const files={},t0=performance.now();
-        gen=await pipeline('text-generation',M.id,{device:'webgpu',dtype,progress_callback:p=>{if(p.status==='progress'){files[p.file]=[p.loaded,p.total];let l=0,t=0;for(const k in files){l+=files[k][0];t+=files[k][1]}$('pg').value=100*l/t;$('st').textContent=`Descargando ${M.n} (${dtype}): ${(l/1e6).toFixed(0)} de ${(t/1e6).toFixed(0)} MB`}}});
-        $('st').textContent=`Listo (${dtype}) en ${((performance.now()-t0)/1000).toFixed(0)} s. Escribe tu pregunta.`;$('pg').hidden=true;$('q').disabled=false;$('send').disabled=false;$('mod').disabled=false;$('load').disabled=false;return;
-      }catch(e){errs.push(dtype+': '+(e.message||e));$('st').textContent='Falló con '+dtype+', pruebo otra opción...'}
+        gen=await pipeline('text-generation',M.id,{device:dev,dtype:dt,progress_callback:p=>{if(p.status==='progress'){files[p.file]=[p.loaded,p.total];let l=0,t=0;for(const k in files){l+=files[k][0];t+=files[k][1]}$('pg').value=100*l/t;$('st').textContent=`Descargando ${M.n} (${dtype}): ${(l/1e6).toFixed(0)} de ${(t/1e6).toFixed(0)} MB`}}});
+        $('st').textContent=`Listo (${dtype}, ${dev}) en ${((performance.now()-t0)/1000).toFixed(0)} s. Escribe tu pregunta.`;$('pg').hidden=true;$('q').disabled=false;$('send').disabled=false;$('mod').disabled=false;$('dt').disabled=false;$('load').disabled=false;return;
+      }catch(e){errs.push(dtype+': '+(e.message||e))}
     }
     throw new Error(errs.join(' | '));
-  }catch(e){$('st').textContent='No se pudo cargar '+M.n+'. '+(e.message||e)+' Prueba otro modelo más pequeño; puede faltar memoria de GPU o soporte de WebGPU. ('+$('diag').textContent+')';$('pg').hidden=true;$('load').disabled=false;$('mod').disabled=false}
+  }catch(e){$('st').textContent='No se pudo cargar '+M.n+'. '+(e.message||e)+' Prueba otra precisión u otro modelo; puede faltar memoria de GPU. ('+$('diag').textContent+')';$('pg').hidden=true;$('load').disabled=false;$('mod').disabled=false;$('dt').disabled=false}
 };
 async function ask(text){
   if(BLOCK.test(strip(text)))return REFUSAL;
   const msgs=[{role:'system',content:SYSTEM},...hist.slice(-4),{role:'user',content:text+(cur&&cur.think?' /no_think':'')}];
-  const out=await gen(msgs,{max_new_tokens:80,do_sample:true,temperature:0.5,top_p:0.9,repetition_penalty:1.1});
+  const out=await gen(msgs,{max_new_tokens:80,do_sample:true,temperature:0.5,top_p:0.9,repetition_penalty:1.05});
   let ans=out[0].generated_text.at(-1).content.replace(/<think>[\s\S]*?<\/think>/g,'').trim();
   if(BLOCK.test(strip(ans))&&/sergio|el |su /.test(strip(ans)))ans=REFUSAL;
+  const bad=(ans.match(/[^\u0000-\u024F\u2000-\u206F\s]/g)||[]).length>Math.max(3,ans.length*0.15);
+  if(bad)ans+='\n[Aviso: salida corrupta (caracteres raros). Prueba otra precisión: q4 es la que mejor funciona.]';
   hist.push({role:'user',content:text},{role:'assistant',content:ans});
   return ans;
 }
