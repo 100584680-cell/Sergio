@@ -1,3 +1,4 @@
+import { SOBRE_SERGIO } from './guion-base.js';
 /* Sergio-bot, ampliación 6 (solo datos): textos para negación, referencias, recetas y reglas nuevas.
    Sin datos inventados sobre Sergio: solo lo confirmado (18 años, Cuéllar, Cocina y Gastronomía, vermú, videojuegos,
    exjugador de baloncesto, ~1,85 m, feminista, compresas gratis, del Madrid). */
@@ -16,13 +17,13 @@ export const TEMAS_CLAVE = [
   [/cuellar|pueblo/, 'cuellar']
 ];
 /* Temas con los que cambiar de rumbo (en este orden) cuando el usuario no quiere hablar de uno */
+export const NOMBRE_TEMA = { futbol: 'fútbol', musica: 'música', vermu: 'vermú', cocina: 'cocina', videojuegos: 'videojuegos', baloncesto: 'baloncesto', estudios: 'estudios', trabajo: 'trabajo', amor: 'amor', cuellar: 'Cuéllar' };
 export const TEMAS_ALTERNATIVA = ['cocina', 'videojuegos', 'vermu', 'musica', 'baloncesto', 'futbol', 'plan'];
 
 export const NEG_EVITA = [
-  'Vale, de $T no hablamos. Tampoco pasa nada.',
-  'Entendido, dejamos $T aparcado.',
-  'Sin problema, $T fuera de la conversación.',
-  'De acuerdo, cambio de tema: nada de $T.'];
+  'Hecho, nada sobre $T.',
+  'Vale, $T queda fuera de la charla.',
+  'Entendido: sobre $T, ni una palabra.'];
 export const NEG_CARECE = [
   'Vale, sin $T de momento. Si cambia, me lo cuentas.',
   'Entendido, nada de $T. Tampoco hace falta.',
@@ -64,6 +65,7 @@ export const PRIOR6 = [
       'Ese dato no lo tengo y no pienso inventarlo. ' + SERGIO_FACTS],
     hook: 'default'
   },
+  { k: 'sobre_sergio_pide', re: /\b(?:cuentame|dime|hablame) (?:algo|cosas|mas) (?:de|sobre) sergio\b|\bquiero saber (?:algo |cosas |mas )?(?:de|sobre) sergio\b|\bsaber (?:algo )?(?:de|sobre) sergio\b/, a: SOBRE_SERGIO },
   { k: 'idioma_otro', re: /^\W*(hello|hi there|how are you|good (morning|night|evening)|thank you|thanks a lot|what is your name|tell me a joke|i love you|speak english|do you speak english|hablas ingles|habla ingles|dime algo en ingles|say something in english)\b/, a: SOLO_ESPANOL, hook: false },
   {
     k: 'cuantos_amigos', re: /\bcuantos (amigos|colegas) (tienes|tiene sergio|hay|son)\b/, a: [

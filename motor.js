@@ -5,8 +5,10 @@
 import { strip, reflect, clean } from './texto.js';
 import { ALLX, IMANOL, IMANOL_ADIOS, TRISTE, TRISTE_IMANOL, CURA, FELIZ_GREET, FELIZ_ABRE, FELIZ_CIERRA, TRISTE_GREET, RULES, PRIORITY,
   FALLBACK, REPEAT, EMPTY, LONG, MEMORY, NONSENSE, SELF, HOOKS, AMIGOS, AMIGO_OP, AMIGO_RE, UTIL, CATCH, GENERIC, opina,
+  TEMAS_CLAVE, NOMBRE_TEMA, TEMAS_ALTERNATIVA, NEG_EVITA, NEG_CARECE, NEG_CARECE_COMER, NEG_DUDA_BOT, NEG_DUDA, REF_SIN_ANTECEDENTE, RECETA_SIN_PLATO, RECETARIO,
   FOLLOW, NEGACK, YESACK, MAYBEACK, FALLBACK_Q, FALLBACK_S, POSACK, EMPACK, REACT_POS, REACT_EMP, REACT_NEU, TRIVIAL_Q, CENAS, BOLA8 } from './guion.js';
-import { analyze, respond, followUp, keywordReply, statementReply } from './eliza-comprende.js';
+import { tokens, nPal, claveDeTema, clausulas, negacion, referencia, construirLexico, corregirErratas, RE_RECETA, buscarReceta } from './entender.js';
+import { analyze, respond, followUp, keywordReply, statementReply, keywords } from './eliza-comprende.js';
 import { personaReply, AMIGOS_YO } from './eliza-persona.js';
 import { pairReply } from './eliza-doble.js';
 /* Cuadrícula tema x entidades (eliza-entidades.js): se registra bajo demanda para no engordar la carga inicial. */
@@ -26,29 +28,16 @@ function rankX(norm) {
   return out.map(x => [x[0], x[1]]);
 }
 
-/* Tolerancia a erratas: palabras raras a distancia de edición 1 de una palabra clave conocida. */
-let VOCAB = null;
-const near1 = (a, b) => {
-  if (a === b) return true;
-  const la = a.length, lb = b.length;
-  if (Math.abs(la - lb) > 1 || a[0] !== b[0]) return false;
-  let i = 0; while (i < la && i < lb && a[i] === b[i]) i++;
-  if (la === lb) { if (a.slice(i + 1) === b.slice(i + 1)) return true; return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2); }
-  return la > lb ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
-};
+/* Tolerancia a erratas: palabras desconocidas a distancia de edición 1 de una palabra clave de las reglas (ver entender.js). */
+let LEX = null;
 function fixTypos(norm) {
-  if (!VOCAB) {
-    VOCAB = new Set();
-    for (const r of [...RULES, ...PRIORITY, ...ALLX]) for (const w of (r.re.source.match(/[a-zñ]{5,}/g) || [])) VOCAB.add(w);
+  if (!LEX) {
+    const textos = [];
+    for (const r of [...RULES, ...PRIORITY, ...ALLX]) if (r.a) textos.push(...r.a);
+    for (const h of Object.values(HOOKS)) textos.push(...h);
+    LEX = construirLexico([...RULES, ...PRIORITY, ...ALLX], textos);
   }
-  let changed = false;
-  const out = norm.split(/(\s+)/).map(w => {
-    const c = w.replace(/[^a-zñ]/g, '');
-    if (c.length < 5 || VOCAB.has(c)) return w;
-    for (const v of VOCAB) if (near1(c, v)) { changed = true; return w.replace(c, v); }
-    return w;
-  }).join('');
-  return changed ? out : norm;
+  return corregirErratas(norm, LEX);
 }
 
 function convertUnit(valStr, u1Raw, u2Raw) {
@@ -108,6 +97,8 @@ function strength(norm) {
   return best;
 }
 
+const FALLBACK_SET = new Set([...FALLBACK, ...FALLBACK_Q, ...FALLBACK_S]);
+
 export function createBot() {
   let negRun = 0, negIdx = 0, last = '', topic = '', turn = 0, lastKey = '', lastAnswer = '', pend = 'default';
   let entPend = null, entLast = '', entUser = '';
@@ -117,6 +108,8 @@ export function createBot() {
   const capName = (s) => s.replace(/(^|\s)([a-zñ])/g, (_, a, b) => a + b.toUpperCase());
   const remember = (arr, v) => { if (v && v.length <= 32 && !arr.includes(v)) { arr.push(v); if (arr.length > 4) arr.shift(); } };
   const used = {};
+  let redo = false;
+  const mem = { ent: '', tema: '', evitar: new Set(), preguntas: new Set() };
   let seenY = false, seenGreet = false, fuzzy = false, wrapped = '';
   const NEG_TOPICS = ['cocina', 'videojuegos', 'vermu', 'futbol', 'musica', 'plan', 'baloncesto', 'trabajo', 'amor'];
   const pick = (key, arr) => {
@@ -133,9 +126,17 @@ export function createBot() {
       s = user.name + ', ' + s.charAt(0).toLowerCase() + s.slice(1);
     }
     lastAnswer = s;
+    const q = s.match(/(¿[^?¿]*\?)\s*$/);
+    if (q) mem.preguntas.add(q[1]);
     return s;
   };
-  const hookFor = (key) => pick('h_' + key, HOOKS[key] || HOOKS.default);
+  /* Elige entre varias preguntas sin repetir una que el bot ya hizo en esta charla (si todas se hicieron, reutiliza) */
+  const pickQ = (key, arr) => {
+    const fresh = arr.filter(h => !mem.preguntas.has(h));
+    return fresh.length && fresh.length < arr.length ? pick(key + '#' + fresh.length, fresh) : pick(key, arr);
+  };
+  const hookFor = (key) => { if (mem.evitar.has(key)) key = 'default'; return pickQ('h_' + key, HOOKS[key] || HOOKS.default); };
+  const reentrar = (t) => { const prev = redo; redo = true; try { return bot.reply(t); } finally { redo = prev; } };
   const withHook = (ans, key) => ans.includes('?') ? ans : ans + ' ' + hookFor(key);
   const ACK = ['Ya veo.', 'Anda, mira.', 'Vale, vale.', 'Qué bien.', 'Te sigo.', 'Entendido.', 'Mola.'];
   const NO_HOOK = new Set(['ok_cierre', 'callate', 'adios', 'buenasnoches', 'otrotema']);
@@ -328,9 +329,11 @@ export function createBot() {
           const names = [...new Set((nA.match(AMIGO_RE) || []).map(x => /rallado/.test(x) ? 'rallado' : x))];
           const askOp = /\b(opinion|opinas|opina|piensas|piensa|dices|te parece|que tal es|que tal|como es|que sabes|que me cuentas|que me dices|hablame|cuentame|quien es|dime algo|de que va|que onda|que rollo)\b/.test(nA);
           const saysMe = /\b(me llamo|mi nombre|soy|se llama|llamo)\b/.test(nA);
+          const soloNombres = names.length > 0 && !nA.replace(AMIGO_RE, ' ').replace(/\b(y|e|de|el|la|que|tal|tambien|con)\b/g, ' ').replace(/[^a-zñ]+/g, '').length;
           // Opinión de un amigo: no necesita contexto previo ("que opinas de yeray", "que opina sergio de yeray")
-          if (names.length && askOp && !saysMe) {
+          if (names.length && (askOp || soloNombres) && !saysMe) {
             friendsCtx = true;
+            mem.ent = names[names.length - 1];
             const outs = names.slice(0, 3).map(n => pick('amigo_' + n, AMIGO_OP[n]));
             return finish(outs.join(' '));
           }
@@ -419,7 +422,7 @@ export function createBot() {
         }
         if (norm.split(/\s+/).length <= 4) {
           const wq = /\?\s*$/.test(lastAnswer);
-          const hk = () => (wq ? pick('fo_' + pend, FOLLOW[pend] || FOLLOW.default) : hookFor(pend));
+          const hk = () => (wq ? pickQ('fo_' + pend, FOLLOW[pend] || FOLLOW.default) : hookFor(pend));
           if (REACT_POS.test(norm)) { negRun = 0; return finish(pick('posack', POSACK) + ' ' + hk()); }
           if (REACT_EMP.test(norm)) { negRun = 0; return finish(pick('empack', EMPACK) + ' ' + hk()); }
           if (REACT_NEU.test(norm)) { negRun = 0; return finish(pick('ack', ACK) + ' ' + hk()); }
@@ -441,8 +444,8 @@ export function createBot() {
             pend = nt;
             return finish(pick('negack', NEGACK) + ' ' + hookFor(nt));
           }
-          if (YES.test(norm)) { negRun = 0; return finish(pick('yesack', YESACK) + ' ' + pick('fo_' + pend, FOLLOW[pend] || FOLLOW.default)); }
-          if (MAY.test(norm)) { negRun = 0; return finish(pick('mayack', MAYBEACK) + ' ' + pick('fo_' + pend, FOLLOW[pend] || FOLLOW.default)); }
+          if (YES.test(norm)) { negRun = 0; return finish(pick('yesack', YESACK) + ' ' + pickQ('fo_' + pend, FOLLOW[pend] || FOLLOW.default)); }
+          if (MAY.test(norm)) { negRun = 0; return finish(pick('mayack', MAYBEACK) + ' ' + pickQ('fo_' + pend, FOLLOW[pend] || FOLLOW.default)); }
         }
   };
   /* Etapa continuacion: Cuéntame más / por qué sobre la última regla */
@@ -625,8 +628,72 @@ export function createBot() {
         const f = isQ ? pick('fallbackq', FALLBACK_Q) : pick('fallback', FALLBACK_S.concat(FALLBACK));
       return finish(f);
   };
+
+  /* Etapa negacion: "no quiero hablar de X", "no tengo hambre", "no creo que seas un bot" (tema evitado, no se responde en positivo) */
+  const etapa_negacion = (c) => {
+    const { text, norm } = c;
+    if (clausulas(norm).length > 1) return; // lo gestiona la etapa compuesto
+    const ng = negacion(norm);
+    if (!ng) return;
+    const orig = (t) => { const i = norm.indexOf(t); return i >= 0 ? clean(text.slice(i, i + t.length)) : t; };
+    if (ng.tipo === 'evita') {
+      const key = claveDeTema(ng.tema, TEMAS_CLAVE);
+      if (key) { mem.evitar.add(key); if (pend === key) pend = 'default'; }
+      const alt = TEMAS_ALTERNATIVA.find(k => !mem.evitar.has(k)) || 'default';
+      pend = alt; lastKey = '';
+      const ans = /^(eso|esto|ello)$/.test(ng.tema) ? pick('neg_eso', ['Vale, lo dejamos ahí.', 'Entendido, cambiamos de tema.']) : pick('neg_evita', NEG_EVITA).replace('$T', NOMBRE_TEMA[key] || orig(ng.tema));
+      return finish(ans + ' ' + hookFor(alt));
+    }
+    if (ng.tipo === 'carece' && /^(hambre|sed|sueno|ganas|prisa|tiempo|dinero|novia|novio|hermanos|mascota|plan|planes|nada que hacer)$/.test(ng.tema)) {
+      if (ng.tema === 'hambre') return finish(pick('neg_comer', NEG_CARECE_COMER));
+      return finish(pick('neg_carece', NEG_CARECE).replace('$T', orig(ng.tema)));
+    }
+    if (ng.tipo === 'duda') {
+      if (/\b(seas|eres|es) (un |una )?(bot|robot|ia|maquina|programa)\b/.test(ng.tema)) return finish(pick('neg_duda_bot', NEG_DUDA_BOT));
+      if (nPal(ng.tema) <= 8 && !/\bsergio\b/.test(ng.tema)) return finish(pick('neg_duda', NEG_DUDA));
+    }
+  };
+  /* Etapa referencias: "y él", "qué opinas de ella" se resuelven con la última entidad nombrada */
+  const etapa_referencias = (c) => {
+    const ref = referencia(c.norm);
+    if (!ref || !mem.ent) return;
+    if (ref.tipo === 'persona') return reentrar('que opinas de ' + mem.ent);
+    if (ref.tipo === 'cosa' && /\b(opinas|piensas|sabes|dices|parece|cuentas)\b/.test(c.norm)) return reentrar('que opinas de ' + mem.ent);
+  };
+  /* Etapa compuesto: varias frases ("hola, cuéntame de Sergio pero no me digas...", "me gusta X pero no Y").
+     Solo actúa si al menos dos trozos casan con una regla fuerte; responde a esos trozos y une las respuestas. */
+  const etapa_compuesto = (c) => {
+    if (!c.top) return;
+    const cl = clausulas(c.norm);
+    if (cl.length < 2) return;
+    const fuertes = cl.filter(p => { if (negacion(p)) return true; const st = strength(p); return st.cov >= 0.45 && !st.catchall; });
+    if (fuertes.length < 2) return;
+    const outs = [];
+    for (const p of fuertes.slice(0, 2)) {
+      const r = reentrar(p);
+      if (r && !FALLBACK_SET.has(r)) outs.push(r);
+    }
+    if (outs.length < 2) return outs[0] ? finish(outs[0]) : undefined;
+    const a = outs[0].replace(/\s*¿[^?¿]*\?\s*$/, '').trim() || outs[0];
+    return finish(a + ' ' + outs[1]);
+  };
+  /* Etapa recetas: "cómo se hace la tortilla" encuentra el plato por parecido de nombre; si no hay receta, lo dice y ofrece las que sí hay */
+  const etapa_recetas = (c) => {
+    const { norm } = c;
+    if (!RE_RECETA.test(norm)) return;
+    const x = rankX(norm);
+    if (x.length && /^rec5?_/.test(x[0][0].k)) return;
+    const r = buscarReceta(norm, RECETARIO);
+    if (r) { pend = 'comida'; lastKey = ''; return finish(withHook(pick('receta_' + r.alts[0], [r.text]), 'comida'), true); }
+    if (/\b(receta|recetas)\b/.test(norm) || (tokens(norm).length >= 4 && strength(norm).cov < 0.5)) {
+      const paso = Math.max(1, Math.floor(RECETARIO.length / 7));
+      const lista = RECETARIO.filter((_, i) => i % paso === 0).slice(0, 7).map(q => q.alts[0]).join(', ');
+      lastKey = '';
+      return finish(pick('receta_sin', RECETA_SIN_PLATO).replace('$L', lista));
+    }
+  };
   /* Pipeline: cada etapa devuelve una respuesta o nada (pasa a la siguiente). El orden es la prioridad. */
-  const ETAPAS = [etapa_entrada, etapa_fijas, etapa_ruido, etapa_aprende, etapa_minijuegos, etapa_saludo, etapa_direccion, etapa_pares, etapa_amigos, etapa_entidades, etapa_persona, etapa_seguimiento, etapa_memoriaUsuario, etapa_reacciones, etapa_continuacion, etapa_erratasReceta, etapa_comprension, etapa_prioritarias, etapa_temas, etapa_reglasBase, etapa_erratas, etapa_entiendeLibre];
+  const ETAPAS = [etapa_entrada, etapa_fijas, etapa_ruido, etapa_aprende, etapa_minijuegos, etapa_saludo, etapa_direccion, etapa_pares, etapa_amigos, etapa_negacion, etapa_referencias, etapa_compuesto, etapa_entidades, etapa_persona, etapa_seguimiento, etapa_memoriaUsuario, etapa_reacciones, etapa_continuacion, etapa_recetas, etapa_erratasReceta, etapa_comprension, etapa_prioritarias, etapa_temas, etapa_reglasBase, etapa_erratas, etapa_entiendeLibre];
   const bot = {
     imanolStreak: 0,
     daniStreak: 0,
@@ -640,7 +707,7 @@ export function createBot() {
     },
     greet() { if (this.happy) return FELIZ_GREET; if (this.sad) return TRISTE_GREET; return 'Ey, soy Sergio-bot: un chat hecho solo con reglas, sin IA. Pregúntame lo que quieras de Sergio, de cocina, vermú, videojuegos, baloncesto o lo que te apetezca. Escribe frases completas y con contexto y te entiendo mejor.'; },
     reply(raw) {
-      const top = !seenY && !seenGreet && !fuzzy;
+      const top = !seenY && !seenGreet && !fuzzy && !redo;
       if (top) { turn++; uprev = uctx; uctx = null; addrPrev = addrAsked; addrAsked = false; }
       const text = (raw || '').trim();
       const norm = strip(text.toLowerCase());

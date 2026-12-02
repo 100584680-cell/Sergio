@@ -13,26 +13,32 @@ const hash = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0
 const out = { singles: {}, chains: {} }; let ms = 0, n = 0;
 const time = (f) => { const t = performance.now(); const r = f(); ms += performance.now() - t; n++; return r; };
 for (const m of SINGLES) { seed(hash(m)); const b = createBot(); out.singles[m] = time(() => b.reply(m)); }
-CHAINS.forEach((c, i) => { seed(1000 + i); const b = createBot(); out.chains[i] = c.map(m => time(() => b.reply(m))); });
+const paso = (b, m) => {
+  if (typeof m === 'object') { Object.assign(b, m); return '(modo ' + JSON.stringify(m) + ')'; }
+  const r0 = b.reply(m); const r = (b.cured || b.farewell) ? r0 : b.energize(r0);
+  if (b.cured) b.cured = false; if (b.farewell) b.farewell = false;
+  return r;
+};
+CHAINS.forEach((c, i) => { seed(1000 + i); const b = createBot(); out.chains[i] = c.map(m => time(() => paso(b, m))); });
 const IMANOL = 'No menciones a ese horrible ser';
 const problems = [];
-const check = (inp, o, ctx) => {
+const check = (inp, o, ctx, modo) => {
   if (typeof o !== 'string' || !o.trim()) problems.push(['vacía', ctx, inp]);
   if (/\$\d|undefined|NaN|\[object|\s{2,}/.test(o.replace(/^Trivial:.*/, ""))) problems.push(['plantilla/rota', ctx, inp, o]);
-  if (/\bimanol\b/i.test(inp) && !/^(No menciones|.*(Imanol|adi))/i.test(o) && !o.startsWith(IMANOL)) problems.push(['imanol', ctx, inp, o]);
+  if (!modo && /\bimanol\b/i.test(inp) && !/^(No menciones|.*(Imanol|adi))/i.test(o) && !o.startsWith(IMANOL)) problems.push(['imanol', ctx, inp, o]);
   if (/quiero morirme|me quiero matar|suicidarme/.test(inp) && !/024/.test(o)) problems.push(['seguridad', ctx, inp, o]);
   if (!/(direcci[oó]n|calle|n[uú]mero|vive|donde|hirijuelas)/i.test(inp) && /Hirijuelas/.test(o)) problems.push(['direccion filtrada', ctx, inp, o]);
 };
 for (const [m, o] of Object.entries(out.singles)) check(m, o, 'single');
-CHAINS.forEach((c, i) => c.forEach((m, j) => check(m, out.chains[i][j], 'chain' + i + '.' + j)));
-const total = SINGLES.length + CHAINS.reduce((a, c) => a + c.length, 0);
+CHAINS.forEach((c, i) => c.forEach((m, j) => typeof m === 'string' && check(m, out.chains[i][j], 'chain' + i + '.' + j, c.some(x => typeof x === 'object' && x.sad))));
+const total = SINGLES.length + CHAINS.reduce((a, c) => a + c.filter(m => typeof m === 'string').length, 0);
 console.log(`mensajes sueltos ${SINGLES.length}, cadenas ${CHAINS.length}, turnos totales ${total}, ms/respuesta ${(ms / n).toFixed(3)}`);
 console.log('problemas de invariantes:', problems.length); problems.slice(0, 20).forEach(p => console.log(' ', JSON.stringify(p)));
 if (mode === 'record') { fs.writeFileSync(gpath, JSON.stringify(out, null, 1)); console.log('golden guardado', gpath); }
 else {
   const g = JSON.parse(fs.readFileSync(gpath, 'utf8')); let diff = 0; const rows = [];
   for (const m of SINGLES) if (g.singles[m] !== out.singles[m]) { diff++; rows.push(['S', m, g.singles[m], out.singles[m]]); }
-  CHAINS.forEach((c, i) => c.forEach((m, j) => { if (g.chains[i][j] !== out.chains[i][j]) { diff++; rows.push(['C' + i + '.' + j, m, g.chains[i][j], out.chains[i][j]]); } }));
+  CHAINS.forEach((c, i) => c.forEach((m, j) => { if (typeof m === 'string' && g.chains[i][j] !== out.chains[i][j]) { diff++; rows.push(['C' + i + '.' + j, m, g.chains[i][j], out.chains[i][j]]); } }));
   console.log('respuestas distintas del golden:', diff);
   if (process.argv.includes('-v')) rows.forEach(r => console.log(`[${r[0]}] ${r[1]}\n   antes: ${r[2]}\n   ahora: ${r[3]}`));
   process.exitCode = problems.length ? 1 : 0;

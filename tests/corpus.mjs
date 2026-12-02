@@ -273,4 +273,15 @@ export const CHAINS = [
   ['donde vive sergio', 'y que estudia', 'y donde trabaja', 'y su equipo'],
   ['hola, como se hace la tortilla?', 'y la paella'],
   ['hola que tal, que opinas de yeray', 'jaja', 'y de abel'],
+
+  // Modos del bot (la web los activa): triste tras la despedida, cura con Dani x3, modo feliz
+  [{ sad: true }, 'hola', 'imanol', 'que haces', 'dani', 'imanol', 'dani', 'dani', 'hola'],
+  [{ sad: true }, 'dani', 'dani', 'dani', { sad: false, happy: true }, 'hola', 'que haces', 'cuentame de sergio', 'quiero morirme', 'imanol', 'donde vive sergio'],
+  [{ happy: true }, 'imanol', 'imanol', 'imanol'],
+  ['no quiero hablar de futbol', 'y de cocina', 'me gusta el vermu'],
+  ['que opinas de yeray', 'y el', 'y de eso', 'y tu'],
+  ['me gusta el ajedrez', 'y eso', 'pero no se jugar', 'ensename'],
+  ['hola', 'hola me llamo Marta y quiero saber de sergio', 'como me llamo'],
+  ['te gusta cocinar? y el vermu?', 'cuentame algo de sergio, pero no me digas donde vive'],
+  ['como se hace la tortilla', 'y la paella', 'y las lentejas', 'y el gazpacho'],
 ];

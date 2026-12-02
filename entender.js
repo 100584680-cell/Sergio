@@ -7,7 +7,7 @@ export const tokens = (norm) => norm.split(/[^a-zñ0-9]+/).filter(Boolean);
 export const nPal = (norm) => tokens(norm).length;
 
 /* ---------- Mensajes compuestos ---------- */
-const PREG = '(?:que|como|cual|cuales|cuando|donde|por que|quien|cuanto|cuantos|tienes|eres|sabes|puedes|me |dime|cuentame|hablame|opinas|piensas|juegas|te gusta|vives|estudias)';
+const PREG = '(?:que|como|cual|cuales|cuando|donde|por que|quien|cuanto|cuantos|tienes|eres|sabes|puedes|me |dime|cuentame|hablame|opinas|piensas|juegas|te gusta|vives|estudias|quiero|necesito|puedes|podrias|no me )';
 const RE_CORTE = new RegExp('\\s*(?:[.;!?]+\\s+|\\s+pero\\s+|\\s+aunque\\s+|\\s+ademas\\s+|\\s+y luego\\s+|\\s+y despues\\s+|,\\s+(?=' + PREG + ')|\\s+y (?=' + PREG + '))\\s*');
 /* Trozos con contenido (>= 2 palabras) de un mensaje ya normalizado. Un solo trozo = no es compuesto. */
 export function clausulas(norm) {
@@ -25,6 +25,8 @@ export function negacion(norm) {
   if ((m = norm.match(/\bno (?:quiero|me apetece|me interesa|tengo ganas de|me va|hace falta) (?:seguir |ya |mas )?(?:hablar|hablando|charlar|saber|oir|escuchar|ver|jugar)?\s*(?:mas )?(?:de|del|sobre|con|a|al)\s+(?:el |la |los |las )?([a-zñ ]{3,30})$/)))
     return { tipo: 'evita', tema: m[1].trim() };
   if ((m = norm.match(/\bno (?:quiero|me apetece|hables|hablemos|me hables) (?:de |del |sobre )?(?:el |la |los |las )?([a-zñ ]{3,30})$/)) && !/\b(nada|mas|eso|esto)$/.test(m[1]))
+    return { tipo: 'evita', tema: m[1].trim() };
+  if ((m = norm.match(/\bno (?:me )?(?:digas|cuentes|hables|menciones|nombres|preguntes) (?:nada )?(?:de |del |sobre |la |el |lo |los |las )*([a-zñ ]{3,30})$/)))
     return { tipo: 'evita', tema: m[1].trim() };
   if ((m = norm.match(/\bno (?:tengo|tengo nada de|me queda|hay|me quedan|tenemos) (?:mucho |mucha |nada de |ningun |ninguna )?([a-zñ ]{3,30})$/)))
     return { tipo: 'carece', tema: m[1].trim() };
@@ -93,14 +95,18 @@ export function corregirErratas(norm, lex) {
 export const RE_RECETA = /\b(receta|recetas|como se hace|como hago|como hacer|como preparar|como se prepara|como cocinar|como se cocina|ingredientes|que lleva)\b/;
 const VACIAS = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'un', 'una', 'al', 'con', 'en', 'a', 'y', 'o']);
 /* Busca la receta cuyo nombre se parece más al plato pedido. recetario: [{ alts: [nombre,...], i }] */
+const INTENCION = new Set(['receta', 'recetas', 'como', 'se', 'hace', 'hago', 'hacer', 'hacen', 'haces', 'preparar', 'prepara', 'preparo', 'cocinar', 'cocina', 'cocino', 'ingredientes', 'que', 'lleva', 'para', 'quiero', 'dime', 'me', 'puedes', 'una', 'uno', 'su', 'es', 'la', 'el', 'lo', 'las', 'los', 'hola', 'por', 'favor']);
 export function buscarReceta(norm, recetario) {
   const toks = new Set(tokens(norm).filter(t => !VACIAS.has(t)));
+  const contenido = [...toks].filter(t => !INTENCION.has(t));
   let best = null, bs = 0;
   for (const r of recetario) for (const alt of r.alts) {
     const at = alt.split(/\s+/).filter(t => !VACIAS.has(t));
     if (!at.length) continue;
     const hit = at.filter(t => toks.has(t) || (t.length > 4 && [...toks].some(x => x.length > 4 && dist1(x, t)))).length;
     if (!hit) continue;
+    const casa = (x) => at.some(t => t === x || (t.length > 4 && x.length > 4 && dist1(x, t)));
+    if (!contenido.every(casa)) continue; // palabras del mensaje que el plato no explica: no es esta receta
     const s = hit / at.length + hit * 0.5 - (at.length - hit) * 0.01;
     if (s > bs) { bs = s; best = r; }
   }

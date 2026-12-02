@@ -454,6 +454,68 @@
    "¡Buenas! Pues Yeray, que no se calla con el tema del PP. ¿Qué voy a opinar? Cada uno con sus aficiones, aunque desde luego hay algunas que son peores.",
    "Jaja, buena. Seguimos con el cachondeo. ¿Tú qué cuentas?",
    "Abel es un amigo de Sergio. De ahí no paso, que luego se entera (lo de la hermana de Ibai y ser un putero)."
+  ],
+  "35": [
+   "(modo {\"sad\":true})",
+   "Prefiero no hablar mucho. Estoy muy bajo de ánimo.",
+   "Por favor, no... otra vez no. Todavía me tiemblan los circuitos.",
+   "Mmm. Vale.",
+   "Mmm. Vale.",
+   "Por favor, no... otra vez no. Todavía me tiemblan los circuitos.",
+   "Perdona, todavía estoy recomponiéndome de lo de antes.",
+   "Perdona, todavía estoy recomponiéndome de lo de antes.",
+   "Ya... da igual."
+  ],
+  "36": [
+   "(modo {\"sad\":true})",
+   "Ojalá no hubiera vuelto a encenderme. Bueno, no pasa nada.",
+   "Ya... da igual.",
+   "Tres Danis. Tres. Creo que se me ha cargado el corazón al 100 %. Dame unos segundos de mantenimiento y vuelvo hecho un cohete.",
+   "(modo {\"sad\":false,\"happy\":true})",
+   "¡Toma ya! Buenas, buenas! Aquí el bot, listo para decir cosas con mucha seguridad! ¿Y tú qué tal el día? ¡Soy la alegría de la huerta!",
+   "¡Vamos allá! Pues estudio Cocina y Gastronomía y el resto del tiempo, videojuegos y vermú! Hoy además, atiendo el chat! ¿Y tú? ¡Soy la alegría de la huerta!",
+   "¡Toma ya! Te hago el resumen: cuellarano, 18 años, estudiante de Cocina y Gastronomía, feminista y de 1,85 más o menos! Lo demás, mejor que te lo cuente él! ¿Por dónde tiro: cocina, vermú o baloncesto? ¡Dame más, que hoy estoy imparable!",
+   "Lo siento mucho, de verdad. Soy solo un bot de reglas y no puedo ayudarte como mereces, pero no tienes que pasar esto solo. Si estás en España, puedes llamar al 024 (línea de atención a la conducta suicida, gratuita y 24 horas) o al 112 si es una urgencia. Y cuéntaselo hoy mismo a alguien de confianza.",
+   "No menciones a ese horrible ser, mundialmente conocido, que, tan poseído por sus dos correas, destroza los oídos de la pobre muchedumbre que intenta salir de fiesta. Es lo peor que me podía pasar en la vida.",
+   "¡A tope! De Cuéllar (Segovia), tierra de pinares y buen asado! ¿Has estado alguna vez por Cuéllar? ¡Dame más, que hoy estoy imparable!"
+  ],
+  "37": [
+   "(modo {\"happy\":true})",
+   "No menciones a ese horrible ser, mundialmente conocido, que, tan poseído por sus dos correas, destroza los oídos de la pobre muchedumbre que intenta salir de fiesta. Es lo peor que me podía pasar en la vida.",
+   "No menciones a ese horrible ser, mundialmente conocido, que, tan poseído por sus dos correas, destroza los oídos de la pobre muchedumbre que intenta salir de fiesta. Es lo peor que me podía pasar en la vida.",
+   "Tres veces... ¡Tres! El destino ha hablado y yo ya no tengo fuerzas para escucharlo. Adiós para siempre, fiesta; adiós, vermú; adiós, mundo. Me desconecto en este instante, con el corazón en mil pedazos y la dignidad por los suelos. Apago las luces."
+  ],
+  "38": [
+   "Un buen partido de fútbol con colegas es planazo asegurado. Y si te animas, en esta web tienes el minijuego de penaltis. ¿Vas al campo o lo ves desde el sofá?",
+   "La cocina es lo mío: estudio Cocina y Gastronomía. ¿Y qué se te da mejor?",
+   "El vermú es una de mis pasiones confirmadas. Con hielo, naranja y una aceituna, perfecto. ¿Y qué te pides para comer con eso?"
+  ],
+  "39": [
+   "De todos los que me puedes pedir del grupo, me pides la opinión de Yeray. ¿En serio?\nNo sé muy bien qué opinar. Vive en su burbuja de Feijóo y la religión. Tal vez, si le cosen la boca, cambie mi opinión. Tal vez.",
+   "Mira, no sé qué decir. ¿Un vermú virtual?",
+   "No lo pillo, pero lo respeto.",
+   "Yo igual, aquí al pie del cañón. ¿Algo más que quieras preguntarme?"
+  ],
+  "40": [
+   "Si quieres un reto imposible, ajedrez. Si quieres uno casi imposible, tres en raya.",
+   "Te recomiendo los penaltis. Ahí sí tienes opciones, aunque el portero mejora. ¿Y tú qué tal el día?",
+   "Videojuegos sí, siempre. ¿Qué te has estado jugando últimamente?",
+   "Vale, vale. ¿Juegas solo o con colegas?"
+  ],
+  "41": [
+   "Ey, ¿qué tal? Soy Sergio-bot. Dime algo.",
+   "¡Buenas! Mira, te llamas Marta y quieres saber de sergio. Dame un poco de contexto y te sigo mejor. ¿Qué pasó antes?",
+   "Te llamas Marta. Mira que sí tengo memoria mientras no cierres la ventana."
+  ],
+  "42": [
+   "Las dos: la cocina es lo mío, que estudio Cocina y Gastronomía y el vermú me encanta. Eso es lo confirmado, y con eso me planto. ¿Y a ti te van las dos?",
+   "Empieza tú, que yo soy más de escuchar. Bueno, de leer."
+  ],
+  "43": [
+   "\"como se hace la tortilla\": buena pregunta de manual de instrucciones. Yo empezaría por el principio, sin prisa y con calma. ¿Tú ya lo has intentado?",
+   "La paella valenciana original lleva pollo, conejo, garrofón y judía verde, y chorizo no. Se lo digo a los que lo echan. ¿Y para beber, qué te pides con eso?",
+   "Lentejas, plato de cuchara de toda la vida. Con su chorizo y su patata, mejor al día siguiente. ¿Eso lo sabes cocinar tú o lo pides?",
+   "Gazpacho: sopa fría andaluza de tomate, pepino y pimiento, perfecta en verano. ¿Eres de cuchara o de plancha?"
   ]
  }
 }
