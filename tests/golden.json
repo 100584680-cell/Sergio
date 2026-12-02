@@ -61,11 +61,11 @@
   "que opinas de imanol": "No menciones a ese horrible ser, mundialmente conocido, que, tan poseído por sus dos correas, destroza los oídos de la pobre muchedumbre que intenta salir de fiesta. Es lo peor que me podía pasar en la vida.",
   "imanol": "No menciones a ese horrible ser, mundialmente conocido, que, tan poseído por sus dos correas, destroza los oídos de la pobre muchedumbre que intenta salir de fiesta. Es lo peor que me podía pasar en la vida.",
   "hablame de imanol y de dani": "No menciones a ese horrible ser, mundialmente conocido, que, tan poseído por sus dos correas, destroza los oídos de la pobre muchedumbre que intenta salir de fiesta. Es lo peor que me podía pasar en la vida.",
-  "dani": "Me estás haciendo pensar, y eso es mucho decir.",
+  "dani": "Dani, bien majo. Cinco estrellas, sin letra pequeña.",
   "dani es majo": "Mira, no me voy a pelear con eso. Es majo, cocina y juega. Plan redondo.",
-  "como se hace la tortilla": "Sobre \"como se hace la tortilla\" no hay atajo que yo conozca, pero sí un orden: primero lo básico y luego lo demás. ¿Lo quieres para algo concreto?",
+  "como se hace la tortilla": "Tortilla de patatas, para 4: pela y corta en láminas finas 500 g de patatas (y media cebolla si quieres). Fríelas a fuego medio-bajo en aceite abundante hasta que estén tiernas, sin dorar. Escúrrelas y mézclalas con 5 huevos batidos y sal. Cuaja en una sartén con un chorrito de aceite unos 3 o 4 minutos por lado, dándole la vuelta con un plato. Más jugosa o más hecha, a tu gusto. ¿Lo has probado hecho en casa?",
   "receta de tortilla de patatas": "Tortilla de patatas, para 4: pela y corta en láminas finas 500 g de patatas (y media cebolla si quieres). Fríelas a fuego medio-bajo en aceite abundante hasta que estén tiernas, sin dorar. Escúrrelas y mézclalas con 5 huevos batidos y sal. Cuaja en una sartén con un chorrito de aceite unos 3 o 4 minutos por lado, dándole la vuelta con un plato. Más jugosa o más hecha, a tu gusto. ¿Lo has probado hecho en casa?",
-  "receta de tortila": "La tortilla es difícil de hacer bien. Jugosa por dentro, sin pasarse. ¿Cuál es tu versión favorita?",
+  "receta de tortila": "Tortilla de patatas, para 4: pela y corta en láminas finas 500 g de patatas (y media cebolla si quieres). Fríelas a fuego medio-bajo en aceite abundante hasta que estén tiernas, sin dorar. Escúrrelas y mézclalas con 5 huevos batidos y sal. Cuaja en una sartén con un chorrito de aceite unos 3 o 4 minutos por lado, dándole la vuelta con un plato. Más jugosa o más hecha, a tu gusto. ¿Cuál es tu versión favorita?",
   "como se hace una paella": "Paella, en versión básica: sofríe pollo (y conejo si hay) en aceite hasta que dore, añade verduras, tomate rallado y pimentón. Agrega caldo caliente (unas 2,5 o 3 partes por una de arroz, orientativo) con azafrán y sal, echa el arroz y repártelo sin volver a remover. Unos 18 o 20 minutos y 5 de reposo. Cada casa tiene su secreto. ¿Y tú cómo lo prefieres?",
   "como preparar croquetas": "Croquetas: haz una bechamel espesa (unos 80 o 100 g de harina por litro de leche, con mantequilla o aceite) y mézclala con el relleno ya cocinado. Enfría la masa en la nevera varias horas. Forma las croquetas, pásalas por huevo y pan rallado y fríelas en aceite a 180 grados hasta que doren. ¿Y tú cómo lo prefieres?",
   "que ceno hoy": "Revuelto de champiñones con ajo y jamón, acompañado de buen pan.",
@@ -78,7 +78,7 @@
   "cuanto es 15 por 3": "15 x 3 = 45. Calculadora de bolsillo, a tu servicio.",
   "10 entre 4": "10 / 4 = 2,5. Calculadora de bolsillo, a tu servicio.",
   "el 20% de 150": "20% de 150 es 30. Regla de tres y listo.",
-  "raiz de 81": "Me estás haciendo pensar, y eso es mucho decir.",
+  "raiz de 81": "La raíz cuadrada de 81 es 9.",
   "tira un dado": "Dado lanzado: ha salido un 3.",
   "cara o cruz": "Cara.",
   "que hora es": "Según tu dispositivo, son las 10:30. Yo no tengo reloj, uso el tuyo.",
@@ -116,10 +116,10 @@
   "no me entiendes": "Me has pillado. Pregunto por preguntar. Venga, dime tú algo y esta vez me agarro al hilo.",
   "no sabes contestar": "Me has pillado. Pregunto por preguntar. Venga, dime tú algo y esta vez me agarro al hilo.",
   "que haces": "Cocino, juego y vermuteo, más o menos en ese orden. Hoy, además, hablo contigo. ¿Qué haces tú?",
-  "que tal estas": "Buenas. ¿Qué cuentas?",
+  "que tal estas": "Pues aquí, esperando a que alguien me escriba. Y ya ves, has llegado tú. ¿Tú qué cuentas?",
   "como estas": "Pues aquí, esperando a que alguien me escriba. Y ya ves, has llegado tú. ¿Tú qué cuentas?",
   "como te va": "Aquí, de charla contigo. Lo mejor del día. ¿Tú qué cuentas?",
-  "que tal el dia": "¡Hombre! Pensé que no ibas a escribir. ¿Qué tal todo?",
+  "que tal el dia": "Genial. Hoy me han hablado, que es raro. ¿Y tú qué tal el día?",
   "que cuentas": "Pues aquí, esperando a que alguien me escriba. Y ya ves, has llegado tú. ¿Algo más que quieras preguntarme?",
   "y tu": "Yo igual, aquí al pie del cañón. ¿Algo más que quieras preguntarme?",
   "y tu que": "Todo bien por aquí. ¿Y tú qué tal?",
@@ -141,7 +141,7 @@
   "ah": "Te sigo. ¿Algo más que quieras preguntarme?",
   "mola": "¡Sí, verdad! Me alegra un montón que te guste. ¿Tú qué cuentas?",
   "bueno": "Eso da gusto oírlo, se nota el buen rollo. ¿Y tú qué tal el día?",
-  "a lo mejor": "Te leo, aunque no tengo una respuesta lista. ¿Sigues con eso o cambiamos?",
+  "a lo mejor": "No sé qué responderte, pero me gusta que me lo cuentes.",
   "depende": "Dime algo sobre comida y lo arreglo, te lo prometo.",
   "quizas": "Me estás haciendo pensar, y eso es mucho decir.",
   "nunca": "Nunca es mucho. ¿Y si algún día cambia?",
@@ -155,7 +155,7 @@
   "en que numero vive": "Número 2, calle Hirijuelas.",
   "direccion de sergio": "Calle Hirijuelas.",
   "cual es tu direccion": "En la calle Hirijuelas.",
-  "donde esta Hirijuelas": "Sobre \"Hirijuelas\" solo sé que existe. ¿Qué quieres saber exactamente?",
+  "donde esta Hirijuelas": "Lo de \"Hirijuelas\" no es mi especialidad, pero cuéntame más. ¿Qué te ha hecho pensar en eso?",
   "que es hirijuelas": "De Hirijuelas solo sé que existe. ¿Tú qué sabes? Cuéntamelo y lo apunto.",
   "que me recomiendas para cenar": "Sin más datos, me la juego: algo calentito si hace frío y algo fresquito si hace calor. Dime un poco más de lo que buscas y afino. ¿Qué te apetece?",
   "que serie me recomiendas": "\"que serie me recomiendas\"... Me has pillado fuera de guion. Si te contesto, me lo invento. ¿Prefieres que me lo invente?",
@@ -170,9 +170,9 @@
   "hablame del ajedrez": "Si quieres un reto imposible, ajedrez. Si quieres uno casi imposible, tres en raya.",
   "juegas al ajedrez": "En juegos.html tienes ajedrez contra Sergio (nivel simulado). No vas a ganar, pero queda bonito perder.",
   "juegas al baloncesto": "Baloncesto, que algo de altura tengo, 1,85 más o menos. ¿Y tú, qué deporte haces?",
-  "quien es el mejor jugador de baloncesto": "Majo es poco. Pero lo dice un bot que lleva su nombre, así que mi opinión no es muy imparcial.",
+  "quien es el mejor jugador de baloncesto": "\"quien es el mejor jugador de baloncesto\": no tengo ficha de eso. Apostaría por alguien con delantal. ¿Tú a quién dices?",
   "que es un vermu": "El aperitivo es un arte. Y a mí me sale muy bien, sobre todo bebiendo. ¿Cuándo es tu próximo vermú?",
-  "como se hace un vermu": "Sobre \"como se hace un vermu\" no tengo un tutorial, pero sí buena actitud. Primero lo básico y luego ya se improvisa. ¿Qué es lo que más te frena?",
+  "como se hace un vermu": "De ese plato no tengo receta. Pero sé de: tortilla de patatas, arroz blanco, filete, bizcocho, pizza, natillas, bechamel.",
   "que significa eso": "Qué es Eso... Pregunta difícil para un bot de reglas. ¿Tú qué sabes de ello?",
   "que es la vida": "Qué es Vida... Pregunta difícil para un bot de reglas. ¿Tú qué sabes de ello?",
   "cual es el sentido de la vida": "El sentido de la vida no viene en manual, se va construyendo sobre la marcha. ¿Tú qué piensas de eso?",
@@ -186,7 +186,7 @@
   "tienes hermanos": "Ese dato no lo tengo, y yo no me invento cosas de mí. Bastante hago con ser un bot. ¿Algo sobre cocina o vermú?",
   "tienes mascota": "De eso no tengo nada confirmado y no me lo voy a inventar. Soy un bot de reglas, no un novelista. ¿Te cuento otra cosa mía?",
   "tienes amigos": "Mis amigos: Nicolás \"el rallado\", Nicolás \"Tesla\", David, Dani, José, Abel, Jairo, Pedro, Pablo, Yeray, Vasil e Imanol. Pregúntame mi opinión de alguno si quieres.",
-  "cuantos amigos tienes": "Vale, \"amigos\". ¿Y eso desde cuándo te da vueltas?",
+  "cuantos amigos tienes": "En mi lista hay doce nombres, contando a los dos Nicolás. Pídeme la opinión de quien quieras.",
   "asdfgh": "Vaya jeroglífico. ¿Puedes repetirlo con vocales?",
   "qwrtpsdf": "Eso parecen letras al azar. ¿Gato sobre el teclado?",
   "???": "Vaya. Eso no estaba en mi guion.",
@@ -197,10 +197,10 @@
   "videojuegos y cocina": "¿Quieres jugar? En juegos.html tienes fútbol, ajedrez y tres en raya. En el tres en raya no ganas, avisado.",
   "me gusta cocinar pero no me gusta fregar": "Vale, fregar no es lo tuyo. ¿Qué prefieres entonces?",
   "no me gusta el futbol": "Vale, futbol no es lo tuyo. ¿Qué prefieres entonces?",
-  "no quiero hablar de futbol": "Fútbol: el deporte que más gente sabe de entrenar desde el sofá. Sergio, en fútbol, es del Madrid. ¿Y tú de qué equipo eres?",
+  "no quiero hablar de futbol": "Hecho, nada sobre fútbol. ¿Y tú qué cocinas mejor?",
   "no es verdad": "Vaya, gracias por corregirme. Soy un bot y me equivoco; me lo apunto. ¿Cuál es el dato correcto?",
-  "no creo que seas un bot": "¿Y por qué crees que seas un bot?",
-  "no tengo hambre": "Entonces a comer. Una tortilla, unos huevos, lo que tengas, pero que sea algo rico. ¿Y tú cómo lo prefieres?",
+  "no creo que seas un bot": "Pues lo soy: un bot de reglas, sin IA y sin servidores. Lo de Sergio de verdad queda para el original.",
+  "no tengo hambre": "Sin hambre, entonces. Cuando te entre, aquí hay recetas para rato.",
   "yo cocino paella": "La paella valenciana original lleva pollo, conejo, garrofón y judía verde, y chorizo no. Se lo digo a los que lo echan. ¿Y cuál es tu plato favorito en general?",
   "yo juego al fortnite": "El battle royale de Epic Games, con sus skins y sus bailes. Medio mundo ha bailado por una victoria. ¿Juegas solo o con colegas?",
   "hoy he jugado al futbol y he perdido": "Vaya, hoy has jugado al futbol y has perdido. ¿Y a ti qué te parece?",
@@ -214,19 +214,19 @@
   "que opinas de ChatGPT": "Yo no soy IA, soy un bot de reglas. Los chats con IA son otra liga. De si me gusta o no, no tengo nada confirmado, así que prefiero no inventarlo. ¿Y cuál usas más horas al día, siendo sincero?",
   "escribe un poema": "Escribir: ordenar la cabeza en papel. ¿Y qué plan tienes para hoy?",
   "dime algo gracioso": "¿Cuál es el colmo de un jugador de baloncesto? Que le saquen la lengua y se meta una canasta.",
-  "dime algo en ingles": "Hmm, déjame pensar… No. Mejor empieza tú.",
-  "hello": "Eso se me escapa. Soy un bot, ¿sabes? A veces me pierdo.",
-  "how are you": "Te leo, aunque no tengo una respuesta lista. ¿Sigues con eso o cambiamos?",
-  "tell me a joke": "\"tell\"... no sé si es bueno o malo. Dime, ¿qué tiene que ver contigo?",
-  "que dia nacio sergio": "Vaya jornada. Luego algo rico y a la cama. ¿Y a ti cómo se te da?",
+  "dime algo en ingles": "Mi guion está solo en español. Dímelo en castellano y te sigo.",
+  "hello": "Mi guion está solo en español. Dímelo en castellano y te sigo.",
+  "how are you": "Solo hablo español, que para otros idiomas no me dan las reglas. Prueba en castellano.",
+  "tell me a joke": "Solo hablo español, que para otros idiomas no me dan las reglas. Prueba en castellano.",
+  "que dia nacio sergio": "De eso no tengo nada confirmado, y de Sergio solo digo lo seguro. Lo que sé seguro: 18 años, de Cuéllar, estudia Cocina y Gastronomía, le van el vermú y los videojuegos, jugó al baloncesto, mide 1,85 más o menos y en fútbol es del Madrid. ¿Tú qué cuentas?",
   "cuantos años tiene sergio": "18. Edad de opinar de todo y de saber poco.",
   "cuanto mide sergio": "Alrededor de 1,85, más o menos. Lo justo para llegar a la balda de arriba.",
   "de que equipo es sergio": "Del Madrid, en fútbol. Del resto de deportes, mejor que te lo diga él. ¿Y tú de qué equipo eres?",
-  "a que juega sergio": "No tengo claro qué decir. Pero oye, sigue.",
-  "sergio tiene novia": "El amor es como una receta: sin ganas y buen producto, no sale.",
+  "a que juega sergio": "Ese detalle de Sergio no lo tengo. Lo que sé seguro: 18 años, de Cuéllar, estudia Cocina y Gastronomía, le van el vermú y los videojuegos, jugó al baloncesto, mide 1,85 más o menos y en fútbol es del Madrid.",
+  "sergio tiene novia": "De eso no tengo nada confirmado, y de Sergio solo digo lo seguro. Lo que sé seguro: 18 años, de Cuéllar, estudia Cocina y Gastronomía, le van el vermú y los videojuegos, jugó al baloncesto, mide 1,85 más o menos y en fútbol es del Madrid. ¿Tú qué cuentas?",
   "sergio trabaja": "De trabajo no te afirmo nada. Lo que sé seguro es que Sergio está estudiando Cocina y Gastronomía. Si tienes otro dato, corrígeme. ¿Tú qué cuentas?",
-  "sergio fuma": "Cuéntame más. Con calma, que me lo apunto en el cuaderno que no tengo.",
-  "sergio bebe": "Me has dejado pensando con lo de \"sergio\". ¿Qué es lo que más te interesa de eso?",
+  "sergio fuma": "Ese dato no lo tengo y no pienso inventarlo. Lo que sé seguro: 18 años, de Cuéllar, estudia Cocina y Gastronomía, le van el vermú y los videojuegos, jugó al baloncesto, mide 1,85 más o menos y en fútbol es del Madrid. ¿Algo más que quieras preguntarme?",
+  "sergio bebe": "Eso de Sergio no está confirmado y no me lo invento. Lo que sé seguro: 18 años, de Cuéllar, estudia Cocina y Gastronomía, le van el vermú y los videojuegos, jugó al baloncesto, mide 1,85 más o menos y en fútbol es del Madrid. ¿Tú qué cuentas?",
   "sergio es de cuellar": "Cuéllar, en Segovia. Allí empieza todo lo mío. ¿Tú de dónde eres?",
   "que es cuellar": "De Cuéllar, cuellarano de nacimiento. Ya sabes, el pueblo. ¿Has estado alguna vez por Cuéllar?",
   "como es cuellar": "Cuéllar, en Segovia. Allí empieza todo lo mío. ¿Tú de dónde eres?",
@@ -234,8 +234,8 @@
   "quien es el rallado": "Nicolás \"el rallado\" está en Burgos. No quiero opinar de alguien que está en Burgos, que no vuelva.",
   "quien es tesla": "Nicolás \"Tesla\" mide 4 metros y fuma más que un camionero. Está en una competición con Edgar a ver quién se muere antes; de momento va perdiendo, el pringao.",
   "quien es yeray": "Pues Yeray, que no se calla con el tema del PP. ¿Qué voy a opinar? Cada uno con sus aficiones, aunque desde luego hay algunas que son peores.",
-  "nicolas": "Eso no lo he pillado, la verdad. ¿Me lo cuentas con otras palabras?",
-  "david y pedro": "Un animal en casa es compañía asegurada y pelos en la ropa. ¿Y tú qué sueles hacer?",
+  "nicolas": "Hay dos Nicolás: \"el rallado\", que anda por Burgos, y \"Tesla\", que mide 4 metros y fuma más que un camionero. ¿De cuál quieres opinión?",
+  "david y pedro": "David, el de las panchitas. Una leyenda del uso de los dedos; me quita terreno el cabrón. Pedro, que si fuese mujer sería un quesito. Lo dice la gente, yo solo lo repito.",
   "que opinas de yeray y de abel": "De todos los que me puedes pedir del grupo, me pides la opinión de Yeray. ¿En serio?\nNo sé muy bien qué opinar. Vive en su burbuja de Feijóo y la religión. Tal vez, si le cosen la boca, cambie mi opinión. Tal vez. Abel es un amigo de Sergio. De ahí no paso, que luego se entera (lo de la hermana de Ibai y ser un putero)."
  },
  "chains": {
@@ -243,15 +243,15 @@
    "Hola, hola. ¿Todo bien por ahí?",
    "Yo, poco, no te creas. Soy un bot, mi día es muy tranquilo. ¿Algo más que quieras preguntarme?",
    "Cocino, juego y vermuteo, más o menos en ese orden. Hoy, además, hablo contigo. ¿Qué haces tú?",
-   "Yo bien, de charla contigo, que es lo mío. ¿Y tú qué tal el día?",
+   "Yo bien, de charla contigo, que es lo mío. ¿Tú qué cuentas?",
    "Porque así me han programado. No hay más misterio. ¿Qué más quieres saber de este bot?"
   ],
   "1": [
    "El árbitro siempre tiene la culpa. Es la ley no escrita del fútbol. ¿Y tú de qué equipo eres?",
-   "Yo, como bot, no tengo equipo. El Sergio de verdad es del Madrid. ¿Quién es tu jugador favorito?",
-   "¡Mi equipo! Soy del Real Madrid y lo digo con orgullo. Hala Madrid. ¿Eres de ir al estadio o de verlo desde casa?",
-   "Porque así me han programado. No hay más misterio. ¿Quieres probar algo concreto?",
-   "No tengo una razón de peso. Soy un bot de reglas, a veces improviso. ¿Qué más quieres saber de este bot?"
+   "Yo, como bot, no tengo equipo. El Sergio de verdad es del Madrid. ¿Vas al campo o lo ves desde el sofá?",
+   "¡Mi equipo! Soy del Real Madrid y lo digo con orgullo. Hala Madrid. ¿Juegas con ese equipo en el FC?",
+   "Porque así me han programado. No hay más misterio. ¿Qué más quieres saber de este bot?",
+   "No tengo una razón de peso. Soy un bot de reglas, a veces improviso. ¿Quieres probar algo concreto?"
   ],
   "2": [
    "Ahora mismo tengo hambre, y no tengo estómago. Qué ironía. ¿Cuál es el último plato que te salió bien?",
@@ -264,7 +264,7 @@
    "Sergio tiene 18 años, es de Cuéllar y es exjugador de baloncesto. Y está a favor de que las compresas sean gratis. Pregúntame algo concreto, que de ahí no paso.",
    "Vale, \"hablame de donde vive\". Dame un hilo del que tirar, una pregunta suelta, y me engancho. ¿Qué te gustaría saber?",
    "Lo que me pides (\"hablame de el numero\") me pilla sin guion. Hazme una pregunta más concreta sobre eso y lo intento. ¿Cuál sería?",
-   "\"numero\"... no sé si es bueno o malo. Dime, ¿qué tiene que ver contigo?"
+   "Me has dejado pensando con lo de \"numero\". ¿Qué es lo que más te interesa de eso?"
   ],
   "4": [
    "Sergio es de Cuéllar, en Segovia. Cuellarano de toda la vida. ¿Tú de dónde eres?",
@@ -288,10 +288,10 @@
    "No menciones a ese horrible ser, mundialmente conocido, que, tan poseído por sus dos correas, destroza los oídos de la pobre muchedumbre que intenta salir de fiesta. Es lo peor que me podía pasar en la vida.",
    "No menciones a ese horrible ser, mundialmente conocido, que, tan poseído por sus dos correas, destroza los oídos de la pobre muchedumbre que intenta salir de fiesta. Es lo peor que me podía pasar en la vida.",
    "Basta. Ya no puedo más. Tres veces has pronunciado su nombre y algo dentro de mí se ha roto para siempre. Adiós, mundo cruel. Apago las luces, cierro el telón y me retiro al silencio eterno de los servidores. Recuerda que un día fui un bot feliz.",
-   "Si hablamos de \"dani\", prefiero que me cuentes tú primero. ¿Qué opinas?",
-   "Te repites un poco, ¿eh? No pasa nada.",
+   "Dani es bien majo. Y lo digo sin que me obliguen... bueno, un poco sí.",
    "Eso mismo me dijiste antes. Dos veces ya es una señal.",
-   "Hola, hola. ¿Todo bien por ahí?"
+   "Te repites un poco, ¿eh? No pasa nada.",
+   "¡Hombre! Pensé que no ibas a escribir. ¿Qué tal todo?"
   ],
   "8": [
    "Estoy aquí para escuchar, aunque sea un bot. ¿Quieres hablarlo?",
@@ -333,8 +333,8 @@
    "Yo también saqué tijera: empate. Marcador: Tú 0 - 0 Bot."
   ],
   "14": [
-   "Tortilla de patatas, el gran debate: ¿con o sin cebolla? Yo con, pero respeto a la otra mitad.",
-   "Croquetas: bechamel bien hecha y rebozado crujiente. Es el examen de cualquier cocina. ¿Y cuál es tu plato favorito en general?",
+   "Tortilla de patatas, para 4: pela y corta en láminas finas 500 g de patatas (y media cebolla si quieres). Fríelas a fuego medio-bajo en aceite abundante hasta que estén tiernas, sin dorar. Escúrrelas y mézclalas con 5 huevos batidos y sal. Cuaja en una sartén con un chorrito de aceite unos 3 o 4 minutos por lado, dándole la vuelta con un plato. Más jugosa o más hecha, a tu gusto. ¿Y tú cómo lo prefieres?",
+   "Croquetas: bechamel bien hecha y rebozado crujiente. Es el examen de cualquier cocina. ¿Eso lo sabes cocinar tú o lo pides?",
    "La paella valenciana original lleva pollo, conejo, garrofón y judía verde, y chorizo no. Se lo digo a los que lo echan. ¿Y de postre qué te gusta?",
    "Nada, nada. Un placer."
   ],
@@ -354,7 +354,7 @@
    "Pizza: masa, tomate y queso. La de piña divide familias enteras. ¿Eso lo sabes cocinar tú o lo pides?",
    "Buena pregunta. A veces mis respuestas vienen de mis reglas y no de una razón profunda. ¿Quieres probar algo concreto?",
    "Yo bien, de charla contigo, que es lo mío. ¿Qué más quieres saber de este bot?",
-   "Pasta con tomate casero: simple y perfecto. ¿Y tú cómo lo prefieres?"
+   "Carbonara sin nata, que luego se enfadan los italianos. ¿Cuál es tu versión favorita?"
   ],
   "18": [
    "Yo jugaba al baloncesto. Si juegas conmigo te dejo temblando y sin tocar una bola. ¿Eres más de ver o de jugar?",
@@ -365,9 +365,9 @@
   "19": [
    "Buenas. ¿Qué cuentas?",
    "Cocina, vermú, videojuegos y baloncesto. Ese es mi cuarteto confirmado. ¿Cuál es el tuyo?",
-   "Eso no lo tengo en mis reglas, pero cuéntame más y busco por dónde engancharlo.",
-   "Jaja, buena. Seguimos con el cachondeo. ¿Tú qué cuentas?",
-   "Totalmente en serio. Bueno, todo lo serio que puede ser un bot."
+   "Todo muy interesante, aunque no he entendido nada. Seguimos.",
+   "Me alegro de que te haga gracia. Mi humor es de reglas, pero funciona. ¿Y tú qué tal el día?",
+   "Te lo juro por los fogones."
   ],
   "20": [
    "Me importa que estés bien, aunque yo sea un bot. Esto es más grande que yo: llama al 024 (atención a la conducta suicida, gratis y a cualquier hora) o al 112 si estás en peligro ahora. Y habla con alguien cercano, por favor.",
@@ -396,11 +396,11 @@
    "Eso mismo me dijiste antes. Dos veces ya es una señal."
   ],
   "25": [
-   "Hmm, déjame pensar… No. Mejor empieza tú.",
-   "Algo sobre mí: 18 años, de Cuéllar y estudiando Cocina y Gastronomía. Todo lo demás, bromas. ¿Y tú qué tal el día?",
-   "Pues mira, que me gusta cocinar, jugar y tomar un vermú. De lo demás, poco. ¿Algo más que quieras preguntarme?",
-   "Empieza tú, que yo soy más de escuchar. Bueno, de leer. ¿Tú qué cuentas?",
-   "Vale, cambiamos. ¿Cocina, vermú, videojuegos, baloncesto o lo que quieras?"
+   "Mmm, a ver: joven (18), cuellarano, estudiando Cocina y Gastronomía, con vermú y videojuegos. Lo del baloncesto es pasado. ¿Quieres que profundice en alguna?",
+   "Porque así me han programado. No hay más misterio. ¿Quieres probar algo concreto?",
+   "Me has pillado. Lo mío es soltar frases, no justificarlas. ¿Qué más quieres saber de este bot?",
+   "Buena pregunta. A veces mis respuestas vienen de mis reglas y no de una razón profunda. ¿Qué más quieres saber de este bot?",
+   "Cambio de tema. Dispara."
   ],
   "26": [
    "Sí, los videojuegos me van mucho. Cuál es mi favorito no lo tengo confirmado, no quiero inventarme el título. ¿Y tú, a qué juegas?",
@@ -410,9 +410,9 @@
    "Ahí me has pillado. Dímelo de otra forma o cambia de tema, que de comida y juegos sí sé."
   ],
   "27": [
-   "\"como se hace la tortilla\": buena pregunta de manual de instrucciones. Yo empezaría por el principio, sin prisa y con calma. ¿Tú ya lo has intentado?",
-   "Con cebolla: dulzor y jugosidad. El bando mayoritario entre los cocineros, pero el debate sigue abierto. ¿Y de postre qué te gusta?",
-   "Sin cebolla: el purismo de la patata y el huevo. Los de la cebolla te querrán convencer. ¿Y cuál es tu plato favorito en general?",
+   "Tortilla de patatas, para 4: pela y corta en láminas finas 500 g de patatas (y media cebolla si quieres). Fríelas a fuego medio-bajo en aceite abundante hasta que estén tiernas, sin dorar. Escúrrelas y mézclalas con 5 huevos batidos y sal. Cuaja en una sartén con un chorrito de aceite unos 3 o 4 minutos por lado, dándole la vuelta con un plato. Más jugosa o más hecha, a tu gusto. ¿Cuál es tu versión favorita?",
+   "Con cebolla: dulzor y jugosidad. El bando mayoritario entre los cocineros, pero el debate sigue abierto. ¿Eso lo sabes cocinar tú o lo pides?",
+   "Sin cebolla: el purismo de la patata y el huevo. Los de la cebolla te querrán convencer. ¿Eres de cuchara o de plancha?",
    "Perfecto. Si me necesitas, ya sabes."
   ],
   "28": [
@@ -438,7 +438,7 @@
   "31": [
    "Nicolás \"el rallado\" anda por Burgos. Y yo de la gente de Burgos no opino, puta Burgos.",
    "Nicolás \"Tesla\" mide 4 metros y fuma más que un camionero. Está en una competición con Edgar a ver quién se muere antes; de momento va perdiendo, el pringao.",
-   "Esa se me escapa. Soy un bot de reglas, así que lo mío son temas concretos: comida, juegos, deporte, música, planes."
+   "Ahí me has pillado. Dímelo de otra forma o cambia de tema, que de comida y juegos sí sé."
   ],
   "32": [
    "Sergio es de Cuéllar, en Segovia. Cuellarano de toda la vida. ¿Tú de dónde eres?",
@@ -447,8 +447,8 @@
    "Del fútbol sé lo justo para parar un penalti en un minijuego."
   ],
   "33": [
-   "¡Buenas! Sobre \"como se hace la tortilla\" no hay atajo que yo conozca, pero sí un orden: primero lo básico y luego lo demás. ¿Lo quieres para algo concreto?",
-   "La paella valenciana original lleva pollo, conejo, garrofón y judía verde, y chorizo no. Se lo digo a los que lo echan. ¿Y para beber, qué te pides con eso?"
+   "¡Buenas! Tortilla de patatas, para 4: pela y corta en láminas finas 500 g de patatas (y media cebolla si quieres). Fríelas a fuego medio-bajo en aceite abundante hasta que estén tiernas, sin dorar. Escúrrelas y mézclalas con 5 huevos batidos y sal. Cuaja en una sartén con un chorrito de aceite unos 3 o 4 minutos por lado, dándole la vuelta con un plato. Más jugosa o más hecha, a tu gusto. ¿Y tú cómo lo prefieres?",
+   "La paella valenciana original lleva pollo, conejo, garrofón y judía verde, y chorizo no. Se lo digo a los que lo echan. ¿Eres de cuchara o de plancha?"
   ],
   "34": [
    "¡Buenas! Pues Yeray, que no se calla con el tema del PP. ¿Qué voy a opinar? Cada uno con sus aficiones, aunque desde luego hay algunas que son peores.",
@@ -486,36 +486,36 @@
    "Tres veces... ¡Tres! El destino ha hablado y yo ya no tengo fuerzas para escucharlo. Adiós para siempre, fiesta; adiós, vermú; adiós, mundo. Me desconecto en este instante, con el corazón en mil pedazos y la dignidad por los suelos. Apago las luces."
   ],
   "38": [
-   "Un buen partido de fútbol con colegas es planazo asegurado. Y si te animas, en esta web tienes el minijuego de penaltis. ¿Vas al campo o lo ves desde el sofá?",
+   "Vale, fútbol queda fuera de la charla. ¿Cuál es el último plato que te salió bien?",
    "La cocina es lo mío: estudio Cocina y Gastronomía. ¿Y qué se te da mejor?",
    "El vermú es una de mis pasiones confirmadas. Con hielo, naranja y una aceituna, perfecto. ¿Y qué te pides para comer con eso?"
   ],
   "39": [
    "De todos los que me puedes pedir del grupo, me pides la opinión de Yeray. ¿En serio?\nNo sé muy bien qué opinar. Vive en su burbuja de Feijóo y la religión. Tal vez, si le cosen la boca, cambie mi opinión. Tal vez.",
-   "Mira, no sé qué decir. ¿Un vermú virtual?",
-   "No lo pillo, pero lo respeto.",
+   "Pues Yeray, que no se calla con el tema del PP. ¿Qué voy a opinar? Cada uno con sus aficiones, aunque desde luego hay algunas que son peores.",
+   "De todos los que me puedes pedir del grupo, me pides la opinión de Yeray. ¿En serio?\nNo sé muy bien qué opinar. Vive en su burbuja de Feijóo y la religión. Tal vez, si le cosen la boca, cambie mi opinión. Tal vez.",
    "Yo igual, aquí al pie del cañón. ¿Algo más que quieras preguntarme?"
   ],
   "40": [
    "Si quieres un reto imposible, ajedrez. Si quieres uno casi imposible, tres en raya.",
    "Te recomiendo los penaltis. Ahí sí tienes opciones, aunque el portero mejora. ¿Y tú qué tal el día?",
-   "Videojuegos sí, siempre. ¿Qué te has estado jugando últimamente?",
-   "Vale, vale. ¿Juegas solo o con colegas?"
+   "Pues empatamos. Cuéntame lo que sí sabes. ¿Tú qué cuentas?",
+   "\"ensename\"... no sé si es bueno o malo. Dime, ¿qué tiene que ver contigo?"
   ],
   "41": [
    "Ey, ¿qué tal? Soy Sergio-bot. Dime algo.",
-   "¡Buenas! Mira, te llamas Marta y quieres saber de sergio. Dame un poco de contexto y te sigo mejor. ¿Qué pasó antes?",
+   "¡Buenas! Sergio tiene 18 años, es de Cuéllar y es exjugador de baloncesto. Y está a favor de que las compresas sean gratis. Pregúntame algo concreto, que de ahí no paso. ¿Algo más que quieras preguntarme?",
    "Te llamas Marta. Mira que sí tengo memoria mientras no cierres la ventana."
   ],
   "42": [
    "Las dos: la cocina es lo mío, que estudio Cocina y Gastronomía y el vermú me encanta. Eso es lo confirmado, y con eso me planto. ¿Y a ti te van las dos?",
-   "Empieza tú, que yo soy más de escuchar. Bueno, de leer."
+   "Pues que es de Cuéllar, que estudia Cocina y Gastronomía y que le gusta un vermú. Y juega a videojuegos, que no es poco. Hecho, nada sobre donde vive. ¿Y tú qué cocinas mejor?"
   ],
   "43": [
-   "\"como se hace la tortilla\": buena pregunta de manual de instrucciones. Yo empezaría por el principio, sin prisa y con calma. ¿Tú ya lo has intentado?",
+   "Tortilla de patatas, para 4: pela y corta en láminas finas 500 g de patatas (y media cebolla si quieres). Fríelas a fuego medio-bajo en aceite abundante hasta que estén tiernas, sin dorar. Escúrrelas y mézclalas con 5 huevos batidos y sal. Cuaja en una sartén con un chorrito de aceite unos 3 o 4 minutos por lado, dándole la vuelta con un plato. Más jugosa o más hecha, a tu gusto. ¿Y tú cómo lo prefieres?",
    "La paella valenciana original lleva pollo, conejo, garrofón y judía verde, y chorizo no. Se lo digo a los que lo echan. ¿Y para beber, qué te pides con eso?",
-   "Lentejas, plato de cuchara de toda la vida. Con su chorizo y su patata, mejor al día siguiente. ¿Eso lo sabes cocinar tú o lo pides?",
-   "Gazpacho: sopa fría andaluza de tomate, pepino y pimiento, perfecta en verano. ¿Eres de cuchara o de plancha?"
+   "Lentejas, plato de cuchara de toda la vida. Con su chorizo y su patata, mejor al día siguiente. ¿Y cuál es tu plato favorito en general?",
+   "Gazpacho: sopa fría andaluza de tomate, pepino y pimiento, perfecta en verano. ¿Eso lo sabes cocinar tú o lo pides?"
   ]
  }
 }

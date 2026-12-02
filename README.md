@@ -47,18 +47,24 @@
 ├── juegos.html         página de minijuegos (fútbol, tres en raya, ajedrez y chat)
 ├── styles.css          estilos compartidos por ambas páginas
 ├── juegos-extra.js     lógica de tres en raya, ajedrez y UI del chat
-├── eliza.js            motor conversacional de Sergio-bot
+├── eliza.js            fachada del bot (reexporta motor + guion)
+├── motor.js            motor: pipeline de etapas, candidatos con puntuación y memoria
+├── entender.js         funciones puras: cláusulas, negación, referencias, erratas, recetas
+├── guion.js            índice de datos del bot (guion-base.js, texto.js, eliza-temas*.js)
 ├── eliza-temas*.js     reglas, respuestas y seguimientos temáticos del bot
 ├── eliza-comprende.js  capa de comprensión (tipos de frase, reflejo y plantillas)
 ├── eliza-persona.js    respuestas en personaje con datos confirmados de Sergio
 ├── eliza-doble.js      detecta dos temas en un mensaje y responde por ambos
 ├── eliza-entidades.js  cuadrícula tema x entidades (jugadores, juegos, platos...) y memoria de la pregunta pendiente; se carga al abrir el chat
+├── tests/              banco de pruebas (node tests/run.mjs compare; node tests/esperado.mjs)
 ├── fotos/              fotos en WebP (-400, -800, -1600)
 ├── piezas/             piezas de ajedrez en SVG
 ├── stockfish/          motor de ajedrez (Web Worker)
 ├── vendor/             chess.js
 └── og.jpg              imagen de vista previa al compartir el enlace
 ```
+
+Para añadir un tema o regla al bot basta con editar los datos (`eliza-temas6.js` o `guion-base.js`), sin tocar `motor.js`. Antes de subir cambios: `node tests/run.mjs compare` y `node tests/esperado.mjs`.
 
 Los enlaces, textos y pies de foto se editan en el bloque `CONFIG` de `index.html`.
 
