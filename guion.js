@@ -24,3 +24,4 @@ export const RECETARIO = [...REC, ...REC5].map(([alts, text]) => ({ alts: alts.s
 Object.assign(B.HOOKS, HOOKS2, HOOKS3, HOOKS4, HOOKS5);
 Object.assign(B.SELF, SELF3, SELF4, SELF5);
 Object.assign(FOLLOW, FOLLOW2, FOLLOW5);
+B.GENERIC.add('recomienda'); // si hay una regla específica (p. ej. qué cenar), esa gana

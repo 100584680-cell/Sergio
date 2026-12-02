@@ -5,7 +5,7 @@
 import { strip, reflect, clean } from './texto.js';
 import { ALLX, IMANOL, IMANOL_ADIOS, TRISTE, TRISTE_IMANOL, CURA, FELIZ_GREET, FELIZ_ABRE, FELIZ_CIERRA, TRISTE_GREET, RULES, PRIORITY,
   FALLBACK, REPEAT, EMPTY, LONG, MEMORY, NONSENSE, SELF, HOOKS, AMIGOS, AMIGO_OP, AMIGO_RE, UTIL, CATCH, GENERIC, opina,
-  TEMAS_CLAVE, NOMBRE_TEMA, TEMAS_ALTERNATIVA, NEG_EVITA, NEG_CARECE, NEG_CARECE_COMER, NEG_DUDA_BOT, NEG_DUDA, REF_SIN_ANTECEDENTE, RECETA_SIN_PLATO, RECETARIO,
+  TEMAS_CLAVE, NOMBRE_TEMA, TEMAS_ALTERNATIVA, NEG_EVITA, NEG_CARECE, NEG_CARECE_COMER, NEG_DUDA_BOT, NEG_DUDA, SERGIO_SIN_DATO, REF_SIN_ANTECEDENTE, RECETA_SIN_PLATO, RECETARIO,
   FOLLOW, NEGACK, YESACK, MAYBEACK, FALLBACK_Q, FALLBACK_S, POSACK, EMPACK, REACT_POS, REACT_EMP, REACT_NEU, TRIVIAL_Q, CENAS, BOLA8 } from './guion.js';
 import { tokens, nPal, claveDeTema, negadoAntes, clausulas, negacion, referencia, construirLexico, corregirErratas, RE_RECETA, buscarReceta } from './entender.js';
 import { analyze, respond, followUp, keywordReply, statementReply, keywords } from './eliza-comprende.js';
@@ -333,7 +333,7 @@ export function createBot() {
           // Opinión de un amigo: no necesita contexto previo ("que opinas de yeray", "que opina sergio de yeray")
           if (names.length && (askOp || soloNombres) && !saysMe) {
             friendsCtx = true;
-            mem.ent = names[names.length - 1];
+            mem.ent = names[names.length - 1]; mem.entTurno = turn;
             const outs = names.slice(0, 3).map(n => pick('amigo_' + n, AMIGO_OP[n]));
             return finish(outs.join(' '));
           }
@@ -638,7 +638,8 @@ export function createBot() {
         }
         if (topic && turn > 3 && Math.random() < .3) { const t = topic; topic = ''; return finish(pick('memory', MEMORY).replace('$1', t.length > 60 ? t.slice(0, 57) + '...' : t)); }
         lastKey = '';
-        if (Math.random() < .6) { const kr = keywordReply(text, pick); if (kr && kr.text) { uctx = { topic: kr.topic, stance: kr.stance, self: null }; return finish(kr.text, true); } }
+        if (/\bsergio\b/.test(norm)) return finish(pick('sergio_sin_dato', SERGIO_SIN_DATO));
+        if (nPal(norm) >= 3 || Math.random() < .6) { const kr = keywordReply(text, pick); if (kr && kr.text) { uctx = { topic: kr.topic, stance: kr.stance, self: null }; return finish(kr.text, true); } }
         const isQ = /\?/.test(text) || /^(que|como|cual|cuales|cuando|donde|por que|quien|quienes|cuanto|cuantos|puedes|sabes|eres|tienes|hay|se )\b/.test(norm);
         const f = isQ ? pick('fallbackq', FALLBACK_Q) : pick('fallback', FALLBACK_S.concat(FALLBACK));
       return finish(f);
@@ -671,9 +672,13 @@ export function createBot() {
   /* Etapa referencias: "y él", "qué opinas de ella" se resuelven con la última entidad nombrada */
   const etapa_referencias = (c) => {
     const ref = referencia(c.norm);
-    if (!ref || !mem.ent) return;
-    if (ref.tipo === 'persona') return reentrar('que opinas de ' + mem.ent);
-    if (ref.tipo === 'cosa' && /\b(opinas|piensas|sabes|dices|parece|cuentas)\b/.test(c.norm)) return reentrar('que opinas de ' + mem.ent);
+    if (!ref) return;
+    const reciente = mem.ent && turn - mem.entTurno <= 3;
+    if (ref.tipo === 'persona' && reciente) return reentrar('que opinas de ' + mem.ent);
+    if (ref.tipo === 'cosa' && /\b(opinas|piensas|sabes|dices|parece|cuentas|de|sobre)\b/.test(c.norm)) {
+      if (reciente) return reentrar('que opinas de ' + mem.ent);
+      if (mem.tema) return reentrar('hablame de ' + mem.tema);
+    }
   };
   /* Etapa compuesto: varias frases ("hola, cuéntame de Sergio pero no me digas...", "me gusta X pero no Y").
      Solo actúa si al menos dos trozos casan con una regla fuerte; responde a esos trozos y une las respuestas. */
@@ -727,8 +732,11 @@ export function createBot() {
       const text = (raw || '').trim();
       const norm = strip(text.toLowerCase());
       const c = { raw, text, top, norm, mentionsImanol: /\bi+m+a+n+o+l+\b/.test(norm) };
-      for (const etapa of ETAPAS) { const r = etapa(c); if (r != null) return r; }
-      return finish(pick('fallback', FALLBACK));
+      let r = null;
+      for (const etapa of ETAPAS) { r = etapa(c); if (r != null) break; }
+      if (r == null) r = finish(pick('fallback', FALLBACK));
+      if (top && !referencia(norm)) { const k = keywords(text)[0]; if (k) mem.tema = k; }
+      return r;
     }
   };
   return bot;

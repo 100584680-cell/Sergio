@@ -54,6 +54,11 @@ export const SOLO_ESPANOL = [
 /* Intros para mensajes compuestos: se usa la primera respuesta útil y la última */
 export const UNE_RESPUESTAS = ['$A $B', '$A Y, a lo otro: $B'];
 
+/* Pedir recomendaciones sin contexto */
+export const RECOMIENDA = [
+  'Recomendar a ciegas es arriesgado. Dime qué te apetece (cocina, un juego, un plan) y te doy una idea sencilla.',
+  'Para recomendarte algo necesito una pista: ¿comida, juegos o plan para el finde?'];
+
 /* Reglas con prioridad (se insertan delante de las prioritarias) */
 const SERGIO_FACTS = 'Lo que sé seguro: 18 años, de Cuéllar, estudia Cocina y Gastronomía, le van el vermú y los videojuegos, jugó al baloncesto, mide 1,85 más o menos y en fútbol es del Madrid.';
 export const PRIOR6 = [
@@ -75,5 +80,11 @@ export const PRIOR6 = [
 ];
 /* Reglas de tema normales (se añaden al final del conjunto de temas) */
 export const EXTRA6 = [
+  { k: 'recomienda', re: /\b(me )?(recomiendas|recomendarias|sugieres|aconsejas)\b/, a: RECOMIENDA, h: 'default' },
   { k: 'raiz', re: /\braiz (?:cuadrada )?(?:de )?(\d+(?:[.,]\d+)?)\b/, a: ['$RAIZ'] }
 ];
+
+/* Último recurso cuando se habla de Sergio y ninguna regla casa: sin inventar, con lo confirmado */
+export const SERGIO_SIN_DATO = [
+  'De eso de Sergio no tengo nada confirmado, y no me lo invento. ' + SERGIO_FACTS,
+  'Ese detalle de Sergio no lo tengo. ' + SERGIO_FACTS];
