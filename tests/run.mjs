@@ -4,8 +4,10 @@ import { createBot, setEntidades, _which } from '../eliza.js';
 import * as ent from '../eliza-entidades.js';
 import { SINGLES, CHAINS } from './corpus.mjs';
 setEntidades(ent);
+const RealDate = Date; const FIXED = new RealDate('2026-12-02T10:30:00').getTime();
+globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [FIXED])); } static now() { return FIXED; } };
 const mode = process.argv[2] || 'compare';
-const gpath = process.argv[3] || new URL('./golden.json', import.meta.url).pathname;
+const gpath = (process.argv[3] && !process.argv[3].startsWith('-') ? process.argv[3] : null) || new URL('./golden.json', import.meta.url).pathname;
 function seed(s) { let a = 0x9e3779b9 ^ s; Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const hash = (s) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
 const out = { singles: {}, chains: {} }; let ms = 0, n = 0;
