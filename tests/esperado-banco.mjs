@@ -61,4 +61,9 @@ export const CASOS_BANCO = [
   [["aconséjame algo por favor"], /consejo|bot|pequeña|sueño/i, null],
   [["quieres salir conmigo"], /bot|reglas|amigos/i, null],
   [["esto no va, está roto"], /recarga|navegador/i, null],
+  // Clasificador de intención: gana donde antes solo había eco, y no debe secuestrar frases sin contenido
+  [["cómo puedo estudiar mejor para los exámenes"], /tandas|duerme|examen/i, null],
+  [["venga me voy, hasta la próxima"], /nos vemos|hasta|chao/i, null],
+  [["a lo mejor"], /./, /madrid|madridista|imparcial/i],
+  [["que harias si fueras millonario"], /./, /koala/i],
 ];

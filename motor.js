@@ -729,6 +729,8 @@ export function createBot() {
     const b = BANCO.buscar(norm, 1)[0];
     /* Frases muy cortas o que empiezan por "y"/"pero" suelen ser seguimientos del hilo: exigen más parecido (y no los contextuales). */
     const nw = norm.split(' ').length, corta = nw <= 2, seguim = /^(y|pero|entonces|pues|o sea|a que|y eso)\b/.test(norm);
+    /* El clasificador (banco.js) suma confianza a la intención que ya gana por parecido; en frases cortas o de seguimiento solo vale el parecido puro. */
+    if (b && (alto || corta || seguim || nw <= 3)) b.sim = b.sim0; // la etapa temprana (banco_alto) tampoco usa el clasificador: solo parecido casi exacto
     const min = Math.max(alto ? BANCO_ALTO : BANCO_MIN, corta ? 0.85 : nw === 3 ? 0.62 : 0, seguim ? 0.9 : 0);
     if (!b || b.sim < min) return;
     if ((corta || seguim || (nw <= 4 && b.sim < 0.9)) && CONTEXTUALES.has(b.id)) return;

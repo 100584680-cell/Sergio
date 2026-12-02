@@ -164,3 +164,46 @@ export const VALIDACION = [
   ['quién es el mejor del mundo messi o cristiano', 'futbol_debate', /imparcial|madrid|debate/i],
   ['dónde ver las fotos de la web', 'web_galeria', /galería|fotos/i],
 ];
+/* Validación ciega 2 (clasificador de intención): frases escritas ANTES de diseñar y afinar el clasificador. No se retoca nada para ellas. */
+const R = { saludo: /buenas|hola|ey|pasa|bien/i, como_estas: /bot|bien|tirando|maravilla/i, aburrido: /tres en raya|trivial|ajedrez|penaltis/i, despedida: /hasta|nos vemos|chao|gracias|luego/i,
+  chiste: /apio|sur|bar|químicos|sartén|cocinero|\?/i, eres_bot: /bot|reglas/i, eres_ia: /ia|reglas|modelo/i, como_funcionas: /reglas|parecido|ejemplos/i, sergio_edad: /18/, sergio_origen: /cuéllar/i,
+  sergio_estudios: /cocina/i, sergio_equipo: /madrid/i, sergio_altura: /1,85/, edad_yo: /18/, origen_yo: /cuéllar/i, estudios_yo: /cocina/i, equipo_yo: /madrid/i, altura_yo: /1,85/,
+  consejo_pasta: /minutos/i, consejo_huevo: /minutos/i, que_cenar: /tortilla|pasta|nevera|sándwich|huevos|tostada/i, vermu_que: /vino|aperitivo|hierbas/i, vermu_consejo: /hielo|naranja|aceituna|picar/i,
+  videojuegos_reco: /minecraft|mario|juego/i, web_tres_raya: /minimax|imposible|empate/i, web_ajedrez: /stockfish|ajedrez/i, web_tema: /oscuro|tema/i, web_que_es: /qr|fotos|chat|juegos/i,
+  examen_nervios: /ánimo|respira|repasa|examen/i, cansado_estres: /ánimo|descanso|respira|día/i, contento: /bien|celebr|vermú|alegro/i, sueno_tu: /dormir|pantalla|descansa/i,
+  sentido_vida: /42|filosof/i, dato_curioso: /miel|pulpos|plátano|agua/i, motivacion: /ánimo|puedes|paso/i, pelis_series: /comedia|documental|género/i, tiempo_clima: /tiempo|previsión|ventana|conexión/i,
+  absurdo_amor: /bot|reglas|amigos/i, futbol_debate: /imparcial|madrid|debate/i, web_galeria: /galería|fotos/i, bot_ayuda_error: /recarga|navegador/i, gracias: /nada|para eso|ti por|cortes/i,
+  insulto: /auch|razón|tonto|mejoro|probamos/i, piropo: /gracias|autoestima|cumplido|sonroj/i, creador: /mano|regla|nombre|apuntado|personas|humana/i, privacidad: /navegador|olvido|ventana|datos|cierres/i };
+const C = (f, id) => [f, id, R[id]];
+export const CIEGA = [
+  C('hola qué hay', 'saludo'), C('buenas noches colega, qué pasa', 'saludo'), C('cómo te encuentras hoy', 'como_estas'), C('qué tal va todo contigo', 'como_estas'),
+  C('estoy aburridísimo, entretenme', 'aburrido'), C('no sé qué hacer ahora, sugiéreme algo', 'aburrido'), C('bueno, me marcho ya, un abrazo', 'despedida'), C('hasta mañana bot', 'despedida'),
+  C('te agradezco mucho la ayuda', 'gracias'), C('eres muy tonto la verdad', 'insulto'), C('qué guay eres, me caes bien', 'piropo'), C('dime un chiste de cocineros', 'chiste'),
+  C('eres un programa o una persona', 'eres_bot'), C('estás hecho con inteligencia artificial', 'eres_ia'), C('de qué manera respondes a lo que escribo', 'como_funcionas'), C('quién te inventó', 'creador'),
+  C('se guardan mis mensajes en algún sitio', 'privacidad'), C('cuántos años cumple sergio', 'sergio_edad'), C('sergio es de segovia', 'sergio_origen'), C('qué está estudiando sergio ahora', 'sergio_estudios'),
+  C('sergio es del madrid', 'sergio_equipo'), C('qué estatura tiene sergio', 'sergio_altura'), C('qué edad tienes tú', 'edad_yo'), C('de qué pueblo eres', 'origen_yo'),
+  C('qué carrera haces', 'estudios_yo'), C('de qué equipo eres tú', 'equipo_yo'), C('cuánto mides tú', 'altura_yo'), C('cuánto tiempo hay que hervir la pasta', 'consejo_pasta'),
+  C('cuántos minutos tarda un huevo duro', 'consejo_huevo'), C('qué puedo cenar esta noche', 'que_cenar'), C('qué tipo de bebida es el vermú', 'vermu_que'), C('cómo me tomo el vermú', 'vermu_consejo'),
+  C('qué videojuego me recomiendas', 'videojuegos_reco'), C('se puede ganar al tres en raya contra ti', 'web_tres_raya'), C('hay ajedrez en esta página', 'web_ajedrez'), C('puedo poner la página en modo noche', 'web_tema'),
+  C('esto de qué va', 'web_que_es'), C('mañana tengo examen y me estoy agobiando', 'examen_nervios'), C('qué cansancio llevo encima', 'cansado_estres'), C('hoy estoy feliz', 'contento'),
+  C('llevo una semana durmiendo fatal', 'sueno_tu'), C('para qué estamos aquí en la vida', 'sentido_vida'), C('cuéntame una curiosidad rara', 'dato_curioso'), C('anímame que lo necesito', 'motivacion'),
+  C('qué película me aconsejas', 'pelis_series'), C('qué tiempo hará mañana', 'tiempo_clima'), C('quieres ser mi novio', 'absurdo_amor'), C('quién es mejor jugador, messi o cristiano', 'futbol_debate'),
+  C('dónde están las fotos de la web', 'web_galeria'), C('la web se ha quedado colgada', 'bot_ayuda_error'),
+];
+export const NEGATIVOS2 = [
+  'el tren de las ocho llega siempre con retraso a la estación',
+  'he comprado una lámpara nueva para el escritorio',
+  'mi abuela teje bufandas de lana para todos sus nietos',
+  'la reunión de vecinos será el martes a las siete',
+  'necesito derivar esta función para el examen de cálculo',
+  'en el parque había un señor tocando el acordeón',
+  'ayer se me rompió la pantalla del móvil',
+  'las elecciones del año que viene van a estar reñidas',
+  'estoy pintando la habitación de color verde manzana',
+  'cuánto cuesta un billete de avión a Londres',
+  'el gato de mi vecino se ha subido al tejado',
+  'tengo que renovar el carnet de conducir en enero',
+  'la contraseña del wifi está en la nevera',
+  'quiero aprender a tocar el piano',
+  'mi coche hace un ruido extraño al frenar',
+];

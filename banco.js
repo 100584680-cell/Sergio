@@ -55,6 +55,8 @@ export function leerDatos(txt) {
   return intenciones.filter(i => i.q.length && i.a.length);
 }
 
+/* Ajustes del clasificador: MIN_PAL palabras de contenido conocidas para opinar; P_MIN probabilidad mínima; SIM_MIN parecido mínimo previo; PESO_CLASIF cuánto suma. */
+export const MIN_PAL = 2, P_MIN = 0.4, SIM_MIN = 0.42, PESO_CLASIF = 0.3;
 export function crearBanco(datos) {
   const intenciones = typeof datos === 'string' ? leerDatos(datos) : datos;
   const docs = []; // { i: índice de intención, f: Map, n: norma }
@@ -96,7 +98,29 @@ export function crearBanco(datos) {
     for (const [di, s] of acc) { const d = docs[di]; let sim = s / qn; const it = d.i;
       if ((pu && !pb && d.p[1] && !d.p[0]) || (pb && !pu && d.p[0] && !d.p[1])) sim *= 0.7; // persona gramatical distinta
       if (!mejor.has(it) || mejor.get(it) < sim) mejor.set(it, sim); }
-    return [...mejor].sort((a, b) => b[1] - a[1]).slice(0, max).map(([i, sim]) => ({ id: intenciones[i].id, sim, intencion: intenciones[i] }));
+    /* Fusión con el clasificador: la confianza de cada intención sube con su probabilidad (si ambos coinciden, la frase se entiende mejor
+       que por parecido solo) y el orden final sale de esa suma. sim0 conserva el parecido puro. */
+    const pr = clasificar(norm), pmax = Math.max(...pr);
+    return [...mejor].map(([i, sim0]) => ({ i, sim0, p: pr[i], sim: Math.min(1, sim0 + (pr[i] >= P_MIN && sim0 >= SIM_MIN && pr[i] === pmax ? PESO_CLASIF * pr[i] : 0)) })).sort((a, b) => b.sim - a.sim).slice(0, max)
+      .map(({ i, sim0, p, sim }) => ({ id: intenciones[i].id, sim, sim0, p, intencion: intenciones[i] }));
   }
-  return { buscar, intenciones, docs: N, rasgos: inv.size };
+  /* Clasificador de intención: Naive Bayes multinomial entrenado al cargar con las propias formulaciones del banco (sin datos nuevos,
+     sin modelo externo). Usa las mismas señales (palabras y trigramas), prior uniforme y suavizado de Laplace. Da una probabilidad por
+     intención, y generaliza mejor que el vecino más parecido cuando la frase mezcla palabras de varias intenciones. */
+  const ALFA = 0.05, T = 0.35;
+  const modelo = intenciones.map(() => ({ m: new Map(), tot: 0 }));
+  const vocab = new Set();
+  intenciones.forEach((it, i) => { for (const q of it.q) for (const [k, v] of caracteristicas(normalizar(q))) { const c = modelo[i]; c.m.set(k, (c.m.get(k) || 0) + v); c.tot += v; vocab.add(k); } });
+  const V = vocab.size;
+  function clasificar(texto) {
+    const f = caracteristicas(normalizar(texto)); let nf = 0, total = 0, pal = 0;
+    for (const [k, v] of f) { total += v; if (vocab.has(k)) { nf += v; if (k[0] === 'w') pal++; } }
+    const conf = pal >= MIN_PAL ? (nf / (total || 1)) ** 2 : 0; // con una sola palabra de contenido conocida, o con mucho contenido nuevo, el clasificador no opina
+    nf = 0;
+    const ll = modelo.map(c => { let s = 0; nf = 0; for (const [k, v] of f) { if (!vocab.has(k)) continue; s += v * Math.log(((c.m.get(k) || 0) + ALFA) / (c.tot + ALFA * V)); nf += v; } return s; });
+    if (!nf) return new Array(intenciones.length).fill(0);
+    const z = ll.map(s => s / nf / T), mx = Math.max(...z), e = z.map(x => Math.exp(x - mx)), sum = e.reduce((a, b) => a + b, 0);
+    return e.map(x => (x / sum) * conf); // probabilidad de cada intención, atenuada por conf
+  }
+  return { buscar, clasificar, intenciones, docs: N, rasgos: inv.size };
 }
