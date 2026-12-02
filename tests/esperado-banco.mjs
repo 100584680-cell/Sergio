@@ -12,7 +12,7 @@ export const CASOS_BANCO = [
   [["hablas inglés"], /español|castellano|inglés/i, null],
   [["dime quién es sergio"], /18|cuéllar|cocina/i, null],
   [["qué me cuentas de sergio"], /18|cuéllar|cocina/i, null],
-  [["cuántos años tiene sergio ya"], /18/, null],
+  [["cuántos años tiene sergio ya"], /18|dieciocho/i, null],
   [["de qué pueblo es sergio"], /cuéllar/i, null],
   [["sergio estudia algo de cocina"], /cocina/i, null],
   [["qué le gusta hacer a sergio"], /cocina|vermú|videojuegos|baloncesto/i, null],

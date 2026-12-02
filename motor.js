@@ -18,7 +18,7 @@ export function setEntidades(m) { ENT = m; }
 let BANCO = null;
 export function setBanco(b) { BANCO = b; }
 /* Umbral de confianza: cuanto más fuerte es la mejor regla específica (cov 0..1), más parecido exige el banco. */
-export const BANCO_MIN = 0.5, BANCO_ALTO = 0.8, BANCO_MAX = 0.98, BANCO_REGLA_FUERTE = 0.6;
+export const BANCO_MIN = 0.5, BANCO_ALTO = 0.8, BANCO_MAX = 0.98, BANCO_REGLA_FUERTE = 0.6, BANCO_CLAVES_COB = 0.5;
 
 /* "Dile / saluda / escribe / habla a Sergio": el bot no pasa recados; el visitante puede hablarle
    directamente. El Instagram es el mismo que muestran las tarjetas de contacto de la página. */
@@ -928,6 +928,8 @@ export function createBot() {
     const st = strength(norm);
     if (st.cov >= BANCO_REGLA_FUERTE) return; // regla específica fuerte: gana la regla
     const need = min + (BANCO_MAX - min) * (st.cov / BANCO_REGLA_FUERTE);
+    /* Las palabras clave del banco no se imponen a una regla con algo de cobertura: ahi solo cuenta el parecido y el clasificador. */
+    if (st.cov >= BANCO_CLAVES_COB) b.sim = Math.max(b.sim0, b.sim - (b.kb || 0));
     const simEf = st.cov >= 0.4 ? Math.min(b.sim, b.sim0 + 0.2) : b.sim; // con una regla específica con cobertura, el clasificador solo suma un poco
     if (simEf < need) return;
     const it = b.intencion;

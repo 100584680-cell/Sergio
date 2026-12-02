@@ -405,7 +405,7 @@ setTimeout(renderExtraRecords, 0);
   $$('[data-open-chat]').forEach(btn => btn.addEventListener('click', () => {
     bot = createBot(); log.innerHTML = ''; busy = false;
     import('./eliza-entidades.js').then(setEntidades).catch(() => {}); // tabla de temas x entidades, bajo demanda
-    Promise.all([import('./banco.js'), import('./banco-ejemplos.js')]).then(([m, d]) => setBanco(m.crearBanco(d.BANCO))).catch(() => {}); // banco de ejemplos (búsqueda por parecido), bajo demanda; si falla, el bot sigue con sus reglas
+    Promise.all([import('./banco.js'), import('./banco-ejemplos.js'), import('./banco-claves.js')]).then(([m, d, c]) => setBanco(m.crearBanco(d.BANCO, c.CLAVES))).catch(() => {}); // banco de ejemplos (búsqueda por parecido), bajo demanda; si falla, el bot sigue con sus reglas
     const locked = applyState();
     if (!locked) add('bot', bot.greet());
     openDlg(dlg);

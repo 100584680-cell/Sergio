@@ -57,8 +57,45 @@ export function leerDatos(txt) {
 
 /* Ajustes del clasificador: MIN_PAL palabras de contenido conocidas para opinar; P_MIN probabilidad mínima; SIM_MIN parecido mínimo previo; PESO_CLASIF cuánto suma. */
 export const MIN_PAL = 2, P_MIN = 0.35, SIM_MIN = 0.42, PESO_CLASIF = 0.9;
-export function crearBanco(datos) {
+/* Palabras clave (banco-claves.js): peso extra por intencion para palabras sueltas y duos (dos o mas palabras en cualquier orden).
+   nivel 0 = sin palabras clave; 1 y 2 incluyen ese nivel y los anteriores. Va por indice palabra -> intenciones, asi que no frena la busqueda. */
+export const KB_MAX = 0.3, KB_ESC = 2.2, PESO_SOLA = [0, 1, 0.7, 0.5], PESO_DUO = [0, 2, 1.5, 1.2], TOPE_SOLA = 1.2, COB_EXP = 4;
+/* Palabras demasiado comunes para valer como clave suelta (sí valen dentro de un duo). */
+const VACIAS = new Set('me mi mis yo soy tengo estoy hacer hago haces nada bien mal hoy tarde cosas algo si no ya vez dia dias tu tus te hay va vas'.split(' ').map(w => raiz(w)));
+function leerClaves(txt, nivel, ids) {
+  const sola = new Map(), duos = []; // sola: raiz -> Map(intencion -> peso); duos: { w: [raices], i, p }
+  let cur = -1;
+  for (const raw of String(txt).split('\n')) {
+    const l = raw.trim();
+    if (!l || l.startsWith('/*') || l.startsWith('*') || l.startsWith('export') || l.startsWith('`')) continue;
+    if (l[0] === '#') { cur = ids.get(l.slice(1).trim()); if (cur === undefined) cur = -1; continue; }
+    const m = l.match(/^(d?)([123]):\s*(.*)$/);
+    if (!m || cur < 0 || +m[2] > nivel) continue;
+    const t = +m[2];
+    if (!m[1]) { for (const w of palabras(normalizar(m[3]))) { if (VACIAS.has(w)) continue; let a = sola.get(w); if (!a) sola.set(w, a = new Map()); a.set(cur, Math.max(a.get(cur) || 0, PESO_SOLA[t])); } }
+    else for (const d of m[3].split('|')) { const ws = [...new Set(palabras(normalizar(d)))]; if (ws.length >= 2) duos.push({ w: ws, i: cur, p: PESO_DUO[t] * (ws.length > 2 ? 1.15 : 1) }); }
+  }
+  const cnt = new Map(); for (const a of sola.values()) for (const i of a.keys()) cnt.set(i, 1);
+  const porPal = new Map(); for (const d of duos) for (const w of d.w) { const a = porPal.get(w); if (a) a.push(d); else porPal.set(w, [d]); }
+  return { sola, porPal };
+}
+export function crearBanco(datos, claves, nivel = claves ? 2 : 0) {
   const intenciones = typeof datos === 'string' ? leerDatos(datos) : datos;
+  const KW = nivel > 0 && claves ? leerClaves(claves, nivel, new Map(intenciones.map((it, i) => [it.id, i]))) : null;
+  /* Bonus por palabras clave de cada intencion para una frase ya normalizada: Map intencion -> bonus 0..KB_MAX. */
+  function bonusClaves(norm) {
+    const out = new Map(); if (!KW) return out;
+    const Q = new Set(palabras(norm)); const sc = new Map(), so = new Map(); // so: aporte de palabras sueltas, con tope (una sola palabra generica no decide)
+    for (const w of Q) {
+      const a = KW.sola.get(w); if (a) { const f = 1 / Math.sqrt(a.size); for (const [i, p] of a) so.set(i, (so.get(i) || 0) + p * f); }
+      const ds = KW.porPal.get(w); if (ds) for (const d of ds) if (d.w[0] === w && d.w.every(x => Q.has(x))) sc.set(d.i, (sc.get(d.i) || 0) + d.p);
+    }
+    for (const [i, v] of so) sc.set(i, (sc.get(i) || 0) + Math.min(v, TOPE_SOLA));
+    /* Cobertura: si la frase trae muchas palabras que el banco no conoce (python, diesel...), las claves pesan menos. */
+    const ps = [...Q]; const cov = ps.length ? ps.filter(w => df.has('w' + w)).length / ps.length : 0;
+    for (const [i, v] of sc) out.set(i, KB_MAX * (1 - Math.exp(-v / KB_ESC)) * Math.min(1, cov + 0.2) ** COB_EXP);
+    return out;
+  }
   const docs = []; // { i: índice de intención, f: Map, n: norma }
   const df = new Map();
   intenciones.forEach((it, i) => {
@@ -101,8 +138,9 @@ export function crearBanco(datos) {
     /* Fusión con el clasificador: la confianza de cada intención sube con su probabilidad (si ambos coinciden, la frase se entiende mejor
        que por parecido solo) y el orden final sale de esa suma. sim0 conserva el parecido puro. */
     const pr = clasificar(norm), pmax = Math.max(...pr);
-    return [...mejor].map(([i, sim0]) => ({ i, sim0, p: pr[i], sim: Math.min(1, sim0 + (pr[i] >= P_MIN && sim0 >= SIM_MIN && pr[i] === pmax ? PESO_CLASIF * pr[i] : 0)) })).sort((a, b) => b.sim - a.sim).slice(0, max)
-      .map(({ i, sim0, p, sim }) => ({ id: intenciones[i].id, sim, sim0, p, intencion: intenciones[i] }));
+    const kb = bonusClaves(norm); for (const i of kb.keys()) if (!mejor.has(i)) mejor.set(i, 0);
+    return [...mejor].map(([i, sim0]) => ({ i, sim0, kb: kb.get(i) || 0, p: pr[i], sim: Math.min(1, sim0 + (kb.get(i) || 0) + (pr[i] >= P_MIN && sim0 >= SIM_MIN && pr[i] === pmax ? PESO_CLASIF * pr[i] : 0)) })).sort((a, b) => b.sim - a.sim).slice(0, max)
+      .map(({ i, sim0, kb, p, sim }) => ({ id: intenciones[i].id, sim, sim0, kb, p, intencion: intenciones[i] }));
   }
   /* Clasificador de intención: Naive Bayes multinomial entrenado al cargar con las propias formulaciones del banco (sin datos nuevos,
      sin modelo externo). Usa las mismas señales (palabras y trigramas), prior uniforme y suavizado de Laplace. Da una probabilidad por

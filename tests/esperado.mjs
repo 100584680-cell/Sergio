@@ -4,8 +4,9 @@ import { createBot, setBanco, setEntidades } from '../eliza.js';
 import * as ent from '../eliza-entidades.js';
 import { crearBanco } from '../banco.js';
 import { BANCO } from '../banco-ejemplos.js';
+import { CLAVES } from '../banco-claves.js';
 setEntidades(ent);
-if (!process.env.SIN_BANCO) setBanco(crearBanco(BANCO)); // SIN_BANCO=1 reproduce el pipeline sin el banco de ejemplos
+if (!process.env.SIN_BANCO) setBanco(crearBanco(BANCO, CLAVES, +(process.env.KB ?? 2))); // SIN_BANCO=1 reproduce el pipeline sin el banco de ejemplos
 function seed(s) { let a = 0x9e3779b9 ^ s; Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const IMANOL = /^No menciones a ese horrible ser, mundialmente conocido, que, tan poseído por sus dos correas, destroza los oídos de la pobre muchedumbre que intenta salir de fiesta\. Es lo peor que me podía pasar en la vida\.$/;
 /* [mensajes, debe, no debe, ajuste opcional (bot)] */
