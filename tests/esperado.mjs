@@ -64,6 +64,19 @@ export const CASOS = [
   // Memoria
   [['me llamo Carlos', 'como me llamo'], /Carlos/, null],
   [['soy de Segovia', 'que sabes de mi'], /Segovia/, null],
+  // Contacto directo con Sergio: el bot no pasa recados, da su Instagram (el de la página)
+  [['dile a sergio que es un crack'], /@sergio_magdaleno_08/, /no está confirmado|Lo que sé seguro/],
+  [['dile hola a sergio'], /@sergio_magdaleno_08/, null],
+  [['saluda a sergio de mi parte'], /@sergio_magdaleno_08/, null],
+  [['manda un saludo a sergio'], /@sergio_magdaleno_08/, null],
+  [['quiero hablar con sergio'], /instagram\.com\/sergio_magdaleno_08/, null],
+  [['puedo hablar con sergio'], /@sergio_magdaleno_08/, null],
+  [['como contacto con sergio'], /@sergio_magdaleno_08/, null],
+  [['pasame con sergio'], /@sergio_magdaleno_08/, null],
+  [['escribele a sergio'], /@sergio_magdaleno_08/, null],
+  [['hola', 'dile a sergio que le mando saludos'], /@sergio_magdaleno_08/, null],
+  [['hablame de sergio'], null, /@sergio_magdaleno_08/],
+  [['hablo con sergio'], null, /@sergio_magdaleno_08/],
   // Modo feliz y triste
   [['imanol', 'imanol', 'imanol'], /Tres veces/, null],
   [['dani', 'dani', 'dani'], /Tres Danis/, null, { sad: true }],

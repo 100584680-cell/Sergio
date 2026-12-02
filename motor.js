@@ -20,6 +20,15 @@ export function setBanco(b) { BANCO = b; }
 /* Umbral de confianza: cuanto más fuerte es la mejor regla específica (cov 0..1), más parecido exige el banco. */
 export const BANCO_MIN = 0.5, BANCO_ALTO = 0.8, BANCO_MAX = 0.98, BANCO_REGLA_FUERTE = 0.6;
 
+/* "Dile / saluda / escribe / habla a Sergio": el bot no pasa recados; el visitante puede hablarle
+   directamente. El Instagram es el mismo que muestran las tarjetas de contacto de la página. */
+const CONTACTO_SERGIO = [
+  'Eso díselo tú, que llega el doble de bien: su Instagram es @sergio_magdaleno_08 (https://www.instagram.com/sergio_magdaleno_08/). Yo soy un bot de reglas y los recados no son lo mío.',
+  'Yo no paso recados, pero puedes hablarle tú directamente: @sergio_magdaleno_08 en Instagram (https://www.instagram.com/sergio_magdaleno_08/). Salúdale bien, que se lo merece.',
+  'Para hablar con el Sergio de verdad: Instagram, @sergio_magdaleno_08 (https://www.instagram.com/sergio_magdaleno_08/). Yo solo soy su copia de broma.',
+  'Mejor en primera persona: escríbele a @sergio_magdaleno_08 en Instagram (https://www.instagram.com/sergio_magdaleno_08/) y dile lo que quieras. Seguro que le hace ilusión.'
+];
+
 
 /* Cada regla: { k: tema, re: regex sobre texto sin tildes, a: respuestas, f: seguimientos del tema }.
    $1 / $2 se rellenan con lo capturado (reflejado). */
@@ -315,6 +324,22 @@ export function createBot() {
           if (numero && (calle || addrPrev || /\bsergio\b|\bvive\b/.test(nA))) { addrAsked = true; return finish(pick('addr_n', ['Calle Hirijuelas, número 2.', 'El número 2, en la calle Hirijuelas.', 'Número 2, calle Hirijuelas.'])); }
           if (calle && /\bsergio\b|\bvive\b|\bsu\b|\bexact/.test(nA)) { addrAsked = true; return finish(pick('addr', ['Calle Hirijuelas.', 'Vive en la calle Hirijuelas.', 'La calle es calle Hirijuelas.'])); }
         }
+  };
+  /* Etapa contacto: "dile/saluda/escribe/habla a Sergio" -> el visitante puede hablarle directamente; su Instagram */
+  const etapa_contacto = (c) => {
+    const norm = c.norm.replace(/[¿?¡!.,;:()"']/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!/\bsergio\b/.test(norm)) return;
+    const relleno = '(?:oye|venga|anda|vale|bueno|porfa|por favor|y|hola|buenas|eh)\\s+';
+    const imp = '(?:dile|di|digas|cuentale|comentale|avisale|recuerdale|preguntale|escribe|escribele|manda|mandale|envia|enviale|saluda|saludale|habla|hablale)';
+    const inf = '(?:decir|decirle|contarle|escribir|escribirle|saludar|saludarle|hablar|hablarle|charlar|chatear|contactar|contacto|mandar|enviar)';
+    const entre = '(?:\\s+[a-zñ]{1,15}){0,4}';
+    if (new RegExp(`^(?:${relleno})?${imp}${entre}\\s+a\\s+sergio\\b`).test(norm)
+      || new RegExp(`\\b${inf}${entre}\\s+(?:a|con)\\s+sergio\\b`).test(norm)
+      || /\b(?:pasame|ponme|conectame|juntame)\s+con\s+sergio\b/.test(norm)
+      || /\b(?:quiero|puedo|puedes|podria|podrias|como|dejame|deja|necesito|me gustaria|quisiera|se puede|hay forma)\b.{0,24}\b(?:hablo|hablar|escribo|escribir|contacto|contactar|digo|decir|mando|mandar|saludo|saludar)\b(?:\s+[a-zñ]{1,15}){0,3}\s+(?:a|con)\s+sergio\b/.test(norm)
+      || /\b(?:un\s+)?saludos?\s+(?:a|para)\s+sergio\b/.test(norm)) {
+      return finish(pick('contacto_sergio', CONTACTO_SERGIO));
+    }
   };
   /* Etapa pares: Dos temas en un mensaje */
   const etapa_pares = (c) => {
@@ -804,7 +829,7 @@ export function createBot() {
   };
   const etapa_banco_alto = bancoDe(true), etapa_banco = bancoDe(false);
   /* Pipeline: cada etapa devuelve una respuesta o nada (pasa a la siguiente). El orden es la prioridad. */
-  const ETAPAS = [etapa_entrada, etapa_fijas, etapa_ruido, etapa_aprende, etapa_minijuegos, etapa_saludo, etapa_direccion, etapa_pares, etapa_amigos, etapa_negacion, etapa_referencias, etapa_contexto, etapa_compuesto, etapa_memoriaUsuario, etapa_banco_alto, etapa_entidades, etapa_persona, etapa_seguimiento, etapa_reacciones, etapa_continuacion, etapa_recetas, etapa_banco, etapa_erratasReceta, etapa_comprension, etapa_candidatos, etapa_erratas, etapa_entiendeLibre];
+  const ETAPAS = [etapa_entrada, etapa_fijas, etapa_ruido, etapa_aprende, etapa_minijuegos, etapa_saludo, etapa_direccion, etapa_contacto, etapa_pares, etapa_amigos, etapa_negacion, etapa_referencias, etapa_contexto, etapa_compuesto, etapa_memoriaUsuario, etapa_banco_alto, etapa_entidades, etapa_persona, etapa_seguimiento, etapa_reacciones, etapa_continuacion, etapa_recetas, etapa_banco, etapa_erratasReceta, etapa_comprension, etapa_candidatos, etapa_erratas, etapa_entiendeLibre];
   const bot = {
     imanolStreak: 0,
     daniStreak: 0,

@@ -297,6 +297,10 @@
   "aconséjame algo por favor": "Consejo de bot: haz una cosa pequeña bien hoy, bebe agua y no te tomes todo tan en serio. ¿Quieres que te dé uno más concreto?",
   "quieres salir conmigo": "Como bot, mi gran amor son las reglas. Amigos, todos los que quieras. ¿Y tú, cómo andas de eso?",
   "esto no va, está roto": "Si algo va mal, recarga la página. Funciono en tu navegador, así que a veces ayuda actualizar. Si sigue, prueba con otro navegador.",
+  "dile a sergio que es feo": "Yo no paso recados, pero puedes hablarle tú directamente: @sergio_magdaleno_08 en Instagram (https://www.instagram.com/sergio_magdaleno_08/). Salúdale bien, que se lo merece.",
+  "quiero hablar con sergio": "Eso díselo tú, que llega el doble de bien: su Instagram es @sergio_magdaleno_08 (https://www.instagram.com/sergio_magdaleno_08/). Yo soy un bot de reglas y los recados no son lo mío.",
+  "saluda a sergio": "Para hablar con el Sergio de verdad: Instagram, @sergio_magdaleno_08 (https://www.instagram.com/sergio_magdaleno_08/). Yo solo soy su copia de broma.",
+  "como contacto con sergio": "Para hablar con el Sergio de verdad: Instagram, @sergio_magdaleno_08 (https://www.instagram.com/sergio_magdaleno_08/). Yo solo soy su copia de broma.",
   "": "Mensaje vacío. Me quedo esperando."
  },
  "chains": {
@@ -608,6 +612,12 @@
    "Qué bien. ¿Cuál es tu canción de cabecera?",
    "La música acompaña cualquier plato y cualquier partida. Sin música la cocina se hace larga. ¿Qué estás escuchando últimamente?",
    "Lo que me pides (\"hablame de a ti\") me pilla sin guion. Hazme una pregunta más concreta sobre eso y lo intento. ¿Cuál sería?"
+  ],
+  "49": [
+   "Mejor en primera persona: escríbele a @sergio_magdaleno_08 en Instagram (https://www.instagram.com/sergio_magdaleno_08/) y dile lo que quieras. Seguro que le hace ilusión.",
+   "Todo bien por aquí. ¿Y tú qué tal?",
+   "Eso díselo tú, que llega el doble de bien: su Instagram es @sergio_magdaleno_08 (https://www.instagram.com/sergio_magdaleno_08/). Yo soy un bot de reglas y los recados no son lo mío.",
+   "A ti. Cobro en vermú, ya sabes."
   ]
  }
 }

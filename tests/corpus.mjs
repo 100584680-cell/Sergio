@@ -297,6 +297,10 @@ de qué partido eres
 aconséjame algo por favor
 quieres salir conmigo
 esto no va, está roto
+dile a sergio que es feo
+quiero hablar con sergio
+saluda a sergio
+como contacto con sergio
 `.split('\n');
 
 export const CHAINS = [
@@ -351,4 +355,5 @@ export const CHAINS = [
   ['me gusta messi', 'y ronaldo', 'quien es mejor', 'por que'],
   ['donde vive sergio', 'y que hace', 'y cuantos años tiene', 'y eso'],
   ['me gusta la musica', 'de que tipo', 'y a ti', 'dime otro'],
+  ['dile a sergio que es un crack', 'y tu lo conoces', 'saluda a sergio de mi parte', 'gracias'],
 ];
