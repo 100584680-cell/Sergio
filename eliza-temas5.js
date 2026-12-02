@@ -69,7 +69,7 @@ export const BOLA8 = [
 
 const ASK5 = '(?:como (?:se )?(?:hace|hacen|prepara|preparan|cocina|cocinan|cocino|hago|preparo|haces|hacer|preparar|cocinar|frio|asar|asa)|receta (?:de|para)|hablame de(?: la| el| los| las)?|que sabes de(?: la| el)?|explicame(?: la| el)?|ensename(?: la| el)?|dame la receta de|pasos para (?:hacer|preparar)|me ensenas a (?:hacer|preparar)|como (?:puedo|puedes) (?:hacer|preparar|cocinar))';
 
-const REC5 = [
+export const REC5 = [
   ['patatas bravas|salsa brava|bravas', 'Patatas bravas: corta patatas en dados, confítalas a fuego medio y luego dóralas a fuego fuerte. Para una salsa brava rápida: sofríe ajo y cebolla, añade pimentón dulce y picante, una cucharada de harina, caldo y tritura hasta que espese.'],
   ['ensaladilla rusa|ensaladilla', 'Ensaladilla rusa: cuece patatas y zanahorias con piel, pela y pica en dados pequeños. Añade atún escurrido, huevo duro picado, guisantes y aceitunas. Mezcla con mayonesa cuando esté todo bien frío y deja reposar en nevera.'],
   ['torrijas|torrija', 'Torrijas: infusiona leche con rama de canela, piel de limón y azúcar. Empapa rebanadas gruesas de pan del día anterior, pásalas por huevo batido y fríelas en aceite caliente hasta dorar. Reboza en azúcar y canela.'],
