@@ -29,6 +29,17 @@ const CONTACTO_SERGIO = [
   'Mejor en primera persona: escríbele a @sergio_magdaleno_08 en Instagram (https://www.instagram.com/sergio_magdaleno_08/) y dile lo que quieras. Seguro que le hace ilusión.'
 ];
 
+/* "Instagram de Sergio" -> su Instagram; "TikTok de Sergio" -> no está en la base de datos, y de paso su Instagram. Solo esas dos redes. */
+const INSTAGRAM_SERGIO = [
+  'Su Instagram es @sergio_magdaleno_08 (https://www.instagram.com/sergio_magdaleno_08/). Ahí lo tienes.',
+  'Instagram de Sergio: @sergio_magdaleno_08 (https://www.instagram.com/sergio_magdaleno_08/). Dale un follow, que se lo merece.',
+  'Aquí lo tienes: @sergio_magdaleno_08 en Instagram (https://www.instagram.com/sergio_magdaleno_08/).'
+];
+const TIKTOK_SERGIO = [
+  'El TikTok de Sergio no lo tengo en mi base de datos, y no pienso inventarlo. Pero aquí tienes su Instagram: @sergio_magdaleno_08 (https://www.instagram.com/sergio_magdaleno_08/).',
+  'Su TikTok no figura en mi base de datos. Lo que sí tengo es su Instagram: @sergio_magdaleno_08 (https://www.instagram.com/sergio_magdaleno_08/).',
+  'De TikTok no tengo nada de Sergio en la base de datos. Te dejo su Instagram, que sí lo tengo: @sergio_magdaleno_08 (https://www.instagram.com/sergio_magdaleno_08/).'
+];
 
 /* Cada regla: { k: tema, re: regex sobre texto sin tildes, a: respuestas, f: seguimientos del tema }.
    $1 / $2 se rellenan con lo capturado (reflejado). */
@@ -329,6 +340,10 @@ export function createBot() {
   const etapa_contacto = (c) => {
     const norm = c.norm.replace(/[¿?¡!.,;:()"']/g, ' ').replace(/\s+/g, ' ').trim();
     if (!/\bsergio\b/.test(norm)) return;
+    if (!/\b(?:mi|mis|tu|tus)\s+(?:instagram|insta|tiktok|tik tok)\b/.test(norm)) {
+      if (/\b(?:tiktok|tik tok)\b/.test(norm)) return finish(pick('tiktok_sergio', TIKTOK_SERGIO));
+      if (/\b(?:instagram|insta)\b/.test(norm)) return finish(pick('instagram_sergio', INSTAGRAM_SERGIO));
+    }
     const relleno = '(?:oye|venga|anda|vale|bueno|porfa|por favor|y|hola|buenas|eh)\\s+';
     const imp = '(?:dile|di|digas|cuentale|comentale|avisale|recuerdale|preguntale|escribe|escribele|manda|mandale|envia|enviale|saluda|saludale|habla|hablale)';
     const inf = '(?:decir|decirle|contarle|escribir|escribirle|saludar|saludarle|hablar|hablarle|charlar|chatear|contactar|contacto|mandar|enviar)';

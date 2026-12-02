@@ -298,6 +298,8 @@ aconséjame algo por favor
 quieres salir conmigo
 esto no va, está roto
 dile a sergio que es feo
+instagram de sergio
+tiktok de sergio
 quiero hablar con sergio
 saluda a sergio
 como contacto con sergio

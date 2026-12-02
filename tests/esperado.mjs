@@ -76,6 +76,13 @@ export const CASOS = [
   [['escribele a sergio'], /@sergio_magdaleno_08/, null],
   [['hola', 'dile a sergio que le mando saludos'], /@sergio_magdaleno_08/, null],
   [['hablame de sergio'], null, /@sergio_magdaleno_08/],
+  [['instagram de sergio'], /@sergio_magdaleno_08/, /TikTok/],
+  [['cual es el instagram de sergio'], /instagram\.com\/sergio_magdaleno_08/, null],
+  [['sergio tiene instagram'], /@sergio_magdaleno_08/, null],
+  [['tiktok de sergio'], /base de datos.*@sergio_magdaleno_08/, null],
+  [['tiene tiktok sergio'], /base de datos.*@sergio_magdaleno_08/, null],
+  [['snapchat de sergio'], null, /@sergio_magdaleno_08/],
+  [['mi instagram es genial'], null, /@sergio_magdaleno_08/],
   [['hablo con sergio'], null, /@sergio_magdaleno_08/],
   // Ritmo de la conversación: sí/no ligados a la última pregunta, quejas sobre la respuesta anterior, seguimientos
   [['como te llamas', 'si'], /chiste/, /coincidimos|Genial/],
