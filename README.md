@@ -72,6 +72,8 @@ Para añadir un tema o regla al bot basta con editar los datos (`eliza-temas6.js
 
 **Clasificador de intención.** Dentro de `banco.js`, un Naive Bayes multinomial se entrena al cargar con las propias formulaciones del banco (mismas señales: palabras y trigramas; sin datos nuevos, sin red, ~1 ms). Da una probabilidad por intención y se fusiona con el parecido: si el clasificador y el vecino más parecido coinciden, la confianza sube (`PESO_CLASIF`); el orden final sale de esa suma. Se atenúa cuando la frase tiene poco contenido conocido (`MIN_PAL`, cobertura de palabras), no actúa en frases de 3 palabras o menos ni en seguimientos (`y…`, `pero…`) ni en la etapa temprana `banco_alto`, y las reglas fuertes siguen ganando. Medir con `node tests/banco.mjs [--validacion|--ciega]`.
 
+**Memoria de corto plazo.** `motor.js` guarda en memoria del navegador (solo esa pestaña, nada va a ningún servidor) los últimos 3 mensajes del usuario y las respuestas del bot (`hist`). La etapa `contexto` va después de las reglas fijas, el modo triste, los minijuegos y las referencias, y solo actúa con frases cortas de seguimiento: "vuelve a lo primero", "cuál prefieres / cuál de los dos" entre dos cosas de las que se acaba de hablar (sin inventar gustos de Sergio), "y tú / y a ti" tras un gusto del usuario, "otro / otra" (repite la pregunta anterior para otra variante), "y qué hace" sobre Sergio mientras se hablaba de Sergio. Más allá de 3 mensajes el bot no recuerda el hilo (el nombre y los gustos del usuario van aparte). Casos en `tests/esperado.mjs` y cadenas en `tests/corpus.mjs`.
+
 Los enlaces, textos y pies de foto se editan en el bloque `CONFIG` de `index.html`.
 
 ## Ejecutar en local

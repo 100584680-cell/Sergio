@@ -346,4 +346,9 @@ export const CHAINS = [
   ['hola', 'hola me llamo Marta y quiero saber de sergio', 'como me llamo'],
   ['te gusta cocinar? y el vermu?', 'cuentame algo de sergio, pero no me digas donde vive'],
   ['como se hace la tortilla', 'y la paella', 'y las lentejas', 'y el gazpacho'],
+  ['me gusta el baloncesto', 'y de futbol', 'cual prefieres', 'y tu', 'por que'],
+  ['hablame de la cocina', 'y de videojuegos', 'vuelve a lo primero', 'otro'],
+  ['me gusta messi', 'y ronaldo', 'quien es mejor', 'por que'],
+  ['donde vive sergio', 'y que hace', 'y cuantos años tiene', 'y eso'],
+  ['me gusta la musica', 'de que tipo', 'y a ti', 'dime otro'],
 ];

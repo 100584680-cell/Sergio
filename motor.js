@@ -106,6 +106,7 @@ const FALLBACK_SET = new Set([...FALLBACK, ...FALLBACK_Q, ...FALLBACK_S]);
 
 export function createBot() {
   let negRun = 0, negIdx = 0, last = '', topic = '', turn = 0, lastKey = '', lastAnswer = '', pend = 'default';
+  const hist = []; // memoria de corto plazo: últimos 3 turnos {u: mensaje normalizado, a: respuesta}
   let entPend = null, entLast = '', entUser = '';
   let guess = null, trivia = null, uctx = null, uprev = null, addrAsked = false, addrPrev = false, friendsCtx = false;
   const rps = { u: 0, b: 0 }, triviaScore = { ok: 0, total: 0 };
@@ -685,6 +686,59 @@ export function createBot() {
       if (mem.tema) return reentrar('hablame de ' + mem.tema);
     }
   };
+  /* Etapa contexto: memoria de corto plazo (los últimos 3 mensajes del usuario y las respuestas del bot, solo en esta pestaña).
+     Resuelve seguimientos sin tema propio: "vuelve a lo primero", "cuál prefieres" entre dos cosas de las que se habló,
+     "y tú" tras un gusto del usuario, "otro/otra", "por qué" tras una respuesta suelta y "y qué hace" sobre Sergio.
+     Va después de las reglas fijas, el modo triste, los minijuegos y las referencias, y solo actúa con frases cortas de seguimiento. */
+  const SENSIBLE = /\b(imanol|dani|suicid|matar|morir)\b|\b(me quiero|quiero morirme)\b/;
+  const util = (h) => h && !SENSIBLE.test(h.u) && h.u.split(' ').length >= 3;
+  let ctxHit = false;
+  const etapa_contexto = (c) => { const r = etapa_contexto0(c); if (r != null) ctxHit = true; return r; };
+  const etapa_contexto0 = (c) => {
+    if (!c.top || redo || seenY || bot.sad || !hist.length) return;
+    ctxHit = false;
+    const norm = c.norm.replace(/[¿?¡!.,]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!norm || norm.split(' ').length > 6) return;
+    const prev = hist[hist.length - 1];
+    // 1. Volver a un tema anterior de esta charla
+    let m;
+    if ((m = norm.match(/^(?:y )?(?:vuelve|volvamos|volvemos|retomemos|retoma|sigamos|seguimos) (?:a|con) (lo primero|lo primero de todo|lo primero que (?:dije|te dije|hablamos)|lo de antes|lo anterior|el principio|lo de al principio|el tema anterior|el tema de antes|eso de antes)$/))) {
+      const alPrincipio = /primero|principio/.test(m[1]);
+      const cand = alPrincipio ? hist.find(util) : [...hist].reverse().find((h, i) => util(h) && (i > 0 || hist.length === 1));
+      if (cand && cand !== prev || (cand && hist.length === 1)) return finish('Vuelvo a lo de antes. ' + reentrar(cand.u));
+      return finish('De esta charla solo recuerdo los últimos tres mensajes, y no veo ahí un tema anterior al que volver. Dime cuál y seguimos.');
+    }
+    // 2. Elegir entre dos cosas de las que se acaba de hablar
+    if (/^(?:y )?(?:cual (?:de los dos|de las dos|de ellos|de ellas|prefieres|es mejor|te gusta mas|eliges|elegirias|escoges|te quedas)|con cual te quedas|quien es mejor|cual es mejor|cual te gusta mas|te quedas con alguno)$/.test(norm) && hist.length >= 2) {
+      const a = hist[hist.length - 2], b = prev;
+      const ka = keywords(a.u)[0], kb = keywords(b.u)[0];
+      if (ka && kb && ka !== kb) {
+        return finish(pick('ctx_elegir', [
+          `Entre ${ka} y ${kb} no me quiero inventar gustos que Sergio no ha dicho. Dime tú primero cuál te gusta más y lo comentamos.`,
+          `${ka[0].toUpperCase() + ka.slice(1)} o ${kb}, eh. Yo no voy a decidir por Sergio algo que no sé. ¿Tú con cuál te quedas?`
+        ]));
+      }
+    }
+    // 3. "y tú / y a ti" después de que el usuario dijera un gusto
+    if (/^(?:y )?(?:tu|a ti|y a ti|tu que|a ti que|y tu que|y a ti que)(?: tambien)?$/.test(norm)) {
+      const liked = [...hist].reverse().map(h => h.u.match(/\bme (?:gusta|gustan|encanta|encantan|flipa|mola|molan) (?:mucho |bastante )?((?:el|la|los|las) [a-zñ ]{3,28}|[a-zñ ]{3,28})$/)).find(Boolean);
+      if (liked) return finish(reentrar('a ti te gusta ' + liked[1] + ' que opinas'));
+    }
+    // 4. "otro / otra / otra vez": repite la pregunta anterior para sacar otra respuesta
+    if (/^(?:dame |dime |pon |venga )?(?:otro|otra|otros|otras|otra mas|otro mas|otra vez|de nuevo|otra respuesta|otra distinta|otro distinto)$/.test(norm) && util(prev)) {
+      const r = reentrar(prev.u);
+      return finish(r);
+    }
+    // 5. "por qué" tras una respuesta de elección entre dos cosas: explica que no se inventa el gusto de Sergio
+    if (!lastKey && !uprev && /^(?:y )?(?:por que|porque|y eso|eso|como asi|en que sentido|a que te refieres|por que dices eso|y eso por que)$/.test(norm) && prev.a) {
+      if (prev.c) return finish('Porque no sé cuál prefiere Sergio y no me lo quiero inventar. Dime cuál te gusta a ti y seguimos desde ahí.');
+      return;
+    }
+    // 6. Preguntas con "y ..." sobre Sergio cuando se estaba hablando de Sergio
+    if ((m = norm.match(/^y ((?:que|donde|cuando|cuanto|cuantos|cuantas|como|quien|con quien|de que|a que) [a-zñ ]{2,24})$/)) && !/\bsergio\b/.test(norm) && /\bsergio\b/.test(prev.u + ' ' + (prev.a || '')) && !/\b(yo|me|mi|tu|te)\b/.test(m[1])) {
+      return finish(reentrar(m[1] + ' sergio'));
+    }
+  };
   /* Etapa compuesto: varias frases ("hola, cuéntame de Sergio pero no me digas...", "me gusta X pero no Y").
      Solo actúa si al menos dos trozos casan con una regla fuerte; responde a esos trozos y une las respuestas. */
   const etapa_compuesto = (c) => {
@@ -750,7 +804,7 @@ export function createBot() {
   };
   const etapa_banco_alto = bancoDe(true), etapa_banco = bancoDe(false);
   /* Pipeline: cada etapa devuelve una respuesta o nada (pasa a la siguiente). El orden es la prioridad. */
-  const ETAPAS = [etapa_entrada, etapa_fijas, etapa_ruido, etapa_aprende, etapa_minijuegos, etapa_saludo, etapa_direccion, etapa_pares, etapa_amigos, etapa_negacion, etapa_referencias, etapa_compuesto, etapa_memoriaUsuario, etapa_banco_alto, etapa_entidades, etapa_persona, etapa_seguimiento, etapa_reacciones, etapa_continuacion, etapa_recetas, etapa_banco, etapa_erratasReceta, etapa_comprension, etapa_candidatos, etapa_erratas, etapa_entiendeLibre];
+  const ETAPAS = [etapa_entrada, etapa_fijas, etapa_ruido, etapa_aprende, etapa_minijuegos, etapa_saludo, etapa_direccion, etapa_pares, etapa_amigos, etapa_negacion, etapa_referencias, etapa_contexto, etapa_compuesto, etapa_memoriaUsuario, etapa_banco_alto, etapa_entidades, etapa_persona, etapa_seguimiento, etapa_reacciones, etapa_continuacion, etapa_recetas, etapa_banco, etapa_erratasReceta, etapa_comprension, etapa_candidatos, etapa_erratas, etapa_entiendeLibre];
   const bot = {
     imanolStreak: 0,
     daniStreak: 0,
@@ -772,6 +826,7 @@ export function createBot() {
       let r = null;
       for (const etapa of ETAPAS) { r = etapa(c); if (r != null) break; }
       if (r == null) r = finish(pick('fallback', FALLBACK));
+      if (top) { hist.push({ u: norm.replace(/[¿?¡!.,]/g, ' ').replace(/\s+/g, ' ').trim(), a: r, c: ctxHit }); if (hist.length > 3) hist.shift(); }
       if (top && !referencia(norm)) { const k = keywords(text)[0]; if (k) mem.tema = k; }
       return r;
     }

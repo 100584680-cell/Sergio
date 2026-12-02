@@ -309,7 +309,7 @@
   ],
   "1": [
    "El árbitro siempre tiene la culpa. Es la ley no escrita del fútbol. ¿Y tú de qué equipo eres?",
-   "Yo, como bot, no tengo equipo. El Sergio de verdad es del Madrid. ¿Vas al campo o lo ves desde el sofá?",
+   "El fútbol me encanta y en eso soy del Real Madrid. Hala Madrid. ¿Y tienes algún deportista favorito?",
    "¡Mi equipo! Soy del Real Madrid y lo digo con orgullo. Hala Madrid. ¿Juegas con ese equipo en el FC?",
    "Porque así me han programado. No hay más misterio. ¿Qué más quieres saber de este bot?",
    "No tengo una razón de peso. Soy un bot de reglas, a veces improviso. ¿Quieres probar algo concreto?"
@@ -323,9 +323,9 @@
   ],
   "3": [
    "Sergio tiene 18 años, es de Cuéllar y es exjugador de baloncesto. Y está a favor de que las compresas sean gratis. Pregúntame algo concreto, que de ahí no paso.",
-   "Vale, \"hablame de donde vive\". Dame un hilo del que tirar, una pregunta suelta, y me engancho. ¿Qué te gustaría saber?",
+   "De Cuéllar (Segovia), tierra de pinares y buen asado. ¿Tú de dónde eres?",
    "Lo que me pides (\"hablame de el numero\") me pilla sin guion. Hazme una pregunta más concreta sobre eso y lo intento. ¿Cuál sería?",
-   "Me has dejado pensando con lo de \"numero\". ¿Qué es lo que más te interesa de eso?"
+   "\"numero\"... no sé si es bueno o malo. Dime, ¿qué tiene que ver contigo?"
   ],
   "4": [
    "Sergio es de Cuéllar, en Segovia. Cuellarano de toda la vida. ¿Tú de dónde eres?",
@@ -488,7 +488,7 @@
    "Madridista, como yo. Aquí hay buen rollo. Hala Madrid. ¿Y cuál es tu jugador favorito?",
    "Culé, ya veo. Yo soy del Madrid, así que el Clásico lo vivimos de lados opuestos. ¿Y de selección, con quién vas?",
    "El otro equipo de Madrid, el del Cholo y el Metropolitano. Mucho respeto, aunque yo soy del Real Madrid. ¿Juegas con ese equipo en el FC?",
-   "Esa se me escapa. Soy un bot de reglas, así que lo mío son temas concretos: comida, juegos, deporte, música, planes."
+   "Entre barca y atleti no me quiero inventar gustos que Sergio no ha dicho. Dime tú primero cuál te gusta más y lo comentamos."
   ],
   "30": [
    "Entonces te gusta cocinar pero no se hacer nada. Me lo apunto en el cuaderno que no tengo. ¿Y qué piensas hacer?",
@@ -503,8 +503,8 @@
   ],
   "32": [
    "Sergio es de Cuéllar, en Segovia. Cuellarano de toda la vida. ¿Tú de dónde eres?",
-   "Cocina y Gastronomía. Lo mejor son los días en que toca probar lo cocinado. ¿Y tú qué estudias?",
-   "De trabajo no hay nada confirmado, así que me quedo en estudiante. ¿Y tú?",
+   "Cocina y Gastronomía. Lo suyo es práctico. ¿Qué asignatura se te da peor?",
+   "Por ahora, estudiar Cocina y Gastronomía es lo mío. ¿Tú trabajas, estudias o las dos?",
    "Del fútbol sé lo justo para parar un penalti en un minijuego."
   ],
   "33": [
@@ -577,6 +577,37 @@
    "La paella valenciana original lleva pollo, conejo, garrofón y judía verde, y chorizo no. Se lo digo a los que lo echan. ¿Y para beber, qué te pides con eso?",
    "Lentejas, plato de cuchara de toda la vida. Con su chorizo y su patata, mejor al día siguiente. ¿Y cuál es tu plato favorito en general?",
    "Gazpacho: sopa fría andaluza de tomate, pepino y pimiento, perfecta en verano. ¿Eso lo sabes cocinar tú o lo pides?"
+  ],
+  "44": [
+   "Jugaba al baloncesto, sí. Ahora cocino, que es lo mismo pero con menos gente gritando. ¿Tienes equipo favorito?",
+   "El fútbol me encanta y en eso soy del Real Madrid. Hala Madrid. ¿Y de equipos, a quién sigues?",
+   "Entre baloncesto y futbol no me quiero inventar gustos que Sergio no ha dicho. Dime tú primero cuál te gusta más y lo comentamos.",
+   "Baloncesto, que algo de altura tengo, 1,85 más o menos. ¿Y tú, qué deporte haces?",
+   "Porque no sé cuál prefiere Sergio y no me lo quiero inventar. Dime cuál te gusta a ti y seguimos desde ahí."
+  ],
+  "45": [
+   "¿Cocina? Qué buen tema. ¿Eres de platos de cuchara o de cosas rápidas?",
+   "Los videojuegos me van mucho. Ahí me tienes siempre. ¿Y qué plan tienes para hoy?",
+   "Vuelvo a lo de antes. Cocinar es lo mío: estudio Cocina y Gastronomía. ¿Y algún otro hobby?",
+   "Lo de \"primero\" no es mi especialidad, pero cuéntame más. ¿Qué te ha hecho pensar en eso?"
+  ],
+  "46": [
+   "Ocho Balones de Oro y campeón del mundo con Argentina en 2022, tras pasar por Barça, PSG e Inter Miami. El currículum es difícil de discutir. ¿Y de equipo, con quién vas tú?",
+   "¿Cristiano o el brasileño? Los dos pasaron por el Real Madrid: Cristiano con cinco Balones de Oro y Ronaldo Nazário, el Fenómeno, campeón del mundo en 2002.",
+   "Messi o ronaldo, eh. Yo no voy a decidir por Sergio algo que no sé. ¿Tú con cuál te quedas?",
+   "Porque no sé cuál prefiere Sergio y no me lo quiero inventar. Dime cuál te gusta a ti y seguimos desde ahí."
+  ],
+  "47": [
+   "Sergio es de Cuéllar, en Segovia. Cuellarano de toda la vida. ¿Tú de dónde eres?",
+   "Eso de Sergio no lo tengo confirmado y no voy a inventarlo. Lo seguro: 18 años, de Cuéllar, estudia Cocina y Gastronomía, y le van el vermú, los videojuegos y el baloncesto. ¿Algo de eso?",
+   "18 años. Joven para el vermú, pero no digo nada.",
+   "Tengo 18 y sigo estudiando. Algo es algo. ¿Has estado alguna vez por Cuéllar?"
+  ],
+  "48": [
+   "Sin música, cocinar se hace largo. Géneros no te diré porque no lo tengo confirmado. ¿Qué escuchas tú?",
+   "Qué bien. ¿Cuál es tu canción de cabecera?",
+   "La música acompaña cualquier plato y cualquier partida. Sin música la cocina se hace larga. ¿Qué estás escuchando últimamente?",
+   "Lo que me pides (\"hablame de a ti\") me pilla sin guion. Hazme una pregunta más concreta sobre eso y lo intento. ¿Cuál sería?"
   ]
  }
 }

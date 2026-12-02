@@ -23,6 +23,15 @@ export const CASOS = [
   [['en que numero vive'], /(Número 2|el 2|número 2)/, null],
   [['quienes son los amigos de sergio'], /Yeray/, null],
   [['que opinas de yeray'], /Yeray/, null],
+  // Memoria de corto plazo (3 mensajes)
+  [['me gusta el baloncesto', 'y de futbol', 'cual prefieres'], /baloncesto y futbol|baloncesto o futbol|Baloncesto o futbol/i, /inventar gustos que Sergio no ha dicho.*inventar gustos/],
+  [['hablame de la cocina', 'y de videojuegos', 'vuelve a lo primero'], /Vuelvo a lo de antes/, null],
+  [['me gusta la musica', 'de que tipo', 'y a ti'], /m[uú]sica|cancion|canción|playlist|escuch/i, /sin guion|me pilla/],
+  [['me gusta el madrid', 'y el barça', 'cual de los dos', 'por que'], /no s[eé] cu[aá]l prefiere Sergio/, null],
+  [['donde vive sergio', 'y cuantos años tiene'], /18/, null],
+  [['imanol', 'hola', 'vuelve a lo primero'], null, /Vuelvo a lo de antes|horrible ser/],
+  [['hola', 'vuelve a lo primero'], /(no veo|Vuelvo)/, /Imanol/],
+  [['me quiero morir', 'otro'], null, /Vuelvo a lo de antes/],
   // Sergio: solo hechos confirmados
   [['que dia nacio sergio'], /no (está|lo tengo|tengo)|no me lo invento|no pienso inventar/i, null],
   [['sergio fuma'], /no (está|lo tengo|tengo)|no me lo invento|no pienso inventar/i, null],
