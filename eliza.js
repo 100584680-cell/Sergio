@@ -9,6 +9,7 @@ import { EXTRA4, PRIOR4, POSACK, EMPACK, REACT_POS, REACT_EMP, REACT_NEU } from 
 import { EXTRA5, RECIPES5, HOOKS5, SELF5, FOLLOW5, TRIVIAL_Q, CENAS, BOLA8 } from './eliza-temas5.js';
 import { analyze, respond, followUp, keywordReply, statementReply } from './eliza-comprende.js';
 import { personaReply, AMIGOS_YO } from './eliza-persona.js';
+import { pairReply } from './eliza-doble.js';
 const ALLX = [...EXTRA4, ...RECIPES5, ...EXTRA2, ...EXTRA3, ...EXTRA, ...EXTRA5];
 
 const strip = (s) => s.replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u').replace(/ç/g, 'c');
@@ -28,6 +29,7 @@ function reflect(t) {
     if (/^mí$/i.test(w)) return 'ti';
     const k = strip(w.toLowerCase());
     if (/(ar|er|ir)me$/.test(k)) return w.replace(/me$/i, 'te');
+    if (k === 'te' && w.toLowerCase() !== 'te') return w; // "té" no es el pronombre "te"
     return Object.prototype.hasOwnProperty.call(SWAP, k) ? SWAP[k] : w;
   }).join(' ');
 }
@@ -960,6 +962,12 @@ export function createBot() {
         const numero = (addrPrev && /^\W*(?:y )?(?:el |en que |que |cual es el |cual es su )?(?:numero|portal|n[uú]mero)\b.{0,25}$/.test(nA)) || /\b(?:en que numero|que numero|numero de (?:la )?(?:calle|casa|portal)|numero de su (?:casa|calle)|numero exacto)\b.*\b(sergio|vive|calle|casa|direccion)\b|\b(sergio|vive|calle|direccion)\b.*\b(?:en que numero|que numero|numero exacto|numero de (?:la )?(?:calle|casa|portal))\b/.test(nA);
         if (numero && (calle || addrPrev || /\bsergio\b|\bvive\b/.test(nA))) { addrAsked = true; return finish(pick('addr_n', ['Calle Hirijuelas, número 2.', 'El número 2, en la calle Hirijuelas.', 'Número 2, calle Hirijuelas.'])); }
         if (calle && /\bsergio\b|\bvive\b|\bsu\b|\bexact/.test(nA)) { addrAsked = true; return finish(pick('addr', ['Calle Hirijuelas.', 'Vive en la calle Hirijuelas.', 'La calle es calle Hirijuelas.'])); }
+      }
+      // Dos temas distintos en un mismo mensaje que pide claramente ambos (preferencia, comparación, gustos o listado).
+      // Va antes de las reglas de un solo tema para no responder solo a la mitad; lo que no es de dos temas sigue su curso.
+      {
+        const pr2 = pairReply(norm, pick);
+        if (pr2) { pend = 'default'; lastKey = ''; return finish(pr2); }
       }
       // Grupo de amigos de Sergio (humor, pedido por Daniel): lista solo de nombres; opinión de uno concreto bajo petición
       {

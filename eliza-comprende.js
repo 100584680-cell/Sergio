@@ -55,6 +55,7 @@ function reflectUser(t) {
     if (k === 'mi' && (i === toks.length - 1 || /[?!.,;]$/.test(w) || /^(y|o|e|u)$/i.test(toks[i + 1] || ''))) return pre + 'ti' + post;
     if (/^(?:[a-zñ]{3,})(ar|er|ir)me$/.test(k)) return pre + core.replace(/me$/i, 'te') + post;
     if (/^(?:[a-zñ]{3,})(ar|er|ir)te$/.test(k)) return pre + core.replace(/te$/i, 'me') + post;
+    if (k === 'te' && core.toLowerCase() !== 'te') return w;
     if (Object.prototype.hasOwnProperty.call(SWAP_MAP, k)) return pre + SWAP_MAP[k] + post;
     if (k.length >= 5 && !PRET_EXC.has(k)) {
       if (/gue$/.test(k)) return pre + core.slice(0, -2) + 'aste' + post;
@@ -74,7 +75,7 @@ function reflectBot(t) {
     const k = strip(core.toLowerCase());
     if (/^mí$/i.test(core)) return pre + 'ti' + post;
     if (k === 'mi' && (i === toks.length - 1 || /[?!.,;]$/.test(w) || /^(y|o|e|u)$/i.test(toks[i + 1] || ''))) return pre + 'ti' + post;
-    if (k === 'te') return pre + 'me' + post;
+    if (k === 'te') return core.toLowerCase() === 'te' ? pre + 'me' + post : w; // "té" no es el pronombre "te"
     if (k === 'ti') return pre + 'mí' + post;
     if (k === 'contigo') return pre + 'conmigo' + post;
     if (k === 'tus') return pre + 'mis' + post;

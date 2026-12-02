@@ -49,6 +49,9 @@
 ├── juegos-extra.js     lógica de tres en raya, ajedrez y UI del chat
 ├── eliza.js            motor conversacional de Sergio-bot
 ├── eliza-temas*.js     reglas, respuestas y seguimientos temáticos del bot
+├── eliza-comprende.js  capa de comprensión (tipos de frase, reflejo y plantillas)
+├── eliza-persona.js    respuestas en personaje con datos confirmados de Sergio
+├── eliza-doble.js      detecta dos temas en un mensaje y responde por ambos
 ├── fotos/              fotos en WebP (-400, -800, -1600)
 ├── piezas/             piezas de ajedrez en SVG
 ├── stockfish/          motor de ajedrez (Web Worker)
