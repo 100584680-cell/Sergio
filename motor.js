@@ -421,7 +421,7 @@ export function createBot() {
   const etapa_memoriaUsuario = (c) => {
     const { text, top, mentionsImanol } = c; let norm = c.norm;
         // Preguntas sobre lo que el bot recuerda del usuario en esta conversación
-        if (/\b(como me llamo|cual es mi nombre|te acuerdas de mi nombre|sabes como me llamo|recuerdas mi nombre)\b/.test(norm)) {
+        if (/\b(como me llamo|como me llamaba|como me dijiste que me llamo|como te dije que me llamo|cual es mi nombre|cual era mi nombre|dime mi nombre|te acuerdas de mi nombre|sabes como me llamo|recuerdas mi nombre|recuerdas como me llamo|sabes quien soy|quien soy yo)\b/.test(norm)) {
           return finish(user.name
             ? `Te llamas ${user.name}. Mira que sí tengo memoria mientras no cierres la ventana.`
             : 'Todavía no me has dicho cómo te llamas. Dime "me llamo..." y me lo apunto.');
@@ -764,6 +764,101 @@ export function createBot() {
       return finish(reentrar(m[1] + ' sergio'));
     }
   };
+  /* Etapa dialogo: sigue el hilo de la conversación. Recuerda la última pregunta que hizo el bot (en esta pestaña) y
+     responde a "sí / no / vale" según lo que se preguntó (oferta, elegir entre dos cosas o pregunta abierta); reconoce quejas o
+     confusión sobre su última respuesta ("no entiendo", "cómo vas a coincidir", "por qué dices eso") y aclara en vez de tratarlas como tema
+     nuevo; "qué más" tras un tema y "y qué hago" tras "estoy cansado". Solo actúa con frases cortas y nunca sobre temas sensibles. */
+  const AFIRMA = /^(?:pues |bueno |hombre )?(?:si|sii+|sip|claro|vale|vale vale|ok|okey|okay|venga|dale|por supuesto|obvio|va|perfecto|de acuerdo|si claro|si quiero|si por favor|me apetece|vamos|adelante|claro que si|porfa|a ver)$/;
+  const NIEGA = /^(?:pues |bueno |hombre )?(?:no|nop|nope|no gracias|paso|ahora no|no quiero|que va|mejor no|no me apetece|nah|ni de broma|para nada)$/;
+  const OFERTA = /\b(?:quieres (?:probar|jugar|que te|oir|escuchar|saber|ver|hacer|algo|un |una |otro|otra|que)|te apetece|te cuento|probamos|jugamos|te animas|te hago|te propongo|prefieres que|probar algo|otra cosa|quieras preguntarme|quieres que profundice|seguimos|cambiamos de tema)\b/;
+  const MENU = ['Vamos allá. Puedo contarte un chiste, jugar a piedra, papel o tijera, lanzarte un trivial, probar un número secreto o darte una receta. También puedes preguntarme por Sergio. ¿Qué eliges?', 'Hecho. Tú eliges: un chiste, piedra papel o tijera, un trivial, adivinar un número, una receta o hablar de Sergio. ¿Cuál te apetece?'];
+  const SIN_OFERTA = ['Sin problema. Dime tú de qué quieres hablar y lo seguimos.', 'Vale, no insisto. Cuando quieras, dime un tema: Sergio, cocina, vermú, videojuegos o lo que te apetezca.'];
+  const trozo = (t, n) => { t = (t || '').replace(/\s+/g, ' ').trim(); const f = (t.match(/^[^.!?¿]+[.!?]?/) || [t])[0].trim(); return f.length > n ? f.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : f; };
+  let dlgHit = false;
+  const dlg = (r) => finish(r), dlgM = (r) => { dlgHit = true; return finish(r); };
+  const etapa_dialogo = (c) => {
+    dlgHit = false;
+    if (!c.top || redo || seenY || bot.sad || !hist.length || guess || trivia) return;
+    const norm = c.norm.replace(/[¿?¡!.,;:]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!norm) return;
+    const nw = norm.split(' ').length;
+    const prev = hist[hist.length - 1];
+    if (SENSIBLE.test(prev.u) || SENSIBLE.test(norm) || /\b(024|112|imanol)\b/.test(prev.a || '') || (prev.a || '') === IMANOL) return;
+    const qm = (prev.a || '').match(/(¿[^?¿]*\?)\s*$/);
+    const Q = qm ? qm[1] : '';
+    const Qn = strip(Q.toLowerCase());
+    const afirma = AFIRMA.test(norm), niega = NIEGA.test(norm);
+    // 1. "sí / no" enlazados a la última pregunta del bot
+    const WH = /^¿(?:y )?(?:que|cual|cuales|como|donde|cuando|quien|quienes|cuanto|cuantos|cuantas|con que|con quien|de que|a que|por que|para que)\b/.test(Qn);
+    if ((afirma || niega) && Q) {
+      if ((!WH || /quieres saber/.test(Qn)) && OFERTA.test(Qn)) return dlgM(afirma ? pick('dlg_menu', MENU) : pick('dlg_sinoferta', SIN_OFERTA));
+      if (/ o /.test(Qn) && !/^¿(?:quieres|te apetece|has|eres|tienes|vas|puedes|sabes)\b/.test(Qn)) {
+        return dlgM(pick('dlg_elegir', [
+          `Esa era de elegir, no de sí o no. ${Q.replace(/^¿(?:y )?/, '¿').replace(/^¿(.)/, (_, a) => '¿' + a.toUpperCase())} Dime cuál.`,
+          `Me quedé con ganas de saber cuál de las dos. ${Q}`
+        ]));
+      }
+      if (WH && niega && /^(?:pues )?no$/.test(norm)) return dlgM(pick('dlg_noabierta', ['Vale, entendido. Si prefieres no contarlo, cambiamos: dime tú de qué quieres hablar.', 'Sin problema, no hace falta contarlo. Dime tú de qué te apetece hablar.']));
+      if (WH && afirma && /^(?:si|sii+|sip)$/.test(norm)) {
+        return dlgM(pick('dlg_abierta', [
+          `Esa pregunta pedía que me contaras algo, no un sí o un no. ${Q} Cuéntame, que te sigo.`,
+          `Con un "${norm}" me quedo a medias, que mi pregunta era de las de contar. ${Q}`
+        ]));
+      }
+    }
+    if (afirma && prev.d && !Q) return dlgM(pick('dlg_vale', ['Vale. Dime tú de qué quieres hablar y seguimos.', 'Perfecto. Cuando quieras, dime un tema o pregúntame algo.']));
+    if (afirma && prev.d && Q && !/^(?:si|sii+|sip)$/.test(norm)) return dlgM(`Vale. Cuando quieras, dime lo que necesites. ${Q}`);
+    // 2. Quejas o confusión sobre la última respuesta del bot
+    if (nw <= 9 && prev.a && !prev.c) {
+      const contradice = /^(?:pero |no pero |ya pero )?(?:como (?:vas|voy|va|puedes|puede) a|como que|que (?:dices|dice|me dices)|eso no (?:tiene|tenia) (?:sentido|nada que ver)|no tiene (?:sentido|nada que ver)|no (?:me )?(?:has|ha) (?:entendido|contestado|respondido)|no (?:te|se) (?:enteras|entera|has enterado)|no era eso|no te (?:he )?pregunt(?:ado|e) eso|eso no (?:es lo que|era lo que) (?:te )?(?:he )?(?:pregunt|dich)|eso no (?:me )?(?:cuadra|encaja|va)|de que hablas|que dices)\b/.test(norm);
+      const confuso = /^(?:pero |es que )?(?:no (?:te |lo |lo que dices |eso |nada )?(?:entiendo|entendi|he entendido|comprendo|capto|pillo)(?: nada| eso| lo que dices| lo que (?:has )?dicho)?|que (?:has dicho|quieres decir|significa(?: eso)?|es eso|es)|eso que es|eso (?:que )?(?:significa|quiere decir)|a que te refieres|que (?:quieres|querias) decir|como asi|como|eh|que|que\?|perdona|no te sigo|no me suena|no se (?:que es|a que te refieres)|por que (?:dices|has dicho) eso|por que (?:me )?(?:dices|has dicho) eso|y eso (?:que es|por que)|por que|porque|en que sentido)$/.test(norm);
+      if (contradice || confuso) {
+        if (confuso && !contradice && /^(?:por que|porque)$/.test(norm) && !prev.c) return;
+        if (/^(?:que|eh|como)$/.test(norm) && nw === 1 && !/\?/.test(c.text) && prev.u.split(' ').length > 8) return;
+        const dije = trozo(prev.a, 110).replace(/[.…]+$/, ''), tu = prev.u.length > 70 ? prev.u.slice(0, 69).replace(/\s+\S*$/, '') + '…' : prev.u;
+        const de = prev.u.split(' ').length >= 3 ? ` a lo de "${tu}"` : '';
+        let opts;
+        if (prev.d) opts = [Q ? `Perdona, lo digo más claro. ${Q}` : 'Perdona, lo digo más claro: dime con tus palabras qué quieres y lo intento.', 'Perdona, me lie yo solo. Escríbeme lo que quieras con una frase completa y te sigo.'];
+        else if (contradice) opts = [
+          `Tienes razón, "${dije}" no encajaba${de}. Soy un bot de reglas y a veces engancho mal con una palabra. Dímelo con otras palabras y lo intento de nuevo.`,
+          `Visto así, "${dije}" no venía a cuento${de}. Me lie con las palabras clave. ¿Me lo cuentas otra vez, con otras palabras?`
+        ]; else opts = [
+          `Perdona, me expliqué fatal. Quería decir: "${dije}". Si no te encaja, dímelo con otras palabras y lo intento.`,
+          `A ver si lo aclaro: te dije "${dije}"${de}, y puede que se me fuera. Soy un bot de reglas, a veces pillo una palabra y me lío. ¿Qué querías saber exactamente?`
+        ];
+        return dlgM(pick(prev.d ? 'dlg_cd' : contradice ? 'dlg_contradice' : 'dlg_confuso', opts));
+      }
+    }
+    // 3. "qué más / sigue / algo más" sobre el tema en curso
+    if (/^(?:y )?(?:que mas|algo mas|alguna cosa mas|cuentame mas|dime mas|sigue|continua|y luego|y despues|y ya|cuentame algo mas|y que mas)$/.test(norm)) {
+      const MAS = /^(?:y )?(?:que mas|algo mas|cuentame mas|dime mas|sigue|continua|y luego|y despues|y ya)$/;
+      const k = [...hist].reverse().filter(h => !MAS.test(h.u) && !h.d).map(h => keywords(h.u)[0]).find(Boolean);
+      if (k && !/\bsergio\b/i.test(hist.map(h => h.u + ' ' + h.a).join(' '))) {
+        const r = reentrar('hablame de ' + k);
+        if (r && !FALLBACK_SET.has(r) && r !== prev.a) return dlg(r);
+      }
+      if (/\bsergio\b/i.test(hist.map(h => h.u + ' ' + h.a).join(' '))) return dlg(reentrar(pick('dlg_sergio_mas', ['y que mas hace sergio', 'cuentame mas de sergio', 'que le gusta a sergio', 'que estudia sergio'])));
+      if (Q) return dlg(`De eso no tengo mucho más. Pero me debes una: ${Q}`);
+      return dlg('De ese tema no me sé mucho más. Pregúntame algo concreto o cambia de tema: Sergio, cocina, vermú, videojuegos, baloncesto.');
+    }
+    // 4. "y qué hago / qué puedo hacer" tras decir cómo se siente el usuario
+    if (/^(?:y )?(?:que hago|que puedo hacer|que hago yo|que me recomiendas|que me aconsejas|algun consejo|me das (?:un )?consejo|dame (?:un )?consejo|y ahora que|que hacemos|y que hago ahora|que puedo hacer entonces|y que puedo hacer|que me sugieres)$/.test(norm)) {
+      const est = [...hist].reverse().find(h => /\b(?:estoy|me siento|ando|voy) (?:muy |bastante |un poco |algo )?(?:cansad[oa]|agotad[oa]|triste|mal|estresad[oa]|agobiad[oa]|aburrid[oa]|nervios[oa]|ansios[oa]|desmotivad[oa]|sin ganas|saturad[oa]|enfadad[oa]|cabread[oa]|solo|sola|preocupad[oa])\b|\btengo (?:mucho )?(?:sueno|estres|hambre|nervios|ansiedad|pereza)\b/.test(h.u));
+      if (est) {
+        const k = (est.u.match(/cansad|agotad|sueno|saturad/) || est.u.match(/estres|agobi|ansi|nervios|preocup/) || est.u.match(/aburrid|pereza|sin ganas|desmotiv/) || est.u.match(/triste|mal\b|solo|sola/) || est.u.match(/enfad|cabread/) || est.u.match(/hambre/) || [''])[0];
+        const G = { cansad: 0, agotad: 0, sueno: 0, saturad: 0, estres: 1, agobi: 1, ansi: 1, nervios: 1, preocup: 1, aburrid: 2, pereza: 2, 'sin ganas': 2, desmotiv: 2, triste: 3, mal: 3, solo: 3, sola: 3, enfad: 4, cabread: 4, hambre: 5 };
+        const A = [
+          ['Lo primero, para un rato: agua, aire y diez minutos sin pantalla. Si es sueño de verdad, mejor acostarte pronto que arrastrarte hasta tarde.', 'Hoy toca modo ahorro: agua, algo de comer y cama pronto. Lo importante de mañana se hace mejor descansado.'],
+          ['Respira hondo, apunta en una lista lo que toca y tacha primero lo más fácil. Lo grande se trocea en cosas pequeñas.', 'Una cosa cada vez. Haz una lista corta, empieza por lo fácil y date un descanso al acabar cada una.'],
+          ['Elige algo pequeño y concreto: cocinar algo rico, un videojuego un rato o salir a dar una vuelta. Empezar es lo difícil, luego tira solo.', 'Prueba con un plan mínimo de diez minutos: un juego, una receta o un paseo. Si no te apetece nada, empieza por lo menos pesado.'],
+          ['Habla con alguien de confianza o sal un rato a que te dé el aire. A veces con eso baja bastante.', 'Un paseo, algo que te guste y hablar con alguien cercano suelen ayudar. Y aquí me tienes para charlar de lo que quieras.'],
+          ['Aléjate un momento, respira y luego lo hablas con la cabeza fría. Dormir encima de un enfado casi siempre ayuda.', 'Cuenta hasta diez, bebe agua y sal un rato. Con la cabeza fría se arregla todo mejor.'],
+          ['Tira de algo rápido: un bocata, una tortilla francesa o pasta. Si quieres receta, dime cuál.', 'Un buen plato hace mucho. Pídeme una receta fácil y te la cuento.']
+        ];
+        if (k) return dlg(pick('dlg_adv' + G[k], A[G[k]]));
+      }
+    }
+  };
   /* Etapa compuesto: varias frases ("hola, cuéntame de Sergio pero no me digas...", "me gusta X pero no Y").
      Solo actúa si al menos dos trozos casan con una regla fuerte; responde a esos trozos y une las respuestas. */
   const etapa_compuesto = (c) => {
@@ -829,7 +924,7 @@ export function createBot() {
   };
   const etapa_banco_alto = bancoDe(true), etapa_banco = bancoDe(false);
   /* Pipeline: cada etapa devuelve una respuesta o nada (pasa a la siguiente). El orden es la prioridad. */
-  const ETAPAS = [etapa_entrada, etapa_fijas, etapa_ruido, etapa_aprende, etapa_minijuegos, etapa_saludo, etapa_direccion, etapa_contacto, etapa_pares, etapa_amigos, etapa_negacion, etapa_referencias, etapa_contexto, etapa_compuesto, etapa_memoriaUsuario, etapa_banco_alto, etapa_entidades, etapa_persona, etapa_seguimiento, etapa_reacciones, etapa_continuacion, etapa_recetas, etapa_banco, etapa_erratasReceta, etapa_comprension, etapa_candidatos, etapa_erratas, etapa_entiendeLibre];
+  const ETAPAS = [etapa_entrada, etapa_fijas, etapa_ruido, etapa_aprende, etapa_minijuegos, etapa_saludo, etapa_direccion, etapa_contacto, etapa_pares, etapa_amigos, etapa_negacion, etapa_referencias, etapa_dialogo, etapa_contexto, etapa_compuesto, etapa_memoriaUsuario, etapa_banco_alto, etapa_entidades, etapa_persona, etapa_seguimiento, etapa_reacciones, etapa_continuacion, etapa_recetas, etapa_banco, etapa_erratasReceta, etapa_comprension, etapa_candidatos, etapa_erratas, etapa_entiendeLibre];
   const bot = {
     imanolStreak: 0,
     daniStreak: 0,
@@ -851,7 +946,7 @@ export function createBot() {
       let r = null;
       for (const etapa of ETAPAS) { r = etapa(c); if (r != null) break; }
       if (r == null) r = finish(pick('fallback', FALLBACK));
-      if (top) { hist.push({ u: norm.replace(/[¿?¡!.,]/g, ' ').replace(/\s+/g, ' ').trim(), a: r, c: ctxHit }); if (hist.length > 3) hist.shift(); }
+      if (top) { hist.push({ u: norm.replace(/[¿?¡!.,]/g, ' ').replace(/\s+/g, ' ').trim(), a: r, c: ctxHit, d: dlgHit }); dlgHit = false; if (hist.length > 3) hist.shift(); }
       if (top && !referencia(norm)) { const k = keywords(text)[0]; if (k) mem.tema = k; }
       return r;
     }

@@ -316,13 +316,13 @@
    "El fútbol me encanta y en eso soy del Real Madrid. Hala Madrid. ¿Y tienes algún deportista favorito?",
    "¡Mi equipo! Soy del Real Madrid y lo digo con orgullo. Hala Madrid. ¿Juegas con ese equipo en el FC?",
    "Porque así me han programado. No hay más misterio. ¿Qué más quieres saber de este bot?",
-   "No tengo una razón de peso. Soy un bot de reglas, a veces improviso. ¿Quieres probar algo concreto?"
+   "Del fútbol sé lo justo para parar un penalti en un minijuego."
   ],
   "2": [
    "Ahora mismo tengo hambre, y no tengo estómago. Qué ironía. ¿Cuál es el último plato que te salió bien?",
-   "Qué bien suena eso. ¿Cuál es el plato que no fallas nunca?",
-   "Sin problema, cada uno a lo suyo. ¿Juegas solo o con colegas?",
-   "Eso ya me lo has dicho. ¿Querías añadir algo?",
+   "Con un \"si\" me quedo a medias, que mi pregunta era de las de contar. ¿Cuál es el último plato que te salió bien?",
+   "Sin problema, no hace falta contarlo. Dime tú de qué te apetece hablar.",
+   "Te repites un poco, ¿eh? No pasa nada.",
    "Ya lo he oído. ¿Probamos con otra cosa?"
   ],
   "3": [
@@ -464,15 +464,15 @@
    "Mmm, a ver: joven (18), cuellarano, estudiando Cocina y Gastronomía, con vermú y videojuegos. Lo del baloncesto es pasado. ¿Quieres que profundice en alguna?",
    "Porque así me han programado. No hay más misterio. ¿Quieres probar algo concreto?",
    "Me has pillado. Lo mío es soltar frases, no justificarlas. ¿Qué más quieres saber de este bot?",
-   "Buena pregunta. A veces mis respuestas vienen de mis reglas y no de una razón profunda. ¿Qué más quieres saber de este bot?",
-   "Cambio de tema. Dispara."
+   "Más: le va el vermú y los videojuegos. Ya te lo había dicho, pero se repite bien. ¿Qué más quieres saber de este bot?",
+   "Sin problema. Propón tú algo nuevo."
   ],
   "26": [
    "Sí, los videojuegos me van mucho. Cuál es mi favorito no lo tengo confirmado, no quiero inventarme el título. ¿Y tú, a qué juegas?",
    "El battle royale de Epic Games, con sus skins y sus bailes. Medio mundo ha bailado por una victoria. ¿Y algún otro juego que te guste?",
    "Yo bien, de charla contigo, que es lo mío. ¿Algo más que quieras preguntarme?",
    "Todo muy interesante, aunque no he entendido nada. Seguimos.",
-   "Ahí me has pillado. Dímelo de otra forma o cambia de tema, que de comida y juegos sí sé."
+   "El battle royale de Epic Games, con sus skins y sus bailes. Medio mundo ha bailado por una victoria. ¿Juegas solo o con colegas?"
   ],
   "27": [
    "Tortilla de patatas, para 4: pela y corta en láminas finas 500 g de patatas (y media cebolla si quieres). Fríelas a fuego medio-bajo en aceite abundante hasta que estén tiernas, sin dorar. Escúrrelas y mézclalas con 5 huevos batidos y sal. Cuaja en una sartén con un chorrito de aceite unos 3 o 4 minutos por lado, dándole la vuelta con un plato. Más jugosa o más hecha, a tu gusto. ¿Cuál es tu versión favorita?",
@@ -618,6 +618,55 @@
    "Todo bien por aquí. ¿Y tú qué tal?",
    "Eso díselo tú, que llega el doble de bien: su Instagram es @sergio_magdaleno_08 (https://www.instagram.com/sergio_magdaleno_08/). Yo soy un bot de reglas y los recados no son lo mío.",
    "A ti. Cobro en vermú, ya sabes."
+  ],
+  "50": [
+   "Buenas, buenas. Aquí el bot, listo para decir cosas con mucha seguridad. ¿Algo más que quieras preguntarme?",
+   "Soy Sergio-bot, no el Sergio de verdad. Funciono 100% con reglas y palabras clave en tu navegador, como los chats ELIZA de los años 60. Cero IA y cero API. ¿Quieres probar algo concreto?",
+   "Vamos allá. Puedo contarte un chiste, jugar a piedra, papel o tijera, lanzarte un trivial, probar un número secreto o darte una receta. También puedes preguntarme por Sergio. ¿Qué eliges?",
+   "Perdona, me lie yo solo. Escríbeme lo que quieras con una frase completa y te sigo."
+  ],
+  "51": [
+   "Soy Sergio-bot: un chat de reglas, sin IA, hecho para esta web. No soy el Sergio de verdad, pero hablo de él con cariño. ¿Quieres probar algo concreto?",
+   "Sin problema. Dime tú de qué quieres hablar y lo seguimos.",
+   "Vale. Dime tú de qué quieres hablar y seguimos.",
+   "Perdona, lo digo más claro: dime con tus palabras qué quieres y lo intento."
+  ],
+  "52": [
+   "El vermú me encanta, es de lo poco confirmado que tengo sobre mí. Con hielo y rodaja de naranja, sin prisa. ¿Y a ti?",
+   "Vaya, qué bien, así da gusto. ¿Algún sitio donde lo pongan bien?",
+   "Eso me gusta oír, muy buena señal. ¿Lo tomas antes de comer o de sobremesa?",
+   "Esa era de elegir, no de sí o no. ¿Lo tomas antes de comer o de sobremesa? Dime cuál.",
+   "Perdona, me lie yo solo. Escríbeme lo que quieras con una frase completa y te sigo."
+  ],
+  "53": [
+   "Si estás saturado, respira, haz una lista de lo que toca hoy y tacha primero lo fácil. Mereces un descanso. ¿Qué es lo que más pesa este día?",
+   "Hoy toca modo ahorro: agua, algo de comer y cama pronto. Lo importante de mañana se hace mejor descansado.",
+   "Ay, descansa. Sin dormir no se rinde en nada.",
+   "Perdona, me expliqué fatal. Quería decir: \"Ay, descansa\". Si no te encaja, dímelo con otras palabras y lo intento.",
+   "Todavía no me has dicho cómo te llamas. Dime \"me llamo...\" y me lo apunto."
+  ],
+  "54": [
+   "Pablo, qué buen nombre. ¿Qué tal estás?",
+   "Ey. Pasa, siéntate. ¿De qué hablamos?",
+   "Te llamas Pablo. Mira que sí tengo memoria mientras no cierres la ventana.",
+   "Sobre \"hablame de donde soy\" puedo darte mucha seguridad y poca información. Si me preguntas algo concreto, mejoro. ¿Por dónde empezamos?"
+  ],
+  "55": [
+   "Lo que sé seguro: Sergio tiene 18 años, es de Cuéllar y estudia Cocina y Gastronomía. Le va el vermú y los videojuegos, y jugó al baloncesto. ¿Qué quieres saber más?",
+   "Pues que es de Cuéllar, que estudia Cocina y Gastronomía y que le gusta un vermú. Y juega a videojuegos, que no es poco. ¿Qué te interesa?",
+   "Más: que es feminista y pide compresas gratis. Y que lo del baloncesto lo cuenta con orgullo.",
+   "Perdona, me expliqué fatal. Quería decir: \"Más: que es feminista y pide compresas gratis\". Si no te encaja, dímelo con otras palabras y lo intento."
+  ],
+  "56": [
+   "¿Cómo se despiden los químicos? Ácido un placer.",
+   "Me alegro de que te haga gracia. Mi humor es de reglas, pero funciona. ¿Y tú qué tal el día?",
+   "Perdona, me expliqué fatal. Quería decir: \"Me alegro de que te haga gracia\". Si no te encaja, dímelo con otras palabras y lo intento.",
+   "Perdona, lo digo más claro: dime con tus palabras qué quieres y lo intento."
+  ],
+  "57": [
+   "No menciones a ese horrible ser, mundialmente conocido, que, tan poseído por sus dos correas, destroza los oídos de la pobre muchedumbre que intenta salir de fiesta. Es lo peor que me podía pasar en la vida.",
+   "Perdona, me he liado. Pregúntame algo más sencillo, de cocina o de juegos.",
+   "A ver si lo aclaro: te dije \"Perdona, me he liado\", y puede que se me fuera. Soy un bot de reglas, a veces pillo una palabra y me lío. ¿Qué querías saber exactamente?"
   ]
  }
 }

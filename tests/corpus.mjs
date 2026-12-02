@@ -356,4 +356,12 @@ export const CHAINS = [
   ['donde vive sergio', 'y que hace', 'y cuantos años tiene', 'y eso'],
   ['me gusta la musica', 'de que tipo', 'y a ti', 'dime otro'],
   ['dile a sergio que es un crack', 'y tu lo conoces', 'saluda a sergio de mi parte', 'gracias'],
+  ['Hola', 'eres un bot', 'si', 'como vas a coincidir en eso, no entiendo'],
+  ['y como te llamas tu', 'no', 'vale', 'por que dices eso'],
+  ['me gusta el vermu', 'si', 'vale', 'no', 'que es eso'],
+  ['estoy cansado', 'y que hago', 'que mas', 'eso que es', 'como me llamaba'],
+  ['me llamo Pablo', 'hola', 'como me llamaba', 'y de donde soy'],
+  ['hablame de sergio', 'que mas', 'y que mas', 'no entiendo'],
+  ['cuentame un chiste', 'jaja', 'no lo entiendo', 'por que dices eso'],
+  ['imanol', 'no entiendo', 'por que dices eso'],
 ];
