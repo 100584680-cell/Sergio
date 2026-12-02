@@ -1,7 +1,7 @@
 /* Minijuegos extra de Sergio: tres en raya imposible y ajedrez contra Sergio (nivel simulado).
    Motor de ajedrez libre (GPL-3.0) en /stockfish, chess.js (BSD-2) en /vendor, piezas cburnett (GPLv2+) en /piezas. */
 import { Chess } from './vendor/chess.js';
-import { createBot } from './eliza.js';
+import { createBot, setEntidades } from './eliza.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -404,6 +404,7 @@ setTimeout(renderExtraRecords, 0);
   wireDlg(dlg);
   $$('[data-open-chat]').forEach(btn => btn.addEventListener('click', () => {
     bot = createBot(); log.innerHTML = ''; busy = false;
+    import('./eliza-entidades.js').then(setEntidades).catch(() => {}); // tabla de temas x entidades, bajo demanda
     const locked = applyState();
     if (!locked) add('bot', bot.greet());
     openDlg(dlg);

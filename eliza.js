@@ -10,6 +10,9 @@ import { EXTRA5, RECIPES5, HOOKS5, SELF5, FOLLOW5, TRIVIAL_Q, CENAS, BOLA8 } fro
 import { analyze, respond, followUp, keywordReply, statementReply } from './eliza-comprende.js';
 import { personaReply, AMIGOS_YO } from './eliza-persona.js';
 import { pairReply } from './eliza-doble.js';
+/* Cuadrícula tema x entidades (eliza-entidades.js): se registra bajo demanda para no engordar la carga inicial. */
+let ENT = null;
+export function setEntidades(m) { ENT = m; }
 const ALLX = [...EXTRA4, ...RECIPES5, ...EXTRA2, ...EXTRA3, ...EXTRA, ...EXTRA5];
 
 const strip = (s) => s.replace(/[áàä]/g, 'a').replace(/[éèë]/g, 'e').replace(/[íìï]/g, 'i').replace(/[óòö]/g, 'o').replace(/[úùü]/g, 'u').replace(/ç/g, 'c');
@@ -772,6 +775,7 @@ const CATCH = new Set(['soy', 'estoy', 'siento', 'necesito', 'quiero', 'nopuedo'
 
 export function createBot() {
   let negRun = 0, negIdx = 0, last = '', topic = '', turn = 0, lastKey = '', lastAnswer = '', pend = 'default';
+  let entPend = null, entLast = '', entUser = '';
   let guess = null, trivia = null, uctx = null, uprev = null, addrAsked = false, addrPrev = false, friendsCtx = false;
   const rps = { u: 0, b: 0 }, triviaScore = { ok: 0, total: 0 };
   const user = { name: '', city: '', age: '', team: '', likes: [], dislikes: [] };
@@ -989,6 +993,18 @@ export function createBot() {
         if (/\b(amigos|amigas|colegas|panda|pandilla|cuadrilla|grupo de amigos|gente de sergio)\b/.test(nA) && /\bsergio\b/.test(nA)) {
           friendsCtx = true;
           return finish(pick('amigos', AMIGOS));
+        }
+      }
+      // Cuadrícula tema x entidades: reconoce lo concreto (jugador, juego, plato...) y lo que respondes a la pregunta pendiente
+      if (ENT && !seenY) {
+        const pending = (entPend && lastAnswer === entLast) ? entPend : ENT.askDomains(lastAnswer, pend, entUser);
+        const er = ENT.entReply(text, norm, { pending, pick });
+        entUser = norm;
+        if (er) {
+          entPend = er.next; pend = 'default'; lastKey = ''; uctx = null;
+          const o = finish(er.text);
+          entLast = lastAnswer;
+          return o;
         }
       }
       // Sergio-bot en personaje: preguntas en 2ª persona sobre su vida se contestan en 1ª persona, solo con datos confirmados

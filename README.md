@@ -52,6 +52,7 @@
 ├── eliza-comprende.js  capa de comprensión (tipos de frase, reflejo y plantillas)
 ├── eliza-persona.js    respuestas en personaje con datos confirmados de Sergio
 ├── eliza-doble.js      detecta dos temas en un mensaje y responde por ambos
+├── eliza-entidades.js  cuadrícula tema x entidades (jugadores, juegos, platos...) y memoria de la pregunta pendiente; se carga al abrir el chat
 ├── fotos/              fotos en WebP (-400, -800, -1600)
 ├── piezas/             piezas de ajedrez en SVG
 ├── stockfish/          motor de ajedrez (Web Worker)
