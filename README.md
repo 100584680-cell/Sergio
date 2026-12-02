@@ -99,3 +99,5 @@ Después, abre <http://localhost:8000>.
 <div align="center">
 <sub>Hecho por <a href="https://github.com/100584680-cell">Daniel</a></sub>
 </div>
+
+**Ajuste del clasificador (2 dic).** `PESO_CLASIF` sube a 0,9 y `P_MIN` baja a 0,35 (el clasificador pesa más cuando coincide con el vecino más parecido); en `motor.js`, si una regla específica ya cubre la frase (cobertura 0,4 o más), el clasificador solo puede sumar 0,2 al parecido. Se amplió el banco con más formulaciones para las intenciones más flojas (despedidas, aburrimiento, cansancio y sueño, vermú, creador, cómo funciona, etc.). Hay series de validación nuevas (`--nueva`, `--nueva2`) y más negativos. Se probaron y se descartaron bigramas de palabras y reducción de sufijos: no mejoraron.

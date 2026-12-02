@@ -207,3 +207,64 @@ export const NEGATIVOS2 = [
   'quiero aprender a tocar el piano',
   'mi coche hace un ruido extraño al frenar',
 ];
+
+/* Validación ciega 3 (mejora del clasificador, 2 dic): frases escritas ANTES de tocar el clasificador, sin mirar fallos previos. No se retoca nada para ellas. */
+export const NUEVA = [
+  C('buenas tardes a todos', 'saludo'), C('ey qué pasa tío', 'saludo'), C('qué tal tu día', 'como_estas'), C('cómo te va hoy', 'como_estas'),
+  C('me aburro un montón, haz algo', 'aburrido'), C('no tengo nada que hacer, propón un juego', 'aburrido'), C('me tengo que ir, cuídate', 'despedida'), C('nos vemos luego, adiós', 'despedida'),
+  C('mil gracias por todo', 'gracias'), C('qué bot más inútil', 'insulto'), C('eres un crack, en serio', 'piropo'), C('cuéntame un chiste de bares', 'chiste'),
+  C('tú eres una máquina no', 'eres_bot'), C('te ha programado una inteligencia artificial', 'eres_ia'), C('cómo decides qué contestarme', 'como_funcionas'), C('quién te hizo', 'creador'),
+  C('guardas lo que te escribo', 'privacidad'), C('qué edad tiene sergio', 'sergio_edad'), C('sergio es de cuéllar', 'sergio_origen'), C('qué estudió sergio', 'sergio_estudios'),
+  C('de qué equipo es sergio', 'sergio_equipo'), C('cuánto mide sergio', 'sergio_altura'), C('tú cuántos años tienes', 'edad_yo'), C('tú de dónde eres', 'origen_yo'),
+  C('tú qué estudias', 'estudios_yo'), C('tú con quién vas, con el madrid', 'equipo_yo'), C('qué altura tienes tú', 'altura_yo'), C('cuánto se cuece la pasta', 'consejo_pasta'),
+  C('cuánto tiempo cuezo un huevo', 'consejo_huevo'), C('qué hago de cena hoy', 'que_cenar'), C('el vermú qué es exactamente', 'vermu_que'), C('cómo se bebe el vermú', 'vermu_consejo'),
+  C('recomiéndame un videojuego', 'videojuegos_reco'), C('puedo ganarte al tres en raya', 'web_tres_raya'), C('en la web se puede jugar al ajedrez', 'web_ajedrez'), C('hay modo oscuro', 'web_tema'),
+  C('de qué trata esta página', 'web_que_es'), C('estoy nervioso por el examen de mañana', 'examen_nervios'), C('estoy agotado del día', 'cansado_estres'), C('estoy muy contento hoy', 'contento'),
+  C('no duermo bien últimamente', 'sueno_tu'), C('cuál es el sentido de la vida', 'sentido_vida'), C('dime un dato curioso', 'dato_curioso'), C('necesito motivación', 'motivacion'),
+  C('recomiéndame una serie', 'pelis_series'), C('va a llover mañana', 'tiempo_clima'), C('te quieres casar conmigo', 'absurdo_amor'), C('messi o cristiano, quién gana', 'futbol_debate'),
+  C('dónde salen las fotos', 'web_galeria'), C('no funciona la página', 'bot_ayuda_error'), C('hola, cómo andas por aquí', 'como_estas'), C('qué opinas de que me aburra tanto', 'aburrido'),
+  C('oye bot, de verdad eres una IA', 'eres_ia'), C('me da miedo suspender mañana', 'examen_nervios'), C('qué te dan de comer a ti en la mili de los bots', 'que_cenar'), C('ayúdame que estoy desanimado', 'motivacion'),
+  C('qué mide el chaval este', 'sergio_altura'), C('adiós, me voy a dormir', 'despedida'), C('menudo inútil estás hecho', 'insulto'), C('contesta algo gracioso', 'chiste'),
+];
+
+/* Validación ciega 4 (final de la mejora del clasificador, 2 dic): escrita antes de tocar nada y sin ejecutarla hasta terminar el ajuste con las otras series. */
+export const NUEVA2 = [
+  C('wenas, cómo va eso', 'saludo'), C('buenos días bot', 'saludo'), C('qué tal el finde', 'como_estas'), C('tú qué tal andas', 'como_estas'),
+  C('estoy de bajón, entretenme un rato', 'aburrido'), C('me aburro, hacemos algo', 'aburrido'), C('venga me piro, hasta otra', 'despedida'), C('bueno ya me despido', 'despedida'),
+  C('muchas gracias, majo', 'gracias'), C('pareces tonto de verdad', 'insulto'), C('tío qué bueno eres', 'piropo'), C('suéltame otro chiste', 'chiste'),
+  C('eres un robot', 'eres_bot'), C('funcionas con IA', 'eres_ia'), C('cómo piensas tú', 'como_funcionas'), C('quién es tu creador', 'creador'),
+  C('esto lo ve alguien más', 'privacidad'), C('sergio qué edad tiene', 'sergio_edad'), C('sergio de dónde es', 'sergio_origen'), C('sergio qué carrera hace', 'sergio_estudios'),
+  C('sergio con quién va, madrid o atleti', 'sergio_equipo'), C('cuánto mide sergio de alto', 'sergio_altura'), C('cuántos años tienes', 'edad_yo'), C('tú eres de cuéllar', 'origen_yo'),
+  C('tú qué carrera estudias', 'estudios_yo'), C('tú del madrid eres', 'equipo_yo'), C('tú cuánto mides', 'altura_yo'), C('cuántos minutos hiervo la pasta', 'consejo_pasta'),
+  C('cuánto hay que cocer un huevo', 'consejo_huevo'), C('qué ceno hoy', 'que_cenar'), C('qué es eso del vermú', 'vermu_que'), C('cómo se toma un vermú', 'vermu_consejo'),
+  C('qué juego me puedo comprar', 'videojuegos_reco'), C('se puede ganar al tres en raya', 'web_tres_raya'), C('esta web tiene ajedrez', 'web_ajedrez'), C('se puede cambiar el tema de la web', 'web_tema'),
+  C('qué es esta web', 'web_que_es'), C('tengo un examen y estoy histérico', 'examen_nervios'), C('qué agotado estoy', 'cansado_estres'), C('hoy estoy de buen humor', 'contento'),
+  C('duermo muy poco estos días', 'sueno_tu'), C('qué sentido tiene todo esto', 'sentido_vida'), C('cuéntame algo curioso', 'dato_curioso'), C('dame ánimos', 'motivacion'),
+  C('una peli para esta noche', 'pelis_series'), C('hará buen tiempo mañana', 'tiempo_clima'), C('cásate conmigo bot', 'absurdo_amor'), C('prefieres a messi o a cristiano', 'futbol_debate'),
+  C('dónde veo las fotos', 'web_galeria'), C('la web va fatal', 'bot_ayuda_error'), C('qué tal tu semana', 'como_estas'), C('hola buenas, qué cuentas', 'saludo'),
+  C('adiós y gracias por la charla', 'despedida'), C('menudo bot más malo', 'insulto'), C('me asusta el examen de mañana', 'examen_nervios'), C('qué cocino para cenar hoy', 'que_cenar'),
+  C('eres genial, de verdad', 'piropo'), C('cuánto tiempo tarda en hacerse un huevo duro', 'consejo_huevo'),
+];
+export const NEGATIVOS3 = [
+  'el autobús de la universidad pasa cada veinte minutos',
+  'se me ha olvidado el cargador del portátil en clase',
+  'mañana hay que entregar el informe de laboratorio',
+  'mi hermano ha pintado la habitación de verde',
+  'la impresora del departamento no tiene tinta',
+  'el profesor ha cambiado la fecha de la práctica',
+  'hace falta renovar el abono transporte este mes',
+  'compré entradas para un concierto en la sala de abajo',
+  'el precio de la gasolina ha subido otra vez esta semana',
+  'tengo que sacar una cita en el banco para firmar',
+  'estoy leyendo un libro sobre historia romana',
+  'la bicicleta tiene un pinchazo en la rueda de atrás',
+  'el seminario de física empieza a las cuatro en el aula magna',
+  'quiero aprender a tocar el ukelele este invierno',
+  'han cortado la calle por obras toda la mañana',
+  'el wifi de la biblioteca se cae cada rato',
+  'mi vecino tiene un perro enorme que ladra de noche',
+  'necesito imprimir los apuntes de derivadas',
+  'me han invitado a una boda en septiembre',
+  'el contrato de alquiler termina en junio',
+];
+

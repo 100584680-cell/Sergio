@@ -37,6 +37,11 @@ export const BANCO = `
 ? que tal todo por aqui
 ? como va todo
 ? buenas que tal todo
+? cómo te va hoy
+? qué tal te va la vida
+? cómo llevas la semana
+? cómo te trata el día
+? qué tal te encuentras
 = Bien, para ser un bot de reglas: sin sueño, sin hambre y sin deberes. ¿Y tú qué tal?
 = Tirando bien, que es lo máximo a lo que llega un bot. ¿Tú cómo estás?
 = De maravilla: nadie me ha pedido todavía que sepa algo que no sé. ¿Y tú?
@@ -70,6 +75,13 @@ export const BANCO = `
 ? distraeme
 ? propon algo para entretenerme
 ? me aburro muchisimo
+? estoy muerto de asco, anímame con algo
+? no sé en qué gastar el rato, dame ideas
+? me muero del aburrimiento
+? sácame de este aburrimiento
+? tengo tiempo libre y ninguna idea, qué hacemos
+? qué podemos hacer para pasar el rato
+? necesito distraerme, propón algo
 = Pues aquí hay planes: un tres en raya que no puedes ganar, una partida de ajedrez o unos penaltis. O me preguntas lo que quieras.
 = Aburrirte, lo que se dice aburrirte, no tienes por qué: puedo hacerte un trivial o adivinar un número. ¿Cuál prefieres?
 = Prueba a ganarme al tres en raya (spoiler: no se puede) o pídeme un trivial. Yo pongo la cara dura.
@@ -86,6 +98,13 @@ export const BANCO = `
 ? bueno me despido
 ? un placer hasta pronto
 ? cierro el chat
+? me voy ya, un saludo
+? me marcho, que tengas buen día
+? tengo que dejarte, hablamos
+? ya me tengo que ir, cuídate mucho
+? hasta pronto, un abrazo
+? adiós, que vaya bien
+? me desconecto ya, chao
 = ¡Hasta luego! Vuelve cuando quieras, que aquí no hay horario.
 = Nos vemos. Yo me quedo aquí, esperando, que es lo que hacen los bots.
 = ¡Chao! Gracias por la charla.
@@ -100,6 +119,10 @@ export const BANCO = `
 ? gracias bot
 ? te debo una
 ? agradecido
+? mil gracias por la ayuda
+? te lo agradezco un montón
+? muchísimas gracias
+? gracias por todo, majo
 = De nada. Para eso estoy: para ayudar y para hacer el payaso.
 = A ti por pasarte. Si necesitas algo más, aquí sigo.
 = No hay de qué. Un bot sin reglas de cortesía sería un trasto.
@@ -115,6 +138,9 @@ export const BANCO = `
 ? no te enteras de nada
 ? eres muy malo
 ? eres el peor bot del mundo
+? eres un inútil
+? qué bot más tonto
+? menudo desastre de bot
 = Auch. Tengo reglas, no sentimientos, pero te aviso: mi cara dura es de serie. Pregúntame algo concreto y vemos si mejoro.
 = Puede que tengas razón en algo: soy un bot de reglas y a veces me pierdo. Dame frases completas y lo intento mejor.
 = Vale, anotado. Seré tonto, pero soy tonto con buen humor. ¿Probamos con otra pregunta?
@@ -130,6 +156,10 @@ export const BANCO = `
 ? que gracioso eres
 ? me encantas
 ? eres muy buen bot
+? qué bueno eres
+? me caes genial
+? eres lo mejor
+? qué gracioso eres
 = Qué bien, ya tengo la autoestima de un bot satisfecho. Tú tampoco estás mal.
 = Gracias, eso lo guardo en la carpeta de cumplidos, que es pequeña.
 = Me haces sonrojar, y eso que no tengo cara. ¿Seguimos charlando?
@@ -228,6 +258,12 @@ export const BANCO = `
 ? como eres por dentro
 ? como sabes lo que contestar
 ? explicame como funcionas
+? de qué forma contestas a lo que te escribo
+? cómo eliges tus respuestas
+? cómo sabes qué responder
+? por dentro cómo estás hecho
+? qué hay detrás de tus respuestas
+? cómo está hecho tu cerebro
 = Por dentro soy un montón de reglas y un banco de ejemplos: miro tu frase, busco la que más se le parece y respondo con un texto escrito a mano.
 = Mi truco: reglas por tema y, si ninguna encaja, busco la frase de ejemplo más parecida a la tuya. Todo en tu navegador.
 = Funciono por parecido: comparo lo que escribes con cientos de frases de ejemplo y elijo la respuesta del ejemplo más cercano. Cero IA.
@@ -240,6 +276,12 @@ export const BANCO = `
 ? quien esta detras de ti
 ? quien te ha escrito
 ? quien te monto
+? quién te ha creado
+? quién te programó
+? quién te inventó a ti
+? de quién eres obra
+? quién está detrás de este bot
+? quién te montó
 = Me montaron a mano, regla a regla. Quién exactamente no lo tengo apuntado, así que no reparto medallas.
 = Me escribieron personas con ganas de reírse, no un laboratorio. Los nombres, mejor que te los cuenten ellos.
 = Obra humana y de reglas, nada de IA. Quién la firma, no lo tengo confirmado.
@@ -408,6 +450,11 @@ export const BANCO = `
 ? que altura tiene sergio
 ? sergio es bajo
 ? cuanto pesa sergio
+? qué estatura tiene sergio
+? cuánto mide el tal sergio
+? es alto sergio
+? qué altura mide sergio
+? sergio es muy alto
 = Sergio mide 1,85 más o menos. El peso no lo tengo confirmado.
 = 1,85 aproximadamente, suficiente para llegar a las alacenas.
 
@@ -729,6 +776,11 @@ export const BANCO = `
 ? que me recomiendas para cenar
 ? que me recomiendas para comer
 ? que me recomiendas de cena
+? dame una idea para cenar
+? qué preparo de cena
+? no sé qué cenar, ayuda
+? algo rápido para cenar esta noche
+? qué como hoy de cena
 = Una tortilla con ensalada o unos huevos rotos suelen salvar la noche. ¿Qué tienes en casa?
 = Si tienes huevos, patatas y cebolla, tienes tortilla. Si no, pasta con lo que haya. ¿Qué tienes?
 = Algo rápido: sandwich a la plancha y un poco de fruta. Si hay más ganas, te propongo otra cosa. ¿Qué tienes en la nevera?
@@ -781,6 +833,11 @@ export const BANCO = `
 ? de que esta hecho el vermu
 ? que es el vermu rojo
 ? que es el vermu blanco
+? qué tipo de bebida es el vermut
+? el vermut es vino o qué
+? explícame qué lleva un vermú
+? qué es eso que llamáis vermú
+? en qué consiste tomar un vermú
 = El vermú es un vino aromatizado con hierbas y especias, de sabor algo amargo, que se toma de aperitivo, normalmente frío, con hielo y naranja.
 = Vino aromatizado con hierbas, de aperitivo y con un punto amargo. Se sirve frío, con hielo, una rodaja de naranja y, si hay suerte, una aceituna.
 
@@ -792,6 +849,11 @@ export const BANCO = `
 ? vermu con hielo
 ? como preparo un vermu
 ? que tapa va con el vermu
+? cómo se prepara un buen vermú
+? cómo se sirve el vermut
+? con qué se acompaña un vermú
+? qué se pica con el vermú
+? el vermú con hielo o sin hielo
 = Vermú clásico: bien frío, con hielo, rodaja de naranja y una aceituna. Y de picar, unas patatas, unos berberechos o algo de encurtido.
 = Con hielo, naranja y aceituna. Y si hay tapita al lado, mejor. Cualquier cosa con sal le sienta bien.
 
@@ -934,6 +996,10 @@ export const BANCO = `
 ? donde esta el ajedrez
 ? juegas bien al ajedrez
 ? el ajedrez de la web
+? se puede jugar al ajedrez aquí
+? tenéis ajedrez en la web
+? juega conmigo al ajedrez
+? hay algún juego de ajedrez
 = En la web hay ajedrez, y la partida es contra Sergio con un motor llamado Stockfish. Ánimo, que no es fácil.
 = Sí: ajedrez contra Stockfish, un motor muy potente que corre en tu navegador. Ganarle es otro nivel.
 
@@ -1023,6 +1089,10 @@ export const BANCO = `
 ? como controlo los nervios del examen
 ? me va a salir mal el examen
 ? suspendi y estoy mal
+? tengo un examen mañana y estoy nervioso
+? me da pánico el examen
+? estoy histérico con los exámenes
+? me agobia tener tanto que estudiar
 = Ánimo. Un examen no te define. Repasa lo importante, duerme y come bien antes. Y si sale mal, se aprende y se sigue. ¿De qué es?
 = Respira. Prepara lo esencial, descansa y no te agobies más de lo necesario. Un suspenso no es el fin del mundo.
 
@@ -1050,6 +1120,12 @@ export const BANCO = `
 ? estoy reventado
 ? hoy estoy hecho polvo
 ? estoy muerto de cansancio
+? qué cansancio tengo encima
+? estoy reventado después de hoy
+? llevo un día agotador
+? estoy hecho polvo, no puedo más
+? ando muy estresado con todo
+? me siento sin energía
 = Ánimo. Un descanso, algo rico de comer y un poco de aire ayudan más de lo que parece. ¿Quieres que hablemos de otra cosa para distraerte?
 = Menudo día. Respira, bebe agua y date un respiro, que mereces uno. Si quieres, te cuento algo ligero.
 
@@ -1062,6 +1138,12 @@ export const BANCO = `
 ? hoy estoy de lujo
 ? me ha pasado algo bueno
 ? estoy de buen humor
+? estoy de maravilla hoy
+? me siento genial
+? qué buen día llevo
+? hoy todo me sale bien
+? estoy eufórico
+? tengo muy buen ánimo hoy
 = ¡Qué bien! Eso hay que celebrarlo con un vermú (o con lo que toque). ¿Qué ha pasado?
 = Me alegro un montón. Cuéntame más, que las buenas noticias gustan.
 
@@ -1084,6 +1166,12 @@ export const BANCO = `
 ? no puedo dormir
 ? tengo insomnio
 ? me cuesta dormirme
+? casi no pego ojo por las noches
+? me cuesta dormirme y me despierto de madrugada
+? llevo días con insomnio
+? duermo fatal desde hace semanas
+? no consigo conciliar el sueño
+? tengo problemas para dormir
 = Si tienes sueño, a dormir se ha dicho. Y si no puedes conciliarlo, deja la pantalla un rato, apaga luces y una infusión. ¿Seguimos hablando mañana?
 = Dormir es de lo mejor que existe. Descansa, que el chat no se va.
 
@@ -1109,6 +1197,10 @@ export const BANCO = `
 ? existe dios
 ? que hay despues de la muerte
 ? de que va la vida
+? para qué vivimos
+? qué sentido tiene la existencia
+? cuál es el propósito de todo esto
+? por qué estamos en este mundo
 = El sentido de la vida, según cierta novela, es 42. Yo, como bot de reglas, me conformo con un buen vermú y una buena charla. ¿Y tú qué crees?
 = Preguntón filosófico. La respuesta honesta: no lo sé. Mi filosofía se queda en cocina, vermú y partidas. ¿Tú qué piensas?
 
@@ -1146,6 +1238,9 @@ export const BANCO = `
 ? quieres salir conmigo
 ? sales conmigo
 ? quieres ser mi pareja
+? cásate conmigo
+? te quiero, sé mi novio
+? me he enamorado de ti
 = Qué detalle, pero soy un bot de reglas: mi corazón son ifs y elses. Amigos, eso sí, cuando quieras.
 = Me halaga, pero mi relación más seria es con mis reglas. Te ofrezco una amistad de por vida (hasta que cierres la ventana).
 
@@ -1170,6 +1265,10 @@ export const BANCO = `
 ? cuentame una curiosidad
 ? dime algo que no sepa
 ? sabes algun dato interesante
+? dime una curiosidad
+? cuéntame un dato raro
+? sorpréndeme con un dato curioso
+? qué dato interesante sabes
 = La miel no caduca: se han encontrado tarros comestibles de miles de años. Es un dato real y rico.
 = Los pulpos tienen tres corazones. Y tres corazones para tanta cocina...
 = El plátano, botánicamente, es una baya, y la fresa no lo es. Biología con humor.
@@ -1196,6 +1295,11 @@ export const BANCO = `
 ? necesito motivacion
 ? estoy desanimado
 ? me siento sin fuerzas
+? dame ánimos
+? necesito que me animes
+? estoy desmotivado, ayúdame
+? échame una mano con la moral
+? necesito un empujón
 = Tú puedes con esto. No hace falta todo hoy: basta con un paso pequeño. Y aquí tienes a un bot que cree en ti.
 = Ánimo. Los días malos pasan y los buenos vuelven. Y mientras tanto, siempre puedes echar una partida y reírte un rato.
 
@@ -1223,6 +1327,11 @@ export const BANCO = `
 ? que serie me recomiendas
 ? que pelicula me recomiendas
 ? que me recomiendas para ver
+? qué película me recomiendas ver
+? qué serie puedo ver ahora
+? dime una película buena
+? qué veo esta noche en la tele
+? una serie para el finde
 = De cine y series no tengo gustos confirmados de Sergio. Si quieres ideas generales: una buena comedia para reírte o un documental de cocina. ¿Qué género te apetece?
 = Para esta noche, algo ligero: una comedia o un documental de cocina, que casa con el tema. ¿Qué te gusta ver?
 
@@ -1385,6 +1494,12 @@ export const BANCO = `
 ? no me deja escribir
 ? se ha bloqueado
 ? la pagina va lenta
+? la web se ha colgado
+? esto se ha quedado bloqueado
+? no va bien la página, se ha roto
+? la web no responde
+? se ha congelado la página
+? algo falla en la web
 = Si algo va mal, recarga la página. Funciono en tu navegador, así que a veces ayuda actualizar. Si sigue, prueba con otro navegador.
 
 # sergio_amigos_general

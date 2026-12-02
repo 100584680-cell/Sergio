@@ -739,7 +739,8 @@ export function createBot() {
     const st = strength(norm);
     if (st.cov >= BANCO_REGLA_FUERTE) return; // regla específica fuerte: gana la regla
     const need = min + (BANCO_MAX - min) * (st.cov / BANCO_REGLA_FUERTE);
-    if (b.sim < need) return;
+    const simEf = st.cov >= 0.4 ? Math.min(b.sim, b.sim0 + 0.2) : b.sim; // con una regla específica con cobertura, el clasificador solo suma un poco
+    if (simEf < need) return;
     const it = b.intencion;
     const hk = it.h === '-' ? null : (it.h || 'default');
     let ans = pick('bx_' + it.id, it.a);

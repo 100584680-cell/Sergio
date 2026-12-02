@@ -56,7 +56,7 @@ export function leerDatos(txt) {
 }
 
 /* Ajustes del clasificador: MIN_PAL palabras de contenido conocidas para opinar; P_MIN probabilidad mínima; SIM_MIN parecido mínimo previo; PESO_CLASIF cuánto suma. */
-export const MIN_PAL = 2, P_MIN = 0.4, SIM_MIN = 0.42, PESO_CLASIF = 0.3;
+export const MIN_PAL = 2, P_MIN = 0.35, SIM_MIN = 0.42, PESO_CLASIF = 0.9;
 export function crearBanco(datos) {
   const intenciones = typeof datos === 'string' ? leerDatos(datos) : datos;
   const docs = []; // { i: índice de intención, f: Map, n: norma }
