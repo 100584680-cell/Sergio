@@ -235,7 +235,69 @@ quien es tesla
 quien es yeray
 nicolas
 david y pedro
-que opinas de yeray y de abel`.split('\n');
+que opinas de yeray y de abel
+buenas, qué tal todo por aquí
+me aburro muchísimo, propón algo
+venga me voy, hasta la próxima
+cuéntame un chiste malo
+sabes hacer chistes?
+eres una máquina o una persona real
+hablo con un humano ahora mismo
+llevas chatgpt o algo así
+guardas lo que escribo
+hablas inglés
+dime quién es sergio
+qué me cuentas de sergio
+cuántos años tiene sergio ya
+de qué pueblo es sergio
+sergio estudia algo de cocina
+qué le gusta hacer a sergio
+sergio es madridista
+sergio es muy alto
+sergio tiene novia
+de dónde eres tú
+qué estás estudiando ahora
+te mola el vermut
+eres de jugar a videojuegos
+cuánto mides más o menos
+eres de ideas feministas
+tienes algún hermano
+dónde curras
+dame una receta fácil para hoy
+cuántos minutos hay que cocer la pasta
+cómo hago el arroz para que no se pegue
+trucos para no llorar al cortar cebollas
+qué cuchillos necesito en mi cocina
+la tortilla mejor con cebolla o sin ella
+qué opinas de la piña en la pizza
+cómo se sirve un buen vermú
+dame ideas para el fin de semana
+qué piensas de la nba
+quién es mejor, messi o cristiano
+recomiéndame un videojuego para jugar con colegas
+cómo puedo ganar al tres en raya de la web
+puedo jugar al ajedrez contra ti
+cómo funcionan los penaltis del juego
+qué es eso del modo match
+el test de compatibilidad es en serio
+cómo activo el modo oscuro
+dónde veo la galería de fotos
+de qué trata esta página
+cómo puedo estudiar mejor para los exámenes
+mañana tengo un examen y estoy agobiado
+me da mucha pereza ponerme a estudiar
+hoy estoy reventado
+estoy de muy buen humor hoy
+no puedo dormir nada
+quién ganaría, un oso o un gorila
+necesito que me animes un poco
+recomiéndame una serie para esta noche
+hoy va a llover
+de qué partido eres
+aconséjame algo por favor
+quieres salir conmigo
+esto no va, está roto
+`.split('\n');
 
 export const CHAINS = [
   ['hola', 'bien y tu', 'que haces', 'y tu', 'por que'],

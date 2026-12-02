@@ -1,9 +1,12 @@
 /* Uso: node tests/run.mjs record|compare [ruta-golden]. Aleatoriedad con semilla: misma entrada, misma salida. */
 import fs from 'node:fs';
-import { createBot, setEntidades, _which } from '../eliza.js';
+import { createBot, setBanco, setEntidades, _which } from '../eliza.js';
 import * as ent from '../eliza-entidades.js';
+import { crearBanco } from '../banco.js';
+import { BANCO } from '../banco-ejemplos.js';
 import { SINGLES, CHAINS } from './corpus.mjs';
 setEntidades(ent);
+if (!process.env.SIN_BANCO) setBanco(crearBanco(BANCO)); // SIN_BANCO=1 reproduce el pipeline sin el banco de ejemplos
 const RealDate = Date; const FIXED = new RealDate('2026-12-02T10:30:00').getTime();
 globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [FIXED])); } static now() { return FIXED; } };
 const mode = process.argv[2] || 'compare';

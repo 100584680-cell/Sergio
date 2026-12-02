@@ -1,7 +1,7 @@
 /* Minijuegos extra de Sergio: tres en raya imposible y ajedrez contra Sergio (nivel simulado).
    Motor de ajedrez libre (GPL-3.0) en /stockfish, chess.js (BSD-2) en /vendor, piezas cburnett (GPLv2+) en /piezas. */
 import { Chess } from './vendor/chess.js';
-import { createBot, setEntidades } from './eliza.js';
+import { createBot, setEntidades, setBanco } from './eliza.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -405,6 +405,7 @@ setTimeout(renderExtraRecords, 0);
   $$('[data-open-chat]').forEach(btn => btn.addEventListener('click', () => {
     bot = createBot(); log.innerHTML = ''; busy = false;
     import('./eliza-entidades.js').then(setEntidades).catch(() => {}); // tabla de temas x entidades, bajo demanda
+    Promise.all([import('./banco.js'), import('./banco-ejemplos.js')]).then(([m, d]) => setBanco(m.crearBanco(d.BANCO))).catch(() => {}); // banco de ejemplos (búsqueda por parecido), bajo demanda; si falla, el bot sigue con sus reglas
     const locked = applyState();
     if (!locked) add('bot', bot.greet());
     openDlg(dlg);

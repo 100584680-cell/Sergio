@@ -66,6 +66,10 @@
 
 Para añadir un tema o regla al bot basta con editar los datos (`eliza-temas6.js` o `guion-base.js`), sin tocar `motor.js`. Antes de subir cambios: `node tests/run.mjs compare` y `node tests/esperado.mjs`.
 
+### Banco de ejemplos (búsqueda por parecido)
+
+`banco-ejemplos.js` (datos) y `banco.js` (motor TF-IDF con trigramas de caracteres) se cargan bajo demanda al abrir el chat. Cada bloque es una intención: `# id | gancho`, líneas `? frase de ejemplo` y líneas `= respuesta`. Para ampliar basta con añadir bloques; no hay que tocar el motor. El banco compite con las reglas: solo responde si el parecido supera un umbral que sube con la fuerza de la mejor regla específica (las reglas fuertes, Imanol, seguridad, dirección, amigos y minijuegos mandan). Medir: `node tests/banco.mjs [-v] [--validacion]`. Sin banco: `SIN_BANCO=1 node tests/run.mjs compare`.
+
 Los enlaces, textos y pies de foto se editan en el bloque `CONFIG` de `index.html`.
 
 ## Ejecutar en local

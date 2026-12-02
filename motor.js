@@ -14,6 +14,11 @@ import { pairReply } from './eliza-doble.js';
 /* Cuadrícula tema x entidades (eliza-entidades.js): se registra bajo demanda para no engordar la carga inicial. */
 let ENT = null;
 export function setEntidades(m) { ENT = m; }
+/* Banco de ejemplos (banco.js + banco-ejemplos.js), también bajo demanda: setBanco(crearBanco(datos)). Sin él, el pipeline funciona igual. */
+let BANCO = null;
+export function setBanco(b) { BANCO = b; }
+/* Umbral de confianza: cuanto más fuerte es la mejor regla específica (cov 0..1), más parecido exige el banco. */
+export const BANCO_MIN = 0.5, BANCO_ALTO = 0.8, BANCO_MAX = 0.98, BANCO_REGLA_FUERTE = 0.6;
 
 
 /* Cada regla: { k: tema, re: regex sobre texto sin tildes, a: respuestas, f: seguimientos del tema }.
@@ -712,8 +717,37 @@ export function createBot() {
       return finish(pick('receta_sin', RECETA_SIN_PLATO).replace('$L', lista));
     }
   };
+  /* Etapa banco: recuperación por parecido sobre el banco de ejemplos. Compite con la mejor regla específica: responde solo si
+     el parecido supera un umbral que sube con la fuerza de esa regla (reglas P/X fuertes ganan; reglas comodín y silencio, no).
+     Va dos veces: "banco_alto" antes de la cuadrícula de entidades (solo parecido casi exacto, para que una palabra suelta como
+     "escribo" no secuestre la frase) y "banco" después de las reglas de tema y recetas (umbral normal). */
+  const CONTEXTUALES = new Set(['ok_corto', 'acuerdo', 'desacuerdo', 'repetir', 'no_entiendo', 'risa', 'gracias', 'despedida', 'buenas_noches', 'saludo', 'usuario_nombre', 'piropo', 'insulto', 'sentimientos']);
+  const bancoDe = (alto) => (c) => {
+    if (!BANCO || redo || seenY) return;
+    const norm = c.norm;
+    if (!norm || norm.length < 2) return;
+    const b = BANCO.buscar(norm, 1)[0];
+    /* Frases muy cortas o que empiezan por "y"/"pero" suelen ser seguimientos del hilo: exigen más parecido (y no los contextuales). */
+    const nw = norm.split(' ').length, corta = nw <= 2, seguim = /^(y|pero|entonces|pues|o sea|a que|y eso)\b/.test(norm);
+    const min = Math.max(alto ? BANCO_ALTO : BANCO_MIN, corta ? 0.85 : nw === 3 ? 0.62 : 0, seguim ? 0.9 : 0);
+    if (!b || b.sim < min) return;
+    if ((corta || seguim || (nw <= 4 && b.sim < 0.9)) && CONTEXTUALES.has(b.id)) return;
+    if (alto && (CONTEXTUALES.has(b.id) || (/\?\s*$/.test(lastAnswer) && b.sim < 0.9))) return;
+    if (alto && personaReply(norm, (k, a) => a[0])) return; // preguntas en 2ª persona con regla de persona: gana la regla
+    const st = strength(norm);
+    if (st.cov >= BANCO_REGLA_FUERTE) return; // regla específica fuerte: gana la regla
+    const need = min + (BANCO_MAX - min) * (st.cov / BANCO_REGLA_FUERTE);
+    if (b.sim < need) return;
+    const it = b.intencion;
+    const hk = it.h === '-' ? null : (it.h || 'default');
+    let ans = pick('bx_' + it.id, it.a);
+    if (hk) { ans = withHook(ans, hk); pend = hk; } else pend = 'default';
+    lastKey = ''; uctx = null;
+    return finish(ans, true);
+  };
+  const etapa_banco_alto = bancoDe(true), etapa_banco = bancoDe(false);
   /* Pipeline: cada etapa devuelve una respuesta o nada (pasa a la siguiente). El orden es la prioridad. */
-  const ETAPAS = [etapa_entrada, etapa_fijas, etapa_ruido, etapa_aprende, etapa_minijuegos, etapa_saludo, etapa_direccion, etapa_pares, etapa_amigos, etapa_negacion, etapa_referencias, etapa_compuesto, etapa_entidades, etapa_persona, etapa_seguimiento, etapa_memoriaUsuario, etapa_reacciones, etapa_continuacion, etapa_recetas, etapa_erratasReceta, etapa_comprension, etapa_candidatos, etapa_erratas, etapa_entiendeLibre];
+  const ETAPAS = [etapa_entrada, etapa_fijas, etapa_ruido, etapa_aprende, etapa_minijuegos, etapa_saludo, etapa_direccion, etapa_pares, etapa_amigos, etapa_negacion, etapa_referencias, etapa_compuesto, etapa_memoriaUsuario, etapa_banco_alto, etapa_entidades, etapa_persona, etapa_seguimiento, etapa_reacciones, etapa_continuacion, etapa_recetas, etapa_banco, etapa_erratasReceta, etapa_comprension, etapa_candidatos, etapa_erratas, etapa_entiendeLibre];
   const bot = {
     imanolStreak: 0,
     daniStreak: 0,
