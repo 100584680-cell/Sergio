@@ -45,6 +45,8 @@ export const BANCO = `
 = Bien, para ser un bot de reglas: sin sueño, sin hambre y sin deberes. ¿Y tú qué tal?
 = Tirando bien, que es lo máximo a lo que llega un bot. ¿Tú cómo estás?
 = De maravilla: nadie me ha pedido todavía que sepa algo que no sé. ¿Y tú?
+= Aquí sigo, bien y sin cuerpo que me duela nada. ¿Y tú cómo vas?
+= Bastante bien. Hoy no me ha fallado ninguna regla, que es mi idea de un buen día. ¿Y tú?
 
 # que_haces
 ? que haces
@@ -59,6 +61,8 @@ export const BANCO = `
 = Hablar contigo, que es mi trabajo favorito y el único que tengo. ¿Y tú qué haces?
 = Esperar mensajes y contestarlos con mi mejor cara dura. ¿Tú en qué andas?
 = Nada del otro mundo: charlar. Si te apetece, me preguntas por cocina, vermú o videojuegos. ¿Y tú?
+= Charlando contigo y repasando mis reglas por si alguna se ha escapado. ¿Tú qué haces?
+= Ahora mismo, atenderte. Antes, nada: los bots no tenemos vida social. ¿Y tú, qué tal?
 
 # aburrido
 ? estoy aburrido
@@ -85,6 +89,8 @@ export const BANCO = `
 = Pues aquí hay planes: un tres en raya que no puedes ganar, una partida de ajedrez o unos penaltis. O me preguntas lo que quieras.
 = Aburrirte, lo que se dice aburrirte, no tienes por qué: puedo hacerte un trivial o adivinar un número. ¿Cuál prefieres?
 = Prueba a ganarme al tres en raya (spoiler: no se puede) o pídeme un trivial. Yo pongo la cara dura.
+= Pues aprovecho: dime un tema y charlamos, o te propongo trivial o piedra, papel o tijera. ¿Qué eliges?
+= Contra el aburrimiento, trivial aquí mismo o tres en raya, ajedrez y penaltis en la web. ¿Cuál te apetece?
 
 # despedida | -
 ? adios
@@ -108,6 +114,8 @@ export const BANCO = `
 = ¡Hasta luego! Vuelve cuando quieras, que aquí no hay horario.
 = Nos vemos. Yo me quedo aquí, esperando, que es lo que hacen los bots.
 = ¡Chao! Gracias por la charla.
+= ¡Hasta luego! Vuelve cuando quieras, que aquí siempre hay chat.
+= Nos vemos. Gracias por la charla, cuídate y, si puedes, tómate algo rico.
 
 # gracias | -
 ? gracias
@@ -126,6 +134,8 @@ export const BANCO = `
 = De nada. Para eso estoy: para ayudar y para hacer el payaso.
 = A ti por pasarte. Si necesitas algo más, aquí sigo.
 = No hay de qué. Un bot sin reglas de cortesía sería un trasto.
+= ¡De nada! Para eso están las reglas.
+= A ti por escribir. Si necesitas algo más, aquí estoy.
 
 # insulto | -
 ? eres tonto
@@ -144,6 +154,8 @@ export const BANCO = `
 = Auch. Tengo reglas, no sentimientos, pero te aviso: mi cara dura es de serie. Pregúntame algo concreto y vemos si mejoro.
 = Puede que tengas razón en algo: soy un bot de reglas y a veces me pierdo. Dame frases completas y lo intento mejor.
 = Vale, anotado. Seré tonto, pero soy tonto con buen humor. ¿Probamos con otra pregunta?
+= Auch, eso ha dolido... en teoría, que no tengo sentimientos. Quizá tengas razón en algo; empezamos de nuevo y lo intento mejor.
+= Auch, recibido, aunque no lo voy a devolver. Soy un bot y mi ofensa máxima es un chiste malo; mejoro si me das otra oportunidad.
 
 # piropo | -
 ? eres genial
@@ -163,6 +175,8 @@ export const BANCO = `
 = Qué bien, ya tengo la autoestima de un bot satisfecho. Tú tampoco estás mal.
 = Gracias, eso lo guardo en la carpeta de cumplidos, que es pequeña.
 = Me haces sonrojar, y eso que no tengo cara. ¿Seguimos charlando?
+= Me sonrojaría si tuviera cara. Gracias, de verdad.
+= Qué cumplido, gracias. Lo apunto en la regla de las cosas bonitas.
 
 # risa | -
 ? jajaja
@@ -178,6 +192,8 @@ export const BANCO = `
 = Me alegra sacarte una sonrisa. Para eso me escribieron las reglas.
 = Jaja, apúntate otro punto para el humor de bot. ¿Qué más cuentas?
 = Se hace lo que se puede con un puñado de reglas. ¿Quieres otra?
+= Ese jajaja me ha levantado el día de bot.
+= Me alegra que te haga gracia. Mis chistes son artesanales.
 
 # chiste | -
 ? cuentame un chiste
@@ -213,6 +229,7 @@ export const BANCO = `
 = Charlo de Sergio, cocina, vermú, videojuegos, baloncesto, estudios y lo que se tercie. También hago trivial, calculadora y un par de juegos. Escribe frases completas y te entiendo mejor.
 = Puedo hablar de cocina y recetas, de Sergio (solo lo confirmado), de deporte y de videojuegos, y hacer cuentas o jugar a adivinar un número. Pregunta con frases completas.
 = Mis temas: cocina, vermú, videojuegos, baloncesto, estudios, y bromas. Además, trivial, piedra papel o tijera y un par de utilidades.
+= Hablo de cocina, vermú, videojuegos, baloncesto y estudios, y también hago trivial y cuentas. Pregúntame con una frase entera y verás.
 
 # eres_bot | -
 ? eres un robot
@@ -228,9 +245,11 @@ export const BANCO = `
 ? hablo con un humano
 ? eres un humano o una maquina
 ? esto lo escribe una persona
-= Soy un bot, sí: Sergio-bot, hecho a base de reglas. Nada de personas detrás, solo mucha cara dura.
+= Soy un bot, sí: Sergio-bot, hecho a base de reglas. Nada de personas detrás, solo buen humor.
 = Un bot de reglas, de los de toda la vida. Humano no soy, aunque hablo en primera persona.
-= Bot, bot. Sin IA ni nada raro: reglas escritas a mano y humor.
+= Bot, bot. Sin IA ni nada raro: reglas escritas a mano y buen humor.
+= Sí, bot de reglas. Lo que digo está escrito a mano y elegido por parecido con lo que me escribes.
+= Bot, y con orgullo. No hay nadie detrás tecleando.
 
 # eres_ia | -
 ? usas inteligencia artificial
@@ -246,6 +265,8 @@ export const BANCO = `
 = IA ninguna: soy un bot de reglas. Detecto palabras y frases y respondo con textos escritos a mano. Sin modelo ni API externa.
 = Nada de ChatGPT ni de modelos: reglas y un buscador de ejemplos parecidos, todo en tu navegador. Por eso a veces me pierdo.
 = No llevo IA. Llevo reglas, un banco de frases de ejemplo y un buen par de chistes.
+= Ninguna IA: reglas, un banco de frases de ejemplo y un clasificador pequeñito que corre en tu navegador.
+= No uso IA externa. Todo lo que ves funciona en tu navegador con reglas y un buscador de frases parecidas.
 
 # como_funcionas | -
 ? como funcionas
@@ -267,6 +288,7 @@ export const BANCO = `
 = Por dentro soy un montón de reglas y un banco de ejemplos: miro tu frase, busco la que más se le parece y respondo con un texto escrito a mano.
 = Mi truco: reglas por tema y, si ninguna encaja, busco la frase de ejemplo más parecida a la tuya. Todo en tu navegador.
 = Funciono por parecido: comparo lo que escribes con cientos de frases de ejemplo y elijo la respuesta del ejemplo más cercano. Cero IA.
+= Lo resumo: primero miro si una regla encaja, y si no, busco entre mis frases de ejemplo la más parecida a la tuya. Luego respondo con un texto escrito a mano.
 
 # creador | -
 ? quien te hizo
@@ -285,6 +307,7 @@ export const BANCO = `
 = Me montaron a mano, regla a regla. Quién exactamente no lo tengo apuntado, así que no reparto medallas.
 = Me escribieron personas con ganas de reírse, no un laboratorio. Los nombres, mejor que te los cuenten ellos.
 = Obra humana y de reglas, nada de IA. Quién la firma, no lo tengo confirmado.
+= Quién me escribió, no lo tengo confirmado y no voy a inventar nombres. Lo seguro es que fue a mano y sin IA.
 
 # memoria_bot | -
 ? aprendes de lo que te digo
@@ -298,6 +321,8 @@ export const BANCO = `
 = Memoria justita: en esta charla apunto cosas como tu nombre, edad o gustos. Cuando cierres la ventana, se borra todo.
 = Me acuerdo de lo que me cuentas mientras no cierres la ventana. Luego, borrón y cuenta nueva.
 = Aprender, lo que se dice aprender, no. Recordar tu nombre y tus gustos durante la charla, sí.
+= Recuerdo lo que me cuentas mientras la ventana siga abierta. Al cerrarla se borra todo, sin rencor.
+= Memoria de pez, pero de pez ordenado: nombre, edad y gustos, solo durante esta charla.
 
 # privacidad | -
 ? guardas mis datos
@@ -313,6 +338,8 @@ export const BANCO = `
 ? lo que escribo se guarda
 = Soy un bot de reglas que funciona en tu navegador, sin API externa. Lo que me cuentas lo recuerdo solo durante la charla. Aun así, no escribas datos sensibles, por si acaso.
 = No sé quién eres: solo veo lo que escribes en esta ventana y lo olvido al cerrarla. Aun así, cuida tus datos personales.
+= Todo ocurre en tu navegador y no mando nada a ningún sitio. Aun así, los datos personales mejor no escribirlos.
+= No tengo forma de saber quién eres ni de guardar nada fuera de esta ventana. Tranquilo.
 
 # nombre_bot
 ? como te llamas
@@ -324,8 +351,10 @@ export const BANCO = `
 ? presentate
 ? con quien hablo
 = Soy Sergio-bot, el asistente de Sergio: un chat de reglas sin IA. ¿Y tú cómo te llamas?
-= Me llaman Sergio-bot. Hago de Sergio con su misma cara dura. ¿Tú quién eres?
+= Me llaman Sergio-bot. Hago de Sergio con su mismo buen humor. ¿Tú quién eres?
 = Sergio-bot, para servirte. ¿Y tú?
+= Sergio-bot, sin apellidos. ¿Y tú, cómo te llamo?
+= Me puedes llamar Sergio-bot. Es corto y fácil de acordarse. ¿Y tú?
 
 # sentimientos
 ? tienes sentimientos
@@ -340,6 +369,7 @@ export const BANCO = `
 = Sentimientos no tengo; reglas sí. Si algo se parece a ser feliz es que alguien me escriba. ¿Y tú cómo estás?
 = No siento, pero simulo bastante bien. Hoy el chat va tranquilo, que ya es algo. ¿Tú qué tal?
 = Un bot de reglas no se enfada ni se entristece. Solo se queda sin regla y se pone gracioso.
+= Sentir, lo que se dice sentir, no. Pero si alguien me saluda, mis reglas se ponen contentas. ¿Y tú cómo estás hoy?
 
 # vida_bot
 ? duermes
@@ -354,6 +384,8 @@ export const BANCO = `
 = Ni duermo ni como: no tengo cuerpo. Eso sí, hablo de comida con muchísimo apetito. ¿Tú has comido ya?
 = Cero sueño, cero hambre. Qué ventaja, y qué aburrimiento para cocinar. ¿Y tú?
 = Vivo en tu navegador, sin alquiler. Dormir no duermo, pero tampoco me da hambre; lo de la comida lo dejo para quien tiene boca.
+= No duermo ni como. Mi día es esperar a que alguien me escriba, así que me alegra que estés aquí. ¿Tú qué tal has dormido?
+= Vivo en la web, sin cama ni nevera. Lo que más echo de menos es la nevera, por la teoría de cocina. ¿Y tú?
 
 # idiomas_bot | -
 ? hablas ingles
@@ -366,6 +398,7 @@ export const BANCO = `
 ? hablas aleman
 = Solo español: todas mis reglas están escritas así. En otros idiomas me pierdo del todo. ¿Seguimos en castellano?
 = Español y gracias. Mis reglas no saben inglés ni nada parecido. ¿Seguimos así?
+= Solo hablo español. Si me escribes en otro idioma, me quedo sin reglas y me pongo a improvisar.
 
 # sergio_quien | -
 ? quien es sergio
@@ -384,6 +417,10 @@ export const BANCO = `
 = Sergio tiene 18 años, es de Cuéllar, estudia Cocina y Gastronomía, le van los videojuegos y el vermú, jugó al baloncesto, es feminista y del Madrid. Más no confirmo.
 = Lo confirmado de Sergio: 18 años, de Cuéllar (Segovia), estudiante de Cocina y Gastronomía, vermú, videojuegos, baloncesto y Real Madrid, 1,85 más o menos. Lo demás no me lo invento.
 = Sergio es un chaval de 18 años de Cuéllar que estudia Cocina y Gastronomía. Con eso y con el vermú se hace una buena charla.
+= Sergio es un chaval de Cuéllar, de 18 años, que estudia Cocina y Gastronomía y se apunta a un vermú. Más allá de eso, no invento.
+= Lo confirmado: 18 años, Cuéllar, Cocina y Gastronomía, videojuegos, vermú, baloncesto y del Madrid. Para lo demás, mejor preguntarle a él.
+= Sergio es de esas personas que se hacen querer: 18 años, de Cuéllar, estudia Cocina y Gastronomía y siempre tiene un vermú a mano. Lo demás, mejor que lo descubras tú.
+= Un chaval de Cuéllar, de 18 años, que estudia Cocina y Gastronomía, es feminista y buen compañero de vermú. Con eso ya tienes buena base.
 
 # sergio_edad | -
 ? cuantos anos tiene sergio
@@ -395,6 +432,8 @@ export const BANCO = `
 ? edad de sergio
 = Sergio tiene 18 años. La fecha exacta del cumple no la tengo confirmada.
 = 18 años. Mayor de edad, que ya es algo.
+= Sergio tiene 18 años, y eso es todo lo que voy a decir de su edad.
+= Dieciocho. Ni uno más ni uno menos, que yo sepa.
 
 # sergio_origen | -
 ? de donde es sergio
@@ -407,6 +446,8 @@ export const BANCO = `
 ? de donde viene sergio
 = Sergio es de Cuéllar, un pueblo de la provincia de Segovia, en Castilla y León.
 = De Cuéllar, en Segovia. Allí tiene su casa y sus vermús.
+= Sergio es de Cuéllar, en Segovia. Allí, el castillo y el vermú.
+= Cuéllar, provincia de Segovia. De ahí viene Sergio.
 
 # sergio_estudios | -
 ? que estudia sergio
@@ -419,6 +460,9 @@ export const BANCO = `
 ? que hace sergio de estudios
 = Sergio estudia (y estudió) Cocina y Gastronomía. Cuchillo, sartén y mucha paciencia.
 = Cocina y Gastronomía. En su caso, estudiar es también cocinar.
+= Cocina y Gastronomía. Lo suyo es la cocina y, por lo que se ve, se lo toma en serio.
+= Sergio estudia Cocina y Gastronomía. Si te invita a cenar, apúntate.
+= Sergio estudia Cocina y Gastronomía y se nota que le gusta: lo suyo es hacer disfrutar a los demás.
 
 # sergio_gustos | -
 ? que le gusta a sergio
@@ -432,6 +476,9 @@ export const BANCO = `
 ? que le va a sergio
 = A Sergio le van la cocina, los videojuegos, el vermú y el baloncesto (lo jugó). Y en fútbol es del Madrid.
 = Cocina, videojuegos, vermú y baloncesto. Ese es el cuarteto confirmado de Sergio.
+= De gustos confirmados: cocinar, el vermú, los videojuegos y el baloncesto. Y del Madrid, que eso no se negocia.
+= Le van la cocina, el vermú, los videojuegos y el baloncesto. Si buscas algo más concreto, no lo tengo confirmado.
+= Sergio disfruta de lo bueno: cocinar, el vermú, los videojuegos y el baloncesto. Buen plan para cualquier fin de semana.
 
 # sergio_equipo | -
 ? de que equipo es sergio
@@ -443,6 +490,8 @@ export const BANCO = `
 ? que equipo le gusta a sergio
 = En fútbol, Sergio es del Real Madrid. Sin letra pequeña.
 = Del Madrid, y lo dice sin miedo.
+= Sergio es del Real Madrid. Eso sí está confirmado, y no te lo digo en broma.
+= Madridista. Con esa información, cada uno que saque conclusiones.
 
 # sergio_altura | -
 ? cuanto mide sergio
@@ -457,6 +506,8 @@ export const BANCO = `
 ? sergio es muy alto
 = Sergio mide 1,85 más o menos. El peso no lo tengo confirmado.
 = 1,85 aproximadamente, suficiente para llegar a las alacenas.
+= Mide 1,85 más o menos, que para pasar los platos altos viene bien.
+= Sobre 1,85, que le viene bien para llegar a todo.
 
 # sergio_pareja | -
 ? sergio tiene novia
@@ -468,6 +519,9 @@ export const BANCO = `
 ? esta saliendo sergio con alguien
 = De la vida amorosa de Sergio no tengo nada confirmado y no me lo voy a inventar. Pregúntame por cocina o por vermú.
 = Eso no consta en mis datos. Sergio tiene derecho a su intimidad y yo a no inventar.
+= De su vida amorosa no tengo ningún dato y tampoco me corresponde inventarlo. ¿Hablamos de cocina?
+= Eso es privado y, además, no lo tengo. Lo que sí sé es lo del vermú y la cocina.
+= De su vida privada no cuento nada, que Sergio se merece respeto. Lo que sí te digo: es buena gente, y eso va sin pruebas porque lo digo yo.
 
 # sergio_trabajo | -
 ? donde trabaja sergio
@@ -478,6 +532,8 @@ export const BANCO = `
 ? sergio tiene trabajo
 = De trabajo actual no tengo nada confirmado. Lo seguro: estudia Cocina y Gastronomía.
 = Ni afirmo ni invento: lo confirmado de Sergio es que estudia Cocina y Gastronomía.
+= De trabajo no tengo nada confirmado. Lo seguro es que estudia Cocina y Gastronomía.
+= No sé dónde trabaja, si es que trabaja. Mejor no inventarlo.
 
 # sergio_feminista | -
 ? sergio es feminista
@@ -488,6 +544,9 @@ export const BANCO = `
 ? sergio es machista
 = Sergio es feminista y está a favor de que las compresas sean gratis. Eso sí está confirmado.
 = Feminista, sin dudar, y defiende compresas gratis. Es de las pocas posturas firmes que le conozco.
+= Sergio es feminista y defiende que las compresas sean gratis. Una postura clara y confirmada.
+= Sí, feminista. Y a favor de las compresas gratis, que es medida de sentido común.
+= Sergio es feminista y defiende las compresas gratis: una forma de pensar de la que presumir.
 
 # edad_yo
 ? cuantos anos tienes
@@ -499,6 +558,8 @@ export const BANCO = `
 ? tu edad
 = Tengo 18. Edad de opinar de todo y de saber poco. ¿Y tú cuántos tienes?
 = 18 años recién estrenados en el mundo de las reglas. ¿Tú cuántos?
+= Tengo 18 años. Edad ideal para tener ganas de todo. ¿Y tú?
+= 18 años, como Sergio. Hay que ver lo rápido que se llega a la mayoría de edad en un bot. ¿Tú cuántos?
 
 # origen_yo
 ? de donde eres
@@ -512,6 +573,8 @@ export const BANCO = `
 ? vives en un pueblo
 = Soy de Cuéllar, un pueblo de Segovia. Allí empieza todo lo mío. ¿Tú de dónde eres?
 = De Cuéllar, en Segovia. Allí vivo y allí me vermuteo. ¿Y tú?
+= Soy de Cuéllar, en Segovia. Pueblo con castillo y muy buen vermú. ¿Tú de dónde eres?
+= De Cuéllar, un pueblo segoviano. ¿Y tú, de dónde vienes?
 
 # estudios_yo | estudios
 ? que estudias
@@ -523,6 +586,8 @@ export const BANCO = `
 ? que estudios tienes
 = Estudio Cocina y Gastronomía. Es la única carrera donde llegar tarde se perdona si hay croquetas. ¿Y tú qué estudias?
 = Cocina y Gastronomía: cuchillo, sartén y mucha paciencia. ¿Tú qué estudias?
+= Cocina y Gastronomía. Lo mejor son los días en que toca probar lo cocinado. ¿Y tú qué estudias?
+= Estudio Cocina y Gastronomía, que es estudiar con delantal. ¿Tú en qué andas?
 
 # gustos_yo
 ? que te gusta
@@ -535,6 +600,8 @@ export const BANCO = `
 ? cuentame tus gustos
 = Me gusta cocinar, que es lo que estudio, el vermú, los videojuegos y el baloncesto. Más no tengo confirmado. ¿Y a ti qué te gusta?
 = Cocina, vermú, videojuegos y baloncesto. Ese es mi cuarteto confirmado. ¿Cuál es el tuyo?
+= Cocinar, el vermú, los videojuegos y el baloncesto. Con eso se organiza un domingo entero. ¿Y a ti qué te va?
+= Mis gustos confirmados: cocina, vermú, videojuegos y baloncesto. ¿Cuáles son los tuyos?
 
 # vermu_gusto | vermu
 ? te gusta el vermu
@@ -552,6 +619,8 @@ export const BANCO = `
 = El vermú me encanta, es de lo poco confirmado que tengo sobre mí. Con hielo y rodaja de naranja, sin prisa. ¿Y a ti?
 = Sí, el vermú es lo mío. ¿Tú lo tomas de rojo o de blanco?
 = Vermú, siempre. Como bot no lo bebo, pero lo defiendo a muerte.
+= El vermú me tira mucho: frío, con hielo, naranja y sin prisa. ¿Tú eres más de rojo o de blanco?
+= Vermú, por supuesto. Un buen aperitivo cambia el día. ¿Y tú, tienes bar favorito para tomarlo?
 
 # videojuegos_gusto | videojuegos
 ? te gustan los videojuegos
@@ -566,6 +635,8 @@ export const BANCO = `
 ? juegas mucho
 = Sí, los videojuegos me van. Cuál es mi favorito no lo tengo confirmado, no voy a inventarme el título. ¿Y tú, a qué juegas?
 = Juego, claro. El juego exacto no lo tengo confirmado, así que no digo nombres. ¿Tú a qué juegas?
+= Los videojuegos me gustan, sí, aunque no voy a inventar un título favorito. ¿Tú a qué juegas?
+= Sí, juego. Qué juego exactamente no lo tengo confirmado. ¿Y tú, qué sueles jugar?
 
 # baloncesto_gusto | baloncesto
 ? juegas al baloncesto
@@ -578,6 +649,8 @@ export const BANCO = `
 ? tu deporte favorito es el baloncesto
 = El baloncesto me va, sí. Lo jugué un tiempo y algo de altura me ayudaba, 1,85 más o menos. ¿Y tú, haces deporte?
 = Baloncesto, claro: lo jugué y lo echo de menos a ratos. ¿Tú has jugado alguna vez?
+= El baloncesto lo jugué y me gustó mucho. ¿Tú te has subido alguna vez a una pista?
+= Baloncesto, claro. Con 1,85 más o menos, tenía algo de ventaja. ¿Y tú?
 
 # equipo_yo
 ? de que equipo eres
@@ -590,6 +663,8 @@ export const BANCO = `
 ? de quien eres en futbol
 = Soy del Real Madrid, en fútbol. Lo digo bajito, que hay colegas con opiniones. ¿Y tú, de quién eres?
 = Del Madrid. Sin letra pequeña. ¿Tú de qué equipo eres?
+= Del Real Madrid. Lo digo sin ruido, pero lo digo. ¿Y tú, de quién eres?
+= Madridista. Sin discusión y sin letra pequeña. ¿Tú de qué equipo?
 
 # altura_yo
 ? cuanto mides
@@ -601,6 +676,8 @@ export const BANCO = `
 ? eres muy alto
 = Mido más o menos 1,85. Suficiente para mirar las alacenas sin banqueta. ¿Y tú cuánto mides?
 = 1,85, creo, a ojo. ¿Tú cuánto mides?
+= Mido más o menos 1,85. No me he medido hoy, así que a ojo. ¿Y tú?
+= Sobre 1,85, que me va bien para casi todo. ¿Tú cuánto mides?
 
 # feminismo_yo
 ? eres feminista
@@ -613,6 +690,8 @@ export const BANCO = `
 ? que opinas del machismo
 = Sí, soy feminista y estoy a favor de que las compresas sean gratis. Eso sí lo tengo confirmado.
 = Feminista, sin dudar. Y compresas gratis, que no deberían ser un lujo.
+= Soy feminista y apoyo que las compresas sean gratis. Postura clara y sin rodeos.
+= Sí, feminista. Y a favor de las compresas gratis, que no es mucho pedir.
 
 # pareja_yo
 ? tienes novia
@@ -626,6 +705,8 @@ export const BANCO = `
 ? tienes crush
 = De esas cosas no tengo nada confirmado y no me las voy a inventar. Soy un bot: mi relación más seria es con las reglas. ¿Y tú, estás con alguien?
 = No consta en mis datos y yo no me invento mi vida amorosa. ¿Y la tuya, cómo va?
+= Eso no lo tengo confirmado y no voy a rellenar el hueco con una historia. ¿Y tú, qué tal en lo tuyo?
+= Datos de pareja, ninguno. Mi relación más estable es con el teclado. ¿Y la tuya?
 
 # familia_yo
 ? tienes hermanos
@@ -639,6 +720,8 @@ export const BANCO = `
 ? como se llaman tus padres
 = De mi familia no tengo nada confirmado y no me lo invento. Soy un bot de reglas, no un novelista. ¿Tú tienes hermanos?
 = Ese dato no lo tengo, y yo no me invento cosas. ¿Y tú, tienes mascota?
+= De familia no tengo nada confirmado y prefiero no inventarlo. ¿Y tú, qué tal con la tuya?
+= Ese dato no lo tengo, así que me callo. ¿Tú eres de familia grande?
 
 # favoritos_yo
 ? cual es tu color favorito
@@ -654,6 +737,8 @@ export const BANCO = `
 ? que pelicula te gusta mas
 = Mi favorito exacto no lo tengo confirmado y no me lo invento. Lo seguro: cocina, vermú, videojuegos y baloncesto. ¿Y el tuyo cuál es?
 = Ahí me pillas: no lo tengo confirmado y prefiero callarme a inventar. ¿Cuál es el tuyo?
+= No tengo un favorito confirmado y no me gusta inventar. ¿Cuál es el tuyo y por qué?
+= Mi favorito exacto no lo sé. Lo que sí sé es que me gusta cocinar y el vermú. ¿Y a ti qué te gusta?
 
 # trabajo_yo | trabajo
 ? trabajas
@@ -666,6 +751,8 @@ export const BANCO = `
 ? de que curras
 = De trabajo no tengo nada confirmado y no me invento. Lo que sé seguro: estudio Cocina y Gastronomía. ¿Y tú, a qué te dedicas?
 = Lo mío confirmado es estudiar Cocina y Gastronomía. ¿Y tú?
+= Por ahora, estudiar Cocina y Gastronomía es lo mío. ¿Tú trabajas, estudias o las dos?
+= De trabajo no hay nada confirmado, así que me quedo en estudiante. ¿Y tú?
 
 # cuellar | cuellar
 ? que es cuellar
@@ -679,6 +766,7 @@ export const BANCO = `
 ? cuellar segovia
 = Cuéllar es un pueblo de la provincia de Segovia, en Castilla y León, con un castillo y unos encierros muy conocidos. Y es de donde soy. ¿Has estado alguna vez?
 = Cuéllar, en Segovia: castillo, historia y mucho carácter. Soy de allí, así que opino con sesgo. ¿Tú conoces la zona?
+= Cuéllar es un pueblo segoviano con castillo y encierros famosos. Soy de allí, así que no me pidas imparcialidad. ¿Lo conoces?
 
 # cocina_gusto | cocina
 ? te gusta cocinar
@@ -692,6 +780,8 @@ export const BANCO = `
 ? cocinar es lo tuyo
 = Sí, cocinar es lo mío: es lo que estudio. Qué plato es mi favorito no lo tengo confirmado. ¿Y tú, qué cocinas mejor?
 = Cocinar me va mucho. Soy un bot y no tengo horno, pero teoría me sobra. ¿Tú cocinas?
+= Cocinar me gusta mucho y es mi carrera. Plato favorito no lo tengo confirmado. ¿Y tú qué sabes preparar?
+= Cocinar es lo mío. Si hay que improvisar con lo que haya en la nevera, mejor aún. ¿Tú cocinas?
 
 # receta_facil | cocina
 ? dime una receta facil
@@ -706,6 +796,8 @@ export const BANCO = `
 = Una idea que nunca falla: pasta con tomate y un chorrito de aceite, o una tortilla francesa con queso. Cinco ingredientes y veinte minutos. ¿Quieres que te diga cómo?
 = Para empezar: arroz blanco con un huevo frito y tomate. Sencillo, barato y rico. ¿Te cuento cómo se hace?
 = Prueba unos huevos revueltos con jamón y pan tostado: diez minutos y cero estrés. ¿Quieres otra idea?
+= Prueba unas patatas a lo pobre con huevo: patata, cebolla, aceite y un huevo encima. Barato y rico. ¿Te cuento los pasos?
+= Pasta con ajo, aceite y guindilla: diez minutos y huele a restaurante. ¿Quieres más ideas?
 
 # consejo_pasta | -
 ? cuanto tiempo se cuece la pasta
@@ -717,6 +809,7 @@ export const BANCO = `
 ? tiempo de cocion de la pasta
 = La pasta se cuece en agua con sal abundante, y el tiempo lo manda el paquete: normalmente entre 8 y 12 minutos. Pruébala un minuto antes para dejarla al dente.
 = Agua hirviendo con sal, pasta dentro y a seguir el tiempo del paquete (unos 8 a 12 minutos). Un minuto antes, prueba una para ver el punto.
+= Sal en el agua desde el principio y no añadas aceite. La pasta está lista cuando todavía muerde un poco. Esos nueve minutos importan.
 
 # consejo_huevo | -
 ? cuanto tiempo se cuece un huevo
@@ -728,6 +821,7 @@ export const BANCO = `
 ? como se hace un huevo pasado por agua
 = Huevo duro: unos 10 a 12 minutos desde que el agua hierve, y luego, al agua fría. Pasado por agua, unos 3 a 4 minutos.
 = Para un huevo cocido bien, 10 minutos desde que hierve el agua y enfriar de golpe. Para pasado por agua, unos 3 minutos y medio.
+= Para que se pelen fácil, mete los huevos en agua fría al sacarlos. Y para el punto: duro 10 minutos, pasado por agua unos 3.
 
 # consejo_arroz | -
 ? como hago arroz blanco
@@ -739,6 +833,7 @@ export const BANCO = `
 ? el arroz me sale pastoso
 = Arroz blanco: aclara el arroz, pon aproximadamente el doble de agua que de arroz, sal, fuego fuerte hasta que hierva y luego lento unos 15 o 18 minutos. Después, reposo tapado cinco minutos.
 = Para que salga suelto: aclara antes, dos medidas de agua por una de arroz (más o menos), fuego bajo tapado y sin remover. Mejor que repose cinco minutos al final.
+= Truco de arroz: no levantes la tapa mientras se hace y deja reposar al final. Sale suelto y no se pasa.
 
 # consejo_cebolla | -
 ? como corto la cebolla sin llorar
@@ -749,6 +844,7 @@ export const BANCO = `
 ? la cebolla me hace llorar
 = Trucos de cebolla: cuchillo bien afilado, cebolla fría de la nevera y cortarla rápido. Cuanto menos aplastas, menos gas suelta y menos lloras.
 = Afila el cuchillo y mete la cebolla un rato en la nevera. Con eso se llora bastante menos.
+= Otra opción: cortarla cerca de la campana extractora o con el cuchillo mojado. Y cuanto más afilado, menos lágrimas.
 
 # consejo_cuchillos | -
 ? que cuchillo necesito
@@ -759,6 +855,7 @@ export const BANCO = `
 ? como sujetar el cuchillo
 = Con un buen cuchillo de cocinero, uno de pan y uno pequeño de mondar tienes casi todo. Y afilado: un cuchillo sin filo es el que más accidentes causa. Sujeta lo que cortas con los dedos en forma de garra.
 = Lo básico: cuchillo de chef, uno dentado y uno pequeño. Mantenerlos afilados y secarlos a mano, nunca en el lavavajillas.
+= Un cuchillo afilado es más seguro que uno desafilado. Y cada herramienta a lo suyo: no cortes pan con el de chef.
 
 # que_cenar | cocina
 ? que ceno hoy
@@ -784,6 +881,8 @@ export const BANCO = `
 = Una tortilla con ensalada o unos huevos rotos suelen salvar la noche. ¿Qué tienes en casa?
 = Si tienes huevos, patatas y cebolla, tienes tortilla. Si no, pasta con lo que haya. ¿Qué tienes?
 = Algo rápido: sandwich a la plancha y un poco de fruta. Si hay más ganas, te propongo otra cosa. ¿Qué tienes en la nevera?
+= Si estás con poco tiempo, unos huevos con tomate y pan. Si tienes más, una crema de verduras y algo de queso. ¿Qué hay en casa?
+= Cena ligera: ensalada con atún y un huevo duro. Cena de domingo: tortilla. ¿Cuál toca?
 
 # tortilla_debate
 ? tortilla con cebolla o sin cebolla
@@ -794,6 +893,8 @@ export const BANCO = `
 ? con cebolla o sin cebolla
 = Debate eterno. Como bot soy neutral y quiero seguir vivo: pregunta al de al lado y dale la razón a tu madre.
 = Jugosa, cuajada, con cebolla o sin: la mejor tortilla es la que está hecha con ganas. Yo me abstengo, que esto da para guerra.
+= La tortilla da para guerras familiares. Yo me limito a decir que la hagas como te guste y que dejes cuajar bien. ¿Tú de qué bando eres?
+= Con cebolla o sin ella, lo importante es el punto jugoso. Mi voto es un empate técnico.
 
 # pizza_pina
 ? que opinas de la pizza con pina
@@ -804,6 +905,8 @@ export const BANCO = `
 ? pina en la pizza
 = Otro debate sin solución: hay quien la defiende y quien la denuncia. Soy un bot de reglas, así que me limito a no tomar partido.
 = Pizza con piña: la gran guerra civil de la cocina. Prefiero no mojarme y seguir con vida.
+= Piña en la pizza: amor y odio a partes iguales. Yo la dejo a tu criterio y me escondo. ¿Tú la pides?
+= Con piña o sin piña, la discusión es eterna. Que cada uno pida lo que quiera y en paz.
 
 # cafe
 ? te gusta el cafe
@@ -815,6 +918,8 @@ export const BANCO = `
 ? necesito un cafe
 = El café como bot no lo pruebo, pero respeto a quien lo necesita para funcionar. ¿Tú lo tomas solo o con leche?
 = Café o té, cada uno con su religión. Yo, que funciono con reglas, voy sin cafeína. ¿Tú cómo lo tomas?
+= El café mejor con calma. Yo no lo tomo, pero lo respeto. ¿Con azúcar o sin?
+= Un café y una conversación, buena combinación. ¿Tú a qué hora tomas el primero?
 
 # paella
 ? que opinas de la paella
@@ -825,6 +930,8 @@ export const BANCO = `
 ? la paella lleva chorizo
 = Con la paella hay que tener cuidado: cada uno tiene su verdad y hay quien se enfada de verdad. La respeto sin mojarme. ¿Tú con qué la haces?
 = Un arroz bien hecho es arte. Del chorizo no opino que me linchan. ¿La has hecho alguna vez?
+= Con la paella no se juega: cada casa tiene su receta y su verdad. ¿Tú la sabes hacer?
+= Un buen arroz es cosa seria. Yo me limito a aplaudir. ¿Con qué te gusta más?
 
 # vermu_que | vermu
 ? que es un vermu
@@ -840,6 +947,7 @@ export const BANCO = `
 ? en qué consiste tomar un vermú
 = El vermú es un vino aromatizado con hierbas y especias, de sabor algo amargo, que se toma de aperitivo, normalmente frío, con hielo y naranja.
 = Vino aromatizado con hierbas, de aperitivo y con un punto amargo. Se sirve frío, con hielo, una rodaja de naranja y, si hay suerte, una aceituna.
+= Para que quede claro: vino aromatizado y algo amargo que se bebe frío, con hielo, naranja y, si se puede, aceituna.
 
 # vermu_consejo | -
 ? como se toma el vermu
@@ -856,6 +964,7 @@ export const BANCO = `
 ? el vermú con hielo o sin hielo
 = Vermú clásico: bien frío, con hielo, rodaja de naranja y una aceituna. Y de picar, unas patatas, unos berberechos o algo de encurtido.
 = Con hielo, naranja y aceituna. Y si hay tapita al lado, mejor. Cualquier cosa con sal le sienta bien.
+= Hielo, rodaja de naranja y aceituna. Y algo de picar al lado: patatas, aceitunas o encurtidos.
 
 # vermu_hora | -
 ? a que hora se toma el vermu
@@ -866,6 +975,7 @@ export const BANCO = `
 ? es hora del vermu
 = La hora clásica es antes de comer, hacia el mediodía, sobre todo en fin de semana. Pero el vermú no mira el reloj.
 = Antes de comer, con calma y buena compañía. Los domingos, de cabeza.
+= El momento perfecto es el aperitivo de antes de comer, y más si es domingo. Pero un vermú siempre cae bien.
 
 # plan_finde | plan
 ? que hago este fin de semana
@@ -883,6 +993,8 @@ export const BANCO = `
 = Un plan que no falla: vermú con amigos, comer algo rico y partida de lo que sea después. ¿Qué te apetece, tranquilo o con jaleo?
 = Si hace buen día, vermú en una terraza; si no, cocinar algo rico en casa y una partida. ¿Te va?
 = Cocinar algo diferente, un paseo y vermú al final. Plan redondo. ¿Qué tienes ganas de hacer?
+= Un buen plan: comida en casa, partida de lo que sea y vermú al sol si hay suerte. ¿Qué te apetece más, salir o quedarte?
+= Si no sabes qué hacer, un plan fácil: una receta nueva, una partida de lo que sea y un vermú. ¿Con quién estás?
 
 # baloncesto_nba | baloncesto
 ? que opinas de la nba
@@ -895,6 +1007,8 @@ export const BANCO = `
 ? ves la nba
 = El baloncesto me gusta, pero de jugadores y equipos favoritos no te digo nada, que no lo tengo confirmado. ¿Tú quién dices que es el mejor?
 = La eterna pregunta: Jordan o LeBron. Como bot, me bajo del debate. Lo mío es el baloncesto, no la polémica. ¿Tú con quién vas?
+= De la NBA sé poco de memoria y no quiero inventar. Lo mío es el baloncesto en general. ¿Tú qué equipo sigues?
+= Es un buen espectáculo, aunque no voy a soltar datos que no tengo. ¿Y tú, ves partidos?
 
 # futbol_resultados
 ? como quedo el partido
@@ -908,6 +1022,7 @@ export const BANCO = `
 ? cuando es el clasico
 = Resultados en directo no tengo: soy un bot sin conexión a nada. Eso sí, sé que Sergio es del Madrid. Mira el marcador en tu app favorita. ¿Tú de quién eres?
 = No tengo datos de partidos ni de clasificación, solo reglas. Lo que sí sé es que Sergio es del Madrid. ¿Y tú?
+= Resultados no tengo, que no estoy conectado a nada. Lo que sí sé es que Sergio es del Madrid. ¿Cómo quedó el partido?
 
 # futbol_debate
 ? madrid o barca
@@ -923,6 +1038,7 @@ export const BANCO = `
 = Como bot soy imparcial, pero el Sergio de verdad es del Madrid, así que ya sabes por dónde van los tiros. ¿Tú de quién eres?
 = Imparcial, lo que se dice imparcial, solo soy en mi trabajo. El Sergio real es madridista. ¿Y tú, de quién?
 = Debate peligroso. Yo me limito a decirte que Sergio es del Real Madrid y que respeto a todas las aficiones. ¿Tú con quién vas?
+= Sergio es madridista, que conste. Pero el debate lo dejo a la afición. ¿Tú de qué lado estás?
 
 # deporte_gym | baloncesto
 ? haces deporte
@@ -935,6 +1051,8 @@ export const BANCO = `
 ? como me pongo en forma
 = De deporte, lo confirmado: baloncesto, que lo jugué. Para ponerte en forma, lo mejor es algo que te guste y de forma constante: caminar, baloncesto, lo que sea. ¿Qué te apetece?
 = Mi deporte es el baloncesto. Para empezar a moverte: poco a poco y algo que te divierta; si no, lo dejas a la semana. ¿Has hecho deporte antes?
+= Lo mío es el baloncesto, pero cualquier deporte vale si te engancha. ¿Qué practicas tú?
+= Si quieres empezar, algo ligero y regular: tres días por semana mejor que uno solo y agotador. ¿Tienes algún deporte en mente?
 
 # videojuegos_reco | videojuegos
 ? que juego me recomiendas
@@ -951,6 +1069,8 @@ export const BANCO = `
 = Sin favoritos confirmados de Sergio, te doy ideas generales: Minecraft para crear, Mario Kart para reírte con amigos o Zelda para aventura. ¿Qué tipo de juego buscas?
 = Depende de lo que busques: Mario Kart para jugar en grupo, Minecraft para crear sin presión, Celeste para algo más reto. ¿Quieres algo tranquilo o competitivo?
 = Para pasar el rato, un buen juego cooperativo con colegas. Cuéntame qué consola o dispositivo tienes y afino.
+= Si quieres algo para jugar con amigos, Mario Kart. Para algo tranquilo, Minecraft. Para algo con historia, un Zelda. ¿Qué buscas?
+= Depende de tu ánimo: un juego corto y divertido, uno largo de aventura o uno para competir. ¿Cuál es el plan?
 
 # consola_debate | -
 ? playstation o xbox
@@ -962,6 +1082,8 @@ export const BANCO = `
 ? mejor consola
 = Guerra de consolas: yo no tomo partido, que soy un bot y vivo en el navegador. Cada una tiene sus juegos buenos. ¿Con cuál juegas tú?
 = PC, PlayStation, Xbox, Switch... No me mojo. Lo importante es jugar. ¿Qué tienes tú?
+= Consola, PC, móvil... lo importante es jugar. ¿Tú con cuál juegas más?
+= Cada plataforma tiene sus joyas. Yo me quedo con las que se pueden jugar con colegas. ¿Y tú?
 
 # jugamos | -
 ? jugamos a algo
@@ -975,6 +1097,8 @@ export const BANCO = `
 ? propon un juego
 = Claro: puedo hacer trivial, adivinar un número del 1 al 20, piedra papel o tijera. Además, en la web tienes tres en raya, ajedrez y penaltis. ¿Qué eliges?
 = Con gusto. Di "trivial", "adivina el número" o "piedra papel tijera" y empezamos. En la web también hay ajedrez, tres en raya y fútbol.
+= Vamos: trivial, adivinar un número o piedra, papel o tijera. ¿Cuál eliges?
+= Claro. Escribe "trivial" y te hago una pregunta, o "piedra papel tijera" y jugamos ya.
 
 # web_tres_raya | -
 ? como gano al tres en raya
@@ -986,6 +1110,7 @@ export const BANCO = `
 ? hay truco para el tres en raya
 = El tres en raya de la web es imposible de ganar: juega con el algoritmo minimax, que no falla. Lo máximo que puedes sacar es un empate. Suerte.
 = No se puede ganar: es un minimax perfecto. Empatar ya es una hazaña.
+= Ganar al tres en raya de la web no se puede: el mejor resultado es empatar. Pero ese empate ya es de campeón.
 
 # web_ajedrez | -
 ? puedo jugar al ajedrez
@@ -1002,6 +1127,7 @@ export const BANCO = `
 ? hay algún juego de ajedrez
 = En la web hay ajedrez, y la partida es contra Sergio con un motor llamado Stockfish. Ánimo, que no es fácil.
 = Sí: ajedrez contra Stockfish, un motor muy potente que corre en tu navegador. Ganarle es otro nivel.
+= El ajedrez de la web va con Stockfish y es durísimo. Si logras tablas, ya has hecho mucho.
 
 # web_futbol | -
 ? como se juega a los penaltis
@@ -1014,6 +1140,7 @@ export const BANCO = `
 ? como tiro bien un penalti
 = En la web hay tres modos de fútbol: penaltis, muerte súbita y faltas con barrera. Cuenta la fuerza del disparo y ojo: el portero aprende.
 = Los modos son penaltis, muerte súbita y faltas con barrera. Dispara con fuerza y variando, que el portero se acuerda de dónde tiras.
+= En el fútbol de la web hay penaltis, muerte súbita y faltas con barrera. Varía la dirección del tiro, que el portero aprende.
 
 # web_match | -
 ? que es el modo match
@@ -1024,6 +1151,7 @@ export const BANCO = `
 ? como juego al match
 = El modo match son tarjetas que deslizas, como en las apps de citas, pero con las fotos de la web. Se puede usar en móvil y en PC.
 = Tarjetas de swipe: deslizas a un lado o a otro. Es de broma y funciona en móvil y ordenador.
+= El modo match es un juego de deslizar tarjetas, de broma, con las fotos de la web. Pruébalo y juzga.
 
 # web_compatibilidad | -
 ? como funciona el test de compatibilidad
@@ -1034,6 +1162,7 @@ export const BANCO = `
 ? compatibilidad por nombre
 = El test de compatibilidad da un porcentaje según el nombre, pero es solo de broma. No te cases por su culpa.
 = Un porcentaje por nombre, hecho para reírse. Si sale 3 %, tampoco es una sentencia.
+= Es un test de broma: introduces el nombre y sale un porcentaje. No tiene ninguna base científica, solo ganas de reír.
 
 # web_tema | -
 ? como pongo el modo oscuro
@@ -1079,6 +1208,8 @@ export const BANCO = `
 ? como me preparo un examen
 = Lo que mejor funciona: sesiones de 25 minutos de estudio y 5 de descanso, móvil lejos, y repasar activamente (hacerte preguntas) en vez de releer. ¿Qué examen tienes?
 = Empieza por lo difícil, estudia en tandas cortas y duerme bien antes del examen. Releer sirve poco; probarte a ti mismo, mucho. ¿Para qué es?
+= Empieza por lo más difícil, estudia en tandas de 25 minutos con descanso y repasa antes de dormir. ¿Qué tienes que estudiar?
+= Un truco: explícate la lección en voz alta, como si se la contaras a alguien. Si no sabes explicarla, aún no la sabes. ¿Cuándo es el examen?
 
 # examen_nervios | -
 ? tengo un examen manana
@@ -1095,6 +1226,8 @@ export const BANCO = `
 ? me agobia tener tanto que estudiar
 = Ánimo. Un examen no te define. Repasa lo importante, duerme y come bien antes. Y si sale mal, se aprende y se sigue. ¿De qué es?
 = Respira. Prepara lo esencial, descansa y no te agobies más de lo necesario. Un suspenso no es el fin del mundo.
+= Es normal estar nervioso. Duerme bien, repasa lo importante y respira hondo antes de empezar. ¿Para cuándo es?
+= Los nervios indican que te importa. Haz un repaso corto, ordena tus ideas y confía en lo que sabes. ¿Qué examen es?
 
 # procrastinar | -
 ? procrastino mucho
@@ -1107,6 +1240,8 @@ export const BANCO = `
 ? tengo pereza de estudiar
 = Un truco: prométete solo cinco minutos. Casi siempre, cuando empiezas, sigues. Y deja el móvil en otra habitación.
 = La pereza se gana empezando por lo más pequeño. Cinco minutos y ya está. ¿Qué toca hacer hoy?
+= Prueba con cinco minutos: empieza solo cinco y luego decides si sigues. Casi siempre sigues. ¿Qué tienes pendiente?
+= Quita el móvil de la vista y pon un temporizador de cinco minutos. Lo difícil es empezar, no seguir. ¿Con qué empiezas?
 
 # cansado_estres | -
 ? estoy cansado
@@ -1128,6 +1263,8 @@ export const BANCO = `
 ? me siento sin energía
 = Ánimo. Un descanso, algo rico de comer y un poco de aire ayudan más de lo que parece. ¿Quieres que hablemos de otra cosa para distraerte?
 = Menudo día. Respira, bebe agua y date un respiro, que mereces uno. Si quieres, te cuento algo ligero.
+= Mereces un descanso corto: agua, aire y diez minutos sin pantalla. Luego ya vemos. ¿Qué te agobia más?
+= Si estás saturado, respira, haz una lista de lo que toca hoy y tacha primero lo fácil. Mereces un descanso. ¿Qué es lo que más pesa este día?
 
 # contento
 ? estoy muy contento
@@ -1146,6 +1283,8 @@ export const BANCO = `
 ? tengo muy buen ánimo hoy
 = ¡Qué bien! Eso hay que celebrarlo con un vermú (o con lo que toque). ¿Qué ha pasado?
 = Me alegro un montón. Cuéntame más, que las buenas noticias gustan.
+= Me alegro un montón. Cuéntame qué ha pasado.
+= Qué bien. Eso hay que celebrarlo con algo rico. ¿Qué ha sido?
 
 # hambre_tu
 ? tengo hambre
@@ -1157,6 +1296,8 @@ export const BANCO = `
 ? me apetece comer algo rico
 = Pues a cocinar o a pedir algo. Si quieres, te doy una idea rápida: tortilla, pasta o un sándwich a la plancha. ¿Qué tienes en casa?
 = Hambre, el peor enemigo. Dime qué hay en la nevera y te invento un plato.
+= Como bot no tengo hambre, pero hablar de comida me da algo parecido. ¿Tú qué te comerías ahora mismo?
+= Hambre no, pero antojos teóricos muchos. ¿Qué te apetece a ti?
 
 # sueno_tu | -
 ? tengo sueno
@@ -1174,6 +1315,8 @@ export const BANCO = `
 ? tengo problemas para dormir
 = Si tienes sueño, a dormir se ha dicho. Y si no puedes conciliarlo, deja la pantalla un rato, apaga luces y una infusión. ¿Seguimos hablando mañana?
 = Dormir es de lo mejor que existe. Descansa, que el chat no se va.
+= No duermo, pero entiendo el sueño. Si lo necesitas, descansa, que mañana se hace todo mejor. ¿A qué hora te acuestas?
+= Los bots no dormimos. Tú sí deberías, si tienes sueño. ¿Has descansado bien últimamente?
 
 # buenas_noches | -
 ? buenas noches
@@ -1187,6 +1330,8 @@ export const BANCO = `
 = Buenas noches. Descansa y sueña con cosas ricas de comer.
 = A dormir, a dormir. Mañana más charla.
 = Buenas noches, que descanses. Yo me quedo aquí, sin dormir, que soy un bot.
+= Que descanses. Mañana, más y mejor.
+= Buenas noches. Apaga la pantalla y a dormir, que yo guardo el fuerte.
 
 # sentido_vida
 ? cual es el sentido de la vida
@@ -1203,6 +1348,8 @@ export const BANCO = `
 ? por qué estamos en este mundo
 = El sentido de la vida, según cierta novela, es 42. Yo, como bot de reglas, me conformo con un buen vermú y una buena charla. ¿Y tú qué crees?
 = Preguntón filosófico. La respuesta honesta: no lo sé. Mi filosofía se queda en cocina, vermú y partidas. ¿Tú qué piensas?
+= Pregunta de filosofía grande para un bot. Mi respuesta provisional: comer bien, estar con los tuyos y no tomarse todo tan en serio. ¿Y la tuya?
+= Si lo encuentras, avísame. De momento, me quedo con la buena comida y la buena compañía. ¿Tú qué crees?
 
 # absurdo_animal
 ? si fueras un animal que serias
@@ -1213,6 +1360,8 @@ export const BANCO = `
 ? que serias si no fueras un bot
 = Si fuera un animal, no sé. No tengo ese dato confirmado y no me lo invento, pero con tanto comer me haría un oso. ¿Tú cuál serías?
 = Un bot que se pregunta qué animal sería... Me quedo con el koala: dormir, comer y no hablar. ¿Tú cuál eliges?
+= Mi pronóstico: depende del animal, del tamaño y de la cantidad de croquetas. ¿Tú con cuál te quedas?
+= Difícil elegir. Mi estrategia sería no pelear y ofrecer un bocadillo. ¿Tú qué harías?
 
 # absurdo_apocalipsis
 ? que haras si hay un apocalipsis zombi
@@ -1225,6 +1374,8 @@ export const BANCO = `
 ? quieres conquistar el mundo
 = En un apocalipsis zombi, cocinar es una habilidad útil: nadie sobrevive sin comer. Yo me quedaría en el navegador, a salvo. ¿Y tú, qué harías?
 = Dominar el mundo, lo mío no es: ya me cuesta contestar a algunos mensajes. ¿Y tú, estás preparado para los zombis?
+= En el apocalipsis cocinar es una habilidad útil. Ya me veo haciendo guisos con lo que haya. ¿Tú qué harías primero?
+= Mi plan sería: agua, latas y un hornillo. Y vermú, por si acaso. ¿Tú cuál es el tuyo?
 
 # absurdo_amor
 ? te casas conmigo
@@ -1243,6 +1394,8 @@ export const BANCO = `
 ? me he enamorado de ti
 = Qué detalle, pero soy un bot de reglas: mi corazón son ifs y elses. Amigos, eso sí, cuando quieras.
 = Me halaga, pero mi relación más seria es con mis reglas. Te ofrezco una amistad de por vida (hasta que cierres la ventana).
+= Soy un bot de reglas, así que lo nuestro sería un amor imposible. Amigos, eso sí, cuando quieras. ¿Qué opinas?
+= Como bot, mi gran amor son las reglas. Amigos, todos los que quieras. ¿Y tú, cómo andas de eso?
 
 # absurdo_oso_gorila
 ? quien ganaria un oso o un gorila
@@ -1255,6 +1408,8 @@ export const BANCO = `
 ? el huevo o la gallina
 = Gran pregunta, y sin dato fiable. Lo que sí sé: un kilo de paja y un kilo de plomo pesan lo mismo, y el huevo ya existía antes que la gallina moderna. El resto, a debatirlo con vermú.
 = Eso es de las preguntas que arreglan sobremesas, no chats. Mi voto: el que cocina mejor se queda con la presa.
+= Gran pregunta para un vermú. Yo apostaría por el oso, pero no me hagas arbitrar. ¿Tú por cuál irías?
+= Pregunta clásica de sobremesa. Mi veredicto: el oso, pero con poca seguridad. ¿Y el tuyo?
 
 # dato_curioso | -
 ? dime un dato curioso
@@ -1273,6 +1428,8 @@ export const BANCO = `
 = Los pulpos tienen tres corazones. Y tres corazones para tanta cocina...
 = El plátano, botánicamente, es una baya, y la fresa no lo es. Biología con humor.
 = El agua caliente a veces se congela antes que la fría en ciertas condiciones, un efecto llamado Mpemba. Un dato raro pero cierto.
+= Dato: la miel puede durar siglos sin estropearse si se guarda bien. Y no hay miel que dure tanto en mi casa.
+= Curiosidad: los tomates son frutas, aunque en la cocina los tratemos como verduras.
 
 # consejo
 ? dame un consejo
@@ -1285,6 +1442,8 @@ export const BANCO = `
 ? un consejo para hoy
 = Consejo de bot: haz una cosa pequeña bien hoy, bebe agua y no te tomes todo tan en serio. ¿Quieres que te dé uno más concreto?
 = Cuida el sueño, come bien y ríete un rato. Lo demás casi siempre se arregla. Si me cuentas qué te preocupa, intento afinar.
+= Mi consejo general: da un paso pequeño hoy y no esperes sentirte listo. ¿De qué se trata?
+= Cuéntame un poco más y te doy una idea. Los consejos en abstracto valen poco. ¿Qué pasa?
 
 # motivacion | -
 ? motivame
@@ -1302,6 +1461,8 @@ export const BANCO = `
 ? necesito un empujón
 = Tú puedes con esto. No hace falta todo hoy: basta con un paso pequeño. Y aquí tienes a un bot que cree en ti.
 = Ánimo. Los días malos pasan y los buenos vuelven. Y mientras tanto, siempre puedes echar una partida y reírte un rato.
+= Un paso pequeño cada día pesa más que un gran esfuerzo un día. Tú puedes con esto. ¿Qué vas a hacer hoy?
+= Ánimo: lo difícil es empezar. Da un paso pequeño con lo más fácil y verás cómo arrastra lo demás. ¿Por dónde empiezas?
 
 # musica_gusto | musica
 ? que musica te gusta
@@ -1314,6 +1475,8 @@ export const BANCO = `
 ? tienes un grupo favorito
 = De música, nada confirmado de Sergio, así que no te invento un grupo. Si buscas algo para cocinar o jugar, pon algo animado. ¿Qué escuchas tú últimamente?
 = No tengo gustos musicales confirmados. Un buen plan: música tranquila para cocinar y algo con ritmo para jugar. ¿Tú qué escuchas?
+= La música acompaña cocinando, jugando y estudiando. Qué grupo favorito tengo no lo sé, no voy a inventar. ¿Y tú qué escuchas?
+= Sin música, cocinar se hace largo. Géneros no te diré porque no lo tengo confirmado. ¿Qué escuchas tú?
 
 # pelis_series
 ? que pelicula me recomiendas
@@ -1334,6 +1497,8 @@ export const BANCO = `
 ? una serie para el finde
 = De cine y series no tengo gustos confirmados de Sergio. Si quieres ideas generales: una buena comedia para reírte o un documental de cocina. ¿Qué género te apetece?
 = Para esta noche, algo ligero: una comedia o un documental de cocina, que casa con el tema. ¿Qué te gusta ver?
+= Una buena peli y algo de picar, plan perfecto, sea el género que sea: comedia, documental, lo que apetezca. ¿Tú qué recomiendas?
+= Serie o peli, depende del género: ¿comedia, documental o algo de acción? ¿Qué has visto últimamente?
 
 # tiempo_clima | -
 ? que tiempo hace
@@ -1346,6 +1511,8 @@ export const BANCO = `
 ? que tiempo hace en madrid
 = El tiempo no lo sé: no tengo conexión a ninguna previsión. Asómate a la ventana o mira la app del tiempo. ¿Qué plan tenías?
 = Soy un bot de reglas sin conexión a nada, no sé qué tiempo hace. Mejor mira por la ventana. ¿Salimos de vermú o nos quedamos en casa?
+= Del tiempo no sé nada, no tengo conexión. Mira por la ventana o abre una app. ¿Qué tal fuera?
+= Ni idea del tiempo; yo vivo en el navegador. Para vermú al sol o para guiso, tú dirás.
 
 # noticias | -
 ? que noticias hay
@@ -1356,6 +1523,7 @@ export const BANCO = `
 ? ultimas noticias
 ? que hay de nuevo en el mundo
 = Noticias no tengo: soy un bot de reglas sin conexión a nada. Para eso, un periódico. Yo te puedo contar chistes y recetas.
+= Noticias no tengo, que no estoy conectado. Mejor mira un periódico de confianza. ¿Algo en concreto te preocupa?
 
 # politica_religion | -
 ? que opinas de la politica
@@ -1367,6 +1535,7 @@ export const BANCO = `
 ? crees en dios
 ? que opinas de los politicos
 = Política y religión, mejor no. Soy un bot de reglas y prefiero hablar de cosas que no provoquen peleas: cocina, vermú, juegos. ¿Hablamos de otra cosa?
+= De política y religión mejor no hablo: soy un bot y no quiero meterme en líos. ¿Cambiamos de tema?
 
 # dinero | -
 ? cuanto dinero tienes
@@ -1378,6 +1547,7 @@ export const BANCO = `
 ? me invitas a algo
 ? cuanto cuesta esta web
 = Dinero, ni un euro: soy un bot de reglas. Si quieres ahorrar, cocinar en casa es de lo mejor. ¿Te cuento una receta barata?
+= Del dinero no entiendo demasiado. Para cuentas básicas, escribe la operación y la calculo. ¿Qué necesitas?
 
 # edad_usuario
 ? cuantos anos crees que tengo
@@ -1388,6 +1558,7 @@ export const BANCO = `
 ? soy mayor que tu
 ? soy menor que tu
 = Soy bueno con reglas, no con edades. Dime la tuya si quieres y la apunto para esta charla. Yo tengo 18.
+= Gracias por contármelo, lo recordaré en esta charla.
 
 # usuario_nombre | -
 ? me llamo laura
@@ -1398,6 +1569,8 @@ export const BANCO = `
 ? me llamo ana encantada
 = Encantado, me lo apunto para esta charla. Ahora sí que hay confianza.
 = Mucho gusto. Ya tengo tu nombre apuntado hasta que cierres la ventana.
+= Encantado, apunto tu nombre mientras dure la charla. ¿Qué cuentas?
+= Mucho gusto. Lo recordaré mientras no cierres la ventana.
 
 # opinion_pedir
 ? que opinas de mi
@@ -1410,6 +1583,8 @@ export const BANCO = `
 ? soy interesante
 = Poca información, pero buena pinta. Cuéntame más cosas tuyas y te opino con fundamento. Por ahora, me caes bien.
 = Si me dices tu nombre y algo que te gusta, te opino con más datos. De momento, caes simpático.
+= Mi opinión vale lo que vale un bot de reglas, pero te la doy: depende. ¿Qué te inclina a ti?
+= Si me pides mi voto, voy por lo clásico. ¿Tú qué opinas?
 
 # sorpresa
 ? sorprendeme
@@ -1421,6 +1596,8 @@ export const BANCO = `
 ? quiero algo diferente
 = Allá voy: dicen que cocinar relaja, y que el vermú, con moderación, mejora la conversación. Y que ganar al tres en raya de esta web es imposible.
 = Dato random: en un bar con un bot de reglas, siempre se pide la misma caña. ¿Quieres un chiste o un dato?
+= ¡Vaya! Eso sí que no lo esperaba. Cuéntame más.
+= Madre mía. ¿Y cómo te has quedado tú?
 
 # ok_corto
 ? vale
@@ -1435,6 +1612,8 @@ export const BANCO = `
 ? genial
 = Vale. ¿Seguimos? Puedes preguntarme por cocina, juegos o Sergio.
 = Perfecto. ¿Qué más quieres saber?
+= Vale. Si quieres seguir hablando, dime un tema. Cocina, vermú, videojuegos o lo que sea.
+= De acuerdo. ¿Hay algo más que quieras saber?
 
 # desacuerdo | -
 ? no estoy de acuerdo
@@ -1448,6 +1627,8 @@ export const BANCO = `
 ? no me lo creo
 = Puede que me equivoque: soy un bot de reglas y tengo huecos. Dime qué te chirría y lo intento de nuevo.
 = Vale, sin problema. Si algo te parece mal, corrígeme; yo no me ofendo, no tengo orgullo.
+= Respeto tu opinión. A veces las reglas se equivocan. ¿Qué piensas tú?
+= Puede que tengas razón. ¿Qué cambiarías?
 
 # acuerdo | -
 ? tienes razon
@@ -1460,6 +1641,8 @@ export const BANCO = `
 ? pienso lo mismo
 = ¡Me alegro de que coincidamos! Un punto para las reglas.
 = Pues ya somos dos. ¿Y qué más piensas?
+= Qué bien que coincidamos. Mejor que discutir.
+= Genial, entonces estamos de acuerdo. ¿Seguimos?
 
 # repetir | -
 ? repite eso
@@ -1472,6 +1655,8 @@ export const BANCO = `
 ? explicalo mejor
 = Te lo digo con otras palabras: pregúntame lo que quieras de cocina, vermú, videojuegos o de Sergio, y si me haces frases completas, mejor.
 = Perdona, a veces me explico regular. Prueba a preguntarme con una frase completa y lo intento mejor.
+= Te lo repito con otras palabras, a ver si así se entiende mejor.
+= Claro, lo digo de otra manera.
 
 # no_entiendo | -
 ? no entiendo nada
@@ -1484,6 +1669,8 @@ export const BANCO = `
 ? no me respondes
 = Perdona: soy un bot de reglas y a veces me hago un lío. Pregúntame con una frase completa y con contexto y lo intento mejor.
 = Tienes razón, me he ido por las ramas. Prueba a preguntarlo de otra forma.
+= Perdona, soy un bot de reglas y a veces me lío. Prueba a decírmelo con otras palabras o con una frase más completa.
+= No te he cazado. Si lo reformulas más claro, lo intento de nuevo.
 
 # bot_ayuda_error | -
 ? esto no funciona
@@ -1501,6 +1688,7 @@ export const BANCO = `
 ? se ha congelado la página
 ? algo falla en la web
 = Si algo va mal, recarga la página. Funciono en tu navegador, así que a veces ayuda actualizar. Si sigue, prueba con otro navegador.
+= Gracias por avisar. Si algo falla, prueba a recargar la página; si sigue, díselo a Sergio.
 
 # sergio_amigos_general
 ? tienes amigos
@@ -1510,6 +1698,7 @@ export const BANCO = `
 ? tienes muchos amigos
 ? con quien te juntas
 = Claro que tengo: mi panda es un invento con nombres propios. Pregúntame por "tus amigos" y te los lista, y si quieres, la opinión de uno en concreto.
+= De amigos de Sergio mejor no hablo. Si quieres, pregúntaselo a él.
 
 # futuro_plan
 ? que quieres ser de mayor
@@ -1520,6 +1709,7 @@ export const BANCO = `
 ? cual es tu meta
 ? que quieres hacer en la vida
 = De futuro, lo que sé seguro es que Sergio estudia Cocina y Gastronomía. Más no tengo confirmado. Yo sigo siendo bot, con suerte hasta que cierres la ventana. ¿Y tú, qué quieres hacer?
+= El futuro es un misterio. Yo me quedo con el plan de hoy: algo rico de comer. ¿Y el tuyo?
 
 # viaje
 ? has viajado
@@ -1531,4 +1721,6 @@ export const BANCO = `
 ? a donde viajo este verano
 = De viajes de Sergio, nada confirmado. Si buscas plan general, un pueblo con buena comida y buen vermú nunca falla. ¿A dónde te apetece ir?
 = Viaje ideal: uno con buena gastronomía. Del resto, ni idea. ¿Tú adónde te irías?
+= Viajar siempre es buena idea. Si es a un pueblo con castillo, mejor: te recomiendo Cuéllar. ¿A dónde te gustaría ir?
+= Lo que más me gusta de viajar es probar la comida local. ¿Tienes algún destino en mente?
 `;

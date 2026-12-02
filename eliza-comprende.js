@@ -257,6 +257,31 @@ const T = {
     'Vaya, $S. Es normal. ¿Qué es lo peor que podría pasar de verdad?',
     '$S... Eso pesa. ¿Desde cuándo te da vueltas?'
   ],
+  pena: [
+    '$S. Vaya, qué mal rato. A veces lo mejor es soltarlo, y aquí tienes quien te escuche. ¿Qué ha pasado?',
+    'Vaya, $S. Los días malos pasan, aunque no lo parezca. ¿Quieres contármelo?',
+    '$S... Se nota que te afecta. ¿Hay algo que te ayudaría ahora mismo?'
+  ],
+  rabia: [
+    '$S. Normal que te enfade. ¿Qué te la ha liado?',
+    'Vaya, $S. Respira un momento y cuéntame: ¿qué ha sido lo peor?',
+    '$S... Eso saca de quicio a cualquiera. ¿Quieres desahogarte?'
+  ],
+  verguenza: [
+    '$S. Anda, que a todos nos ha pasado alguna vez. Dentro de una semana ni se acuerda nadie. ¿Qué ocurrió?',
+    'Vaya, $S. Eso se supera, y mejor con humor. ¿Quieres contármelo?',
+    '$S... Tranquilo, que tampoco es tan grave como se siente. ¿Qué pasó?'
+  ],
+  pereza: [
+    '$S. Te entiendo: a veces cuesta arrancar. Prueba con cinco minutos y luego decides. ¿Qué es lo que toca?',
+    'Vaya, $S. La pereza se vence empezando por lo más fácil. ¿Con qué empiezas?',
+    '$S... A todos nos pasa. Un descanso corto y luego a por ello. ¿Qué tienes pendiente?'
+  ],
+  asco: [
+    '$S. Uf, qué mal. ¿Qué ha sido, que me tienes intrigado?',
+    'Vaya, $S. Eso no apetece nada. ¿Qué lo provocó?',
+    '$S... Se te nota el gesto desde aquí. ¿Qué pasó?'
+  ],
   emocion: [
     '$S. Te leo, y lo digo en serio, a mi manera de bot. ¿Quieres contarme más?',
     'Vaya, $S. ¿Y qué ha pasado para eso?',
@@ -440,8 +465,9 @@ export function analyze(raw) {
 
   // Emociones / afirmaciones
   if (!hasQ) {
+    if (/\bestoy (?:muy |un poco |super )?(?:de los nervios|nervios[oa]|agobiad[oa]|estresad[oa]|asustad[oa])\b/.test(norm)) return { kind: 'emocion', sub: 'miedo', s: lowerFirst(tidy(reflectUser(text))) };
     if ((m = norm.match(/\bme (?:da|dan|daba|dio) (miedo|pavor|pena|rabia|verguenza|pereza|asco|ansiedad|palo|angustia|agobio|panico)\b/))) {
-      return { kind: 'emocion', sub: /miedo|pavor|ansiedad|angustia|agobio|panico/.test(m[1]) ? 'miedo' : 'emocion', s: lowerFirst(tidy(reflectUser(text))) };
+      return { kind: 'emocion', sub: /miedo|pavor|ansiedad|angustia|agobio|panico/.test(m[1]) ? 'miedo' : ({ pena: 'pena', rabia: 'rabia', verguenza: 'verguenza', pereza: 'pereza', palo: 'pena', asco: 'asco' })[m[1]] || 'emocion', s: lowerFirst(tidy(reflectUser(text))) };
     }
     const interrog = WH.test(norm) || /^(?:y )?(?:tu|tus)\b/.test(norm);
     if (!interrog && ((words.length >= 5 && /^(?:yo |mi |mis |me |ayer|hoy|manana|a mi |en mi |hemos |he |ha |han |tengo |siempre |nunca |cuando |de pequeno |ya |el otro dia |el otro |esta manana |esta noche |anoche |antes )/.test(norm)) || words.length >= 6) && !/\b(tu|tus|tuyo|tuya|contigo)\b/.test(norm.split(/\s+/).slice(-2).join(' '))) {

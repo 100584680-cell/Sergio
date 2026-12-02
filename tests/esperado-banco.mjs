@@ -66,4 +66,10 @@ export const CASOS_BANCO = [
   [["venga me voy, hasta la próxima"], /nos vemos|hasta|chao/i, null],
   [["a lo mejor"], /./, /madrid|madridista|imparcial/i],
   [["que harias si fueras millonario"], /./, /koala/i],
+  // Plantillas ricas por estado de ánimo (me da rabia / vergüenza / pena / pereza / asco) y nervios
+  [["me da rabia perder en un partido"], /enfad|quicio|desahog|respira|rabia/i, null],
+  [["me da vergüenza hablar en público"], /humor|supera|pasó|grave|vergüenza/i, null],
+  [["me da pena que se acabe el curso"], /mal rato|malos|escuche|contármelo|ayudar/i, null],
+  [["estoy de los nervios por el parcial"], /respira|nervios|preocupa|peor|miedo/i, null],
+  [["cuántos años tiene sergio"], /18/, /abel|pablo|vasil/i],
 ];
