@@ -7,7 +7,7 @@ import { ALLX, IMANOL, IMANOL_ADIOS, TRISTE, TRISTE_IMANOL, CURA, FELIZ_GREET, F
   FALLBACK, REPEAT, EMPTY, LONG, MEMORY, NONSENSE, SELF, HOOKS, AMIGOS, AMIGO_OP, AMIGO_RE, UTIL, CATCH, GENERIC, opina,
   TEMAS_CLAVE, NOMBRE_TEMA, TEMAS_ALTERNATIVA, NEG_EVITA, NEG_CARECE, NEG_CARECE_COMER, NEG_DUDA_BOT, NEG_DUDA, REF_SIN_ANTECEDENTE, RECETA_SIN_PLATO, RECETARIO,
   FOLLOW, NEGACK, YESACK, MAYBEACK, FALLBACK_Q, FALLBACK_S, POSACK, EMPACK, REACT_POS, REACT_EMP, REACT_NEU, TRIVIAL_Q, CENAS, BOLA8 } from './guion.js';
-import { tokens, nPal, claveDeTema, clausulas, negacion, referencia, construirLexico, corregirErratas, RE_RECETA, buscarReceta } from './entender.js';
+import { tokens, nPal, claveDeTema, negadoAntes, clausulas, negacion, referencia, construirLexico, corregirErratas, RE_RECETA, buscarReceta } from './entender.js';
 import { analyze, respond, followUp, keywordReply, statementReply, keywords } from './eliza-comprende.js';
 import { personaReply, AMIGOS_YO } from './eliza-persona.js';
 import { pairReply } from './eliza-doble.js';
@@ -488,13 +488,24 @@ export function createBot() {
           }
         }
   };
-  /* Etapa prioritarias: Reglas prioritarias */
-  const etapa_prioritarias = (c) => {
-    const { text, top, mentionsImanol } = c; let norm = c.norm;
-        for (const r of PRIORITY) {
-          if (r.k === 'tu_solo') continue;
-          const m = norm.match(r.re);
-          if (!m) continue;
+  /* Etapa candidatos: reglas prioritarias (P), de tema (X) y base (R). Cada regla que casa es un candidato con puntuación:
+     capa + cobertura del mensaje + continuidad con el tema en curso - repetición reciente - afirmar algo que el usuario niega.
+     Gana la puntuación más alta (a igualdad, el orden de siempre); si construir la respuesta falla, pasa al siguiente. */
+  const recientes = [];
+  const sinNegar = (r) => /\bno\b/.test(r.re.source);
+  const puntuar = (cd, norm, n) => {
+    const r = cd.r, len = cd.m[0].trim().length;
+    /* Las reglas comodín ("me gusta X", "quiero X") capturan casi todo el mensaje: su cobertura no cuenta, como en strength() */
+    const comodin = (cd.capa === 'R' && (CATCH.has(r.k) || r.k === 'porque_q')) || (cd.capa === 'X' && (GENERIC.has(r.k) || r.k === 'absurdos'));
+    let s = (cd.capa === 'P' ? 1.0 : cd.capa === 'X' ? 0.8 : 0.2) + (comodin ? 0 : Math.min(1, len / n) * 0.5) - (comodin ? (cd.capa === 'X' ? 0.1 : 0.3) : 0);
+    const dom = r.h || (typeof r.hook === 'string' ? r.hook : null);
+    if (dom && pend !== 'default' && dom === pend) s += 0.15;
+    if (!UTIL.has(r.k) && recientes.slice(-2).includes(r.k)) s -= 0.25;
+    if (negadoAntes(norm, cd.m.index) && !sinNegar(r)) s -= 0.3;
+    return s;
+  };
+  const construirP = (r, m, c) => {
+    const { text } = c; const norm = c.norm;
           if (r.short) {
             return finish(pick('ack', ACK) + ' ' + hookFor(pend === 'default' ? 'default' : pend));
           }
@@ -513,12 +524,9 @@ export function createBot() {
           const hk = typeof r.hook === 'string' ? r.hook : 'default';
           pend = hk; lastKey = r.k;
           return finish(withHook(ans, hk));
-        }
-  };
-  /* Etapa temas: Reglas de tema (gana la coincidencia más larga) */
-  const etapa_temas = (c) => {
-    const { text, top, mentionsImanol } = c; let norm = c.norm;
-        for (const [r, m] of rankX(norm)) {
+          };
+  const construirX = (r, m, c) => {
+    const { text } = c; const norm = c.norm;
           const caps = [];
           for (let i = 1; i < m.length; i++) {
             if (m[i] == null) { caps.push(''); continue; }
@@ -546,8 +554,8 @@ export function createBot() {
             }
           } else if (/\$\d/.test(ans)) {
             const ans0 = ans;
-            ans = ans.replace(/\$(\d)/g, (_, n) => { const c = caps[+n - 1] || ''; return ['vivo_en', 'soy_de', 'me_llamo2'].includes(r.k) ? capName(c) : c; });
-            if (/\$\d|\s{2}/.test(ans) || /\s[.,?!]/.test(ans) || (ans0.match(/\$\d/g) || []).some(x => !caps[+x[1] - 1])) continue;
+            ans = ans.replace(/\$(\d)/g, (_, n) => { const cc = caps[+n - 1] || ''; return ['vivo_en', 'soy_de', 'me_llamo2'].includes(r.k) ? capName(cc) : cc; });
+            if (/\$\d|\s{2}/.test(ans) || /\s[.,?!]/.test(ans) || (ans0.match(/\$\d/g) || []).some(x => !caps[+x[1] - 1])) return null;
           }
           if (wrapped === r.k) { ans = 'Ya habíamos hablado de esto, pero te lo digo de otra forma: ' + ans.charAt(0).toLowerCase() + ans.slice(1); wrapped = ''; }
           const hk = r.h || 'default';
@@ -562,14 +570,9 @@ export function createBot() {
             pend = 'default';
           }
           return finish(ans, !NO_HOOK.has(r.k));
-        }
-  };
-  /* Etapa reglasBase: Reglas base */
-  const etapa_reglasBase = (c) => {
-    const { text, top, mentionsImanol } = c; let norm = c.norm;
-        for (const r of RULES) {
-          const m = norm.match(r.re);
-          if (!m) continue;
+          };
+  const construirR = (r, m, c) => {
+    const { text } = c; const norm = c.norm;
           // Antes de caer en una regla genérica tipo "me gusta X", corrige erratas (ej. "ftbol" -> "futbol")
           if (!fuzzy && CATCHALL.has(r.k)) {
             const fx = fixTypos(norm);
@@ -598,7 +601,19 @@ export function createBot() {
           lastKey = r.k;
           if (text.length > 14 && !['hola', 'adios', 'gracias', 'si', 'no', 'pregunta'].includes(r.k)) topic = text;
           return finish(ans, !NO_HOOK.has(r.k));
-        }
+          };
+  const CONSTRUIR = { P: construirP, X: construirX, R: construirR };
+  const etapa_candidatos = (c) => {
+    const norm = c.norm, n = Math.max(norm.length, 1), cands = [];
+    for (const r of PRIORITY) { if (r.k === 'tu_solo') continue; const m = norm.match(r.re); if (m) cands.push({ capa: 'P', r, m }); }
+    for (const [r, m] of rankX(norm)) cands.push({ capa: 'X', r, m });
+    for (const r of RULES) { const m = norm.match(r.re); if (m) cands.push({ capa: 'R', r, m }); }
+    cands.forEach((cd, i) => { cd.orden = i; cd.score = puntuar(cd, norm, n); });
+    cands.sort((a, b) => b.score - a.score || a.orden - b.orden);
+    for (const cd of cands) {
+      const out = CONSTRUIR[cd.capa](cd.r, cd.m, c);
+      if (out != null) { recientes.push(cd.r.k); if (recientes.length > 4) recientes.shift(); return out; }
+    }
   };
   /* Etapa erratas: Corrección de erratas y reintento */
   const etapa_erratas = (c) => {
@@ -693,7 +708,7 @@ export function createBot() {
     }
   };
   /* Pipeline: cada etapa devuelve una respuesta o nada (pasa a la siguiente). El orden es la prioridad. */
-  const ETAPAS = [etapa_entrada, etapa_fijas, etapa_ruido, etapa_aprende, etapa_minijuegos, etapa_saludo, etapa_direccion, etapa_pares, etapa_amigos, etapa_negacion, etapa_referencias, etapa_compuesto, etapa_entidades, etapa_persona, etapa_seguimiento, etapa_memoriaUsuario, etapa_reacciones, etapa_continuacion, etapa_recetas, etapa_erratasReceta, etapa_comprension, etapa_prioritarias, etapa_temas, etapa_reglasBase, etapa_erratas, etapa_entiendeLibre];
+  const ETAPAS = [etapa_entrada, etapa_fijas, etapa_ruido, etapa_aprende, etapa_minijuegos, etapa_saludo, etapa_direccion, etapa_pares, etapa_amigos, etapa_negacion, etapa_referencias, etapa_compuesto, etapa_entidades, etapa_persona, etapa_seguimiento, etapa_memoriaUsuario, etapa_reacciones, etapa_continuacion, etapa_recetas, etapa_erratasReceta, etapa_comprension, etapa_candidatos, etapa_erratas, etapa_entiendeLibre];
   const bot = {
     imanolStreak: 0,
     daniStreak: 0,
