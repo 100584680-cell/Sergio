@@ -624,14 +624,17 @@
           if (m === 'para') {
             k.v = 40; k.rd = 0; if (inMouth) { k.tx = clamp(impact.X, -3.3, 3.3); k.ty = clamp(impact.Y, .6, 2.2); }
           } else if (m === 'falta') {
-            k.v = 5 + .3 * level; k.rd = .3 - .01 * level;
-            // si le da tiempo de llegar, el portero lee la trayectoria y va a por ella
+            k.v = 4.6 + .25 * level; k.rd = .34 - .01 * level;
+            // si le da tiempo de llegar, el portero lee la trayectoria y va a por ella, con punteria imperfecta
             if (impact) {
               const d = Math.hypot(impact.X, impact.Y - .6);
               if (inMouth && Math.random() < .25) {
-                // 25% de fallo: el portero se equivoca de lado y no llega
-                const sd = impact.X > 0 ? -1 : 1; k.tx = sd * rnd(1.2, 3.2); k.ty = rnd(.6, 1.8); k.rd += .12;
-              } else if (inMouth && ease(d) < impact.t * .92) aimAt(.2, .15); else aimAt(.45, .3);
+                // 25% de fallo: se tira al lado del tiro pero sale tarde, no llega y cae al suelo
+                k.tx = clamp(impact.X * .85 + rnd(-.1, .1), -3.3, 3.3);
+                k.ty = rnd(.4, .7);
+                k.rd = impact.t * .9 + rnd(0, .05);
+                k.late = true;
+              } else if (inMouth && ease(d) < impact.t * .92) aimAt(.45, .35); else aimAt(.7, .5);
             }
           } else {
             k.v = 5.8 + .35 * level; k.rd = .2 - .01 * level;
@@ -647,7 +650,7 @@
         function runShot(o, m) {
           const first = simulate(Object.assign({}, o, { keeper: null }));
           o.keeper = planKeeper(o, first.impact, m);
-          o.reach = m === 'para' ? [9, 9] : m === 'tira' ? [0, 0] : [.8, .8];
+          o.reach = m === 'para' ? [9, 9] : m === 'tira' ? [0, 0] : m === 'falta' ? [.65, .65] : [.8, .8];
           return simulate(o);
         }
 
@@ -849,7 +852,8 @@
         function drawKeeper() {
           const kp = fl && fl.o.keeper ? keeperAt(fl.o.keeper, clamp((now() - fl.t0) * SLOW, 0, 9)) : { x: 0, y: .6, e: 0 };
           const x = 320 + kp.x * PXX, y = G.bot - kp.y * PXY, e = kp.e;
-          const rot = clamp((x - 320) / 110, -1, 1) * 1.15 * e;
+          const lateFall = fl && fl.o.keeper && fl.o.keeper.late;
+          const rot = clamp((x - 320) / 110, -1, 1) * (lateFall ? 1.55 : 1.15) * e;
           g.save();
           g.translate(x, y); g.rotate(rot);
           const big = mode === 'para';
