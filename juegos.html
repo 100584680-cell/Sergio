@@ -628,7 +628,10 @@
             // si le da tiempo de llegar, el portero lee la trayectoria y va a por ella
             if (impact) {
               const d = Math.hypot(impact.X, impact.Y - .6);
-              if (inMouth && ease(d) < impact.t * .92) aimAt(.2, .15); else aimAt(.45, .3);
+              if (inMouth && Math.random() < .25) {
+                // 25% de fallo: el portero se equivoca de lado y no llega
+                const sd = impact.X > 0 ? -1 : 1; k.tx = sd * rnd(1.2, 3.2); k.ty = rnd(.6, 1.8); k.rd += .12;
+              } else if (inMouth && ease(d) < impact.t * .92) aimAt(.2, .15); else aimAt(.45, .3);
             }
           } else {
             k.v = 5.8 + .35 * level; k.rd = .2 - .01 * level;
