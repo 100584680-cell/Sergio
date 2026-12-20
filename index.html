@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
     rel="stylesheet">
   <script>
     // Aplica el tema antes de pintar para evitar parpadeos
@@ -459,7 +459,7 @@
       <h2 class="match-title">¡It's a<br>Match!</h2>
       <p>A Sergio también le gustas. (Probablemente. Pregúntale.)</p>
       <div class="match-pics">
-        <img id="matchImg" alt="Sergio" width="320" height="320">
+        <img id="matchImg" alt="Sergio" width="320" height="320" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
         <div class="you">TÚ<br><svg class="ic fill" aria-hidden="true">
             <use href="#i-heart" />
           </svg></div>
@@ -599,7 +599,7 @@
 
       /* ---------- Estado de fotos ---------- */
       const webp = (name, w) => `fotos/${name.replace(/\.[^.]+$/, '')}-${w}.webp`;
-      const photos = FOTOS_BASE.map(p => ({ src: webp(p.src, 800), full: webp(p.src, 1600), caption: p.caption || CONFIG.captions[p.src] || '', broken: false }));
+      const photos = FOTOS_BASE.map(p => ({ src: webp(p.src, 800), small: webp(p.src, 400), full: webp(p.src, 1600), caption: p.caption || CONFIG.captions[p.src] || '', broken: false }));
       const livePhotos = () => photos.filter(p => !p.broken);
       const refreshCounts = () => { const n = livePhotos().length; $$('[data-count]').forEach(el => el.textContent = n); };
 
@@ -814,6 +814,8 @@
         if (tileCount > 4) img.loading = 'lazy';
         img.addEventListener('load', () => fig.classList.add('loaded'), { once: true });
         img.addEventListener('error', () => { photo.broken = true; fig.remove(); refreshCounts(); }, { once: true });
+        img.srcset = `${photo.small} 400w, ${photo.src} 800w`;
+        img.sizes = size === 'xl' || size === 'l' ? '(max-width: 700px) 92vw, 560px' : size === 'm' ? '(max-width: 700px) 62vw, 380px' : '(max-width: 700px) 46vw, 240px';
         img.src = photo.src;
         fig.appendChild(img);
 
