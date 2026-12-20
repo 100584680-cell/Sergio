@@ -1,7 +1,8 @@
 /* Minijuegos extra de Sergio: tres en raya imposible y ajedrez contra Sergio (nivel simulado).
    Motor de ajedrez libre (GPL-3.0) en /stockfish, chess.js (BSD-2) en /vendor, piezas cburnett (GPLv2+) en /piezas. */
-import { Chess } from './vendor/chess.js';
-import { createBot, setEntidades, setBanco } from './eliza.js';
+/* chess.js, la cadena del bot y las damas se importan bajo demanda al abrir cada juego,
+   para no cargar cientos de KB en la carga inicial de juegos.html. */
+let Chess = null;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -12,13 +13,14 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 
 /* ---------- Récords en la tabla ---------- */
 function renderExtraRecords() {
-  const t = load('sm_ttt'), c = load('sm_chess');
+  const t = load('sm_ttt'), c = load('sm_chess'), dm = load('sm_damas');
   const tbl = $('#recTable');
   if (!tbl) return;
   tbl.querySelectorAll('tr[data-x]').forEach(r => r.remove());
   const rows = [];
   if (t.games) rows.push(['Tres en raya (empates)', `${t.draws || 0} de ${t.games}`]);
   if (c.games) rows.push(['Ajedrez (tablas)', `${c.draws || 0} de ${c.games}`]);
+  if (dm.games) rows.push(['Damas (tablas)', `${dm.draws || 0} de ${dm.games}`]);
   rows.forEach(r => {
     const tr = document.createElement('tr');
     tr.dataset.x = '1';
@@ -301,7 +303,15 @@ setTimeout(renderExtraRecords, 0);
     showEval = !showEval; evalBar.hidden = !showEval; e.currentTarget.setAttribute('aria-pressed', showEval);
   });
   wireDlg(dlg, () => { cancelAnimationFrame(tickId); cancelThink(); });
-  $$('[data-open-chess]').forEach(btn => btn.addEventListener('click', () => { openDlg(dlg); start(); }));
+  $$('[data-open-chess]').forEach(btn => btn.addEventListener('click', async () => {
+    openDlg(dlg);
+    if (!Chess) {
+      statusEl.textContent = 'Sergio está llegando al tablero...';
+      try { Chess = (await import('./vendor/chess.js')).Chess; }
+      catch (_) { statusEl.textContent = 'No se ha podido cargar el ajedrez. Recarga la página.'; return; }
+    }
+    start();
+  }));
 })();
 
 /* =====================================================================
@@ -311,7 +321,7 @@ setTimeout(renderExtraRecords, 0);
   const dlg = $('#chatDlg');
   if (!dlg) return;
   const log = $('#chLog'), form = $('#chForm'), inp = $('#chInput');
-  let bot = null, busy = false;
+  let bot = null, busy = false, botMod = null;
   const add = (who, text) => {
     const d = document.createElement('div');
     d.className = 'msg ' + who;
@@ -402,13 +412,17 @@ setTimeout(renderExtraRecords, 0);
   form.addEventListener('submit', (e) => { e.preventDefault(); send(inp.value); });
   $$('.chat-chip', dlg).forEach(c => c.addEventListener('click', () => send(c.textContent)));
   wireDlg(dlg);
-  $$('[data-open-chat]').forEach(btn => btn.addEventListener('click', () => {
-    bot = createBot(); log.innerHTML = ''; busy = false;
-    import('./eliza-entidades.js').then(setEntidades).catch(() => {}); // tabla de temas x entidades, bajo demanda
-    Promise.all([import('./banco.js'), import('./banco-ejemplos.js'), import('./banco-claves.js')]).then(([m, d, c]) => setBanco(m.crearBanco(d.BANCO, c.CLAVES))).catch(() => {}); // banco de ejemplos (búsqueda por parecido), bajo demanda; si falla, el bot sigue con sus reglas
+  $$('[data-open-chat]').forEach(btn => btn.addEventListener('click', async () => {
+    openDlg(dlg);
+    if (!botMod) {
+      try { botMod = await import('./eliza.js'); }
+      catch (_) { log.innerHTML = ''; add('bot', 'Sergio-bot no ha podido arrancar. Recarga la página.'); return; }
+    }
+    bot = botMod.createBot(); log.innerHTML = ''; busy = false;
+    import('./eliza-entidades.js').then(botMod.setEntidades).catch(() => {}); // tabla de temas x entidades, bajo demanda
+    Promise.all([import('./banco.js'), import('./banco-ejemplos.js'), import('./banco-claves.js')]).then(([m, d, c]) => botMod.setBanco(m.crearBanco(d.BANCO, c.CLAVES))).catch(() => {}); // banco de ejemplos (búsqueda por parecido), bajo demanda; si falla, el bot sigue con sus reglas
     const locked = applyState();
     if (!locked) add('bot', bot.greet());
-    openDlg(dlg);
   }));
 })();
 
@@ -422,3 +436,9 @@ setTimeout(renderExtraRecords, 0);
   };
   if (document.readyState === 'complete') setTimeout(go, 50); else addEventListener('load', () => setTimeout(go, 50));
 })();
+
+/* Damas españolas: módulo y motor bajo demanda al abrir el juego */
+$$('[data-open-damas]').forEach(btn => btn.addEventListener('click', async () => {
+  try { (await import('./damas.js')).openDamas(); }
+  catch (_) { btn.querySelector('.game-body span').textContent = 'No se han podido cargar las damas. Recarga la página.'; }
+}));
