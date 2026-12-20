@@ -43,8 +43,8 @@ export async function initDamas() {
       let cls = 'sq ' + (dark ? 'dk' : 'lt');
       if (last && (last.from === i || last.path[last.path.length - 1] === i)) cls += ' last';
       if (selPath.length && selPath[selPath.length - 1] === i) cls += ' sel';
-      if (nexts.includes(i)) cls += legal[0] && legal[0].captures.length ? ' mvcap' : ' mvdot';
-      if (froms.includes(i) && legal[0] && legal[0].captures.length) cls += ' cancap';
+      if (nexts.includes(i)) cls += candidates.some(m => m.path[selPath.length] === i && m.captures.length >= selPath.length) ? ' mvcap' : ' mvdot';
+      if (froms.includes(i) && legal.some(m => m.from === i && m.captures.length)) cls += ' cancap';
       const coord = (c === 0 ? `<i class="rk">${8 - r}</i>` : '') + (r === 7 ? `<i class="fl">${FILES[c]}</i>` : '');
       const piece = p ? `<span class="dm-piece ${p > 0 ? 'w' : 'b'}${Math.abs(p) === 2 ? ' king' : ''}" aria-hidden="true">${Math.abs(p) === 2 ? '<svg viewBox="0 0 24 24"><path d="M4 17l-1-9 5 4 4-7 4 7 5-4-1 9zM5 20h14"/></svg>' : ''}</span>` : '';
       h += `<button type="button" class="${cls}" data-i="${i}" aria-label="${name(i)}${p ? (p > 0 ? ' tu ' : ' de Sergio ') + (Math.abs(p) === 2 ? 'dama' : 'peón') : ''}">${coord}${piece}</button>`;
@@ -62,8 +62,8 @@ export async function initDamas() {
   function status() {
     if (over) return;
     if (thinking) statusEl.textContent = rnd(['Sergio está calculando. No se lo tomes a mal.', 'Sergio piensa. Tú puedes rezar.', 'Pensando... bastante más rápido que tú.']);
-    else if (legal.length && legal[0].captures.length)
-      statusEl.textContent = `Captura obligatoria: tienes que comer ${legal[0].captures.length} ${legal[0].captures.length === 1 ? 'pieza' : 'piezas'}.`;
+    else if (legal.some(m => m.captures.length))
+      statusEl.textContent = 'Puedes comer, pero no es obligatorio. Tú eliges.';
     else statusEl.textContent = rnd(['Tu turno. Intenta no regalar la dama.', 'Te toca. Aún hay partida (poca).', 'Mueve. Sergio ya ha visto tu plan.']);
   }
   function record(result) {
@@ -162,11 +162,16 @@ export async function initDamas() {
       draw();
       return;
     }
+    if (i === selPath[selPath.length - 1] && selPath.length > 1) {
+      const stop = candidates.find(m => m.path.length === selPath.length);
+      if (stop) { selPath = []; candidates = null; playAnimated(stop, () => afterMove(stop)); return; }
+    }
     const next = candidates.filter(m => m.path[selPath.length] === i);
     if (next.length) {
       selPath.push(i); candidates = next;
       const complete = candidates.find(m => m.path.length === selPath.length);
-      if (complete) {
+      const longer = candidates.some(m => m.path.length > selPath.length);
+      if (complete && !longer) {
         const move = complete;
         selPath = []; candidates = null;
         playAnimated(move, () => afterMove(move));
@@ -176,7 +181,7 @@ export async function initDamas() {
         const keep = board;
         board = D.applyMove(board, partial);
         draw(); board = keep;
-        statusEl.textContent = 'Sigue comiendo, que la captura va encadenada.';
+        statusEl.textContent = complete ? 'Puedes seguir comiendo o tocar tu ficha para parar aquí.' : 'Sigue comiendo, que la captura va encadenada.';
       }
       return;
     }
