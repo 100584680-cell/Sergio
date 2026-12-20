@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
     rel="stylesheet">
   <script>
     // Aplica el tema antes de pintar para evitar parpadeos
@@ -152,6 +152,17 @@
               <span class="cta-pill">Jugar</span>
             </span>
           </button>
+          <button class="game-card" type="button" data-open-damas>
+            <span class="game-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24">
+                <circle cx="7" cy="7" r="3.2" /><circle cx="17" cy="17" r="3.2" />
+                <path d="M3 21h18M21 3v18M3 3v18M3 3h18" opacity=".45" />
+              </svg></span>
+            <span class="game-body">
+              <b>Damas</b>
+              <span>Damas españolas 8x8 contra Sergio. Captura obligatoria y dama volante: a ver cuánto aguantas.</span>
+              <span class="cta-pill">Jugar</span>
+            </span>
+          </button>
           <button class="game-card" type="button" data-open-chat>
             <span class="game-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24">
                 <path d="M4 5h16v11H9l-5 4z" />
@@ -239,6 +250,38 @@
           <button type="button" class="btn ghost" id="chEvalBtn" aria-pressed="false">Barra de evaluación</button>
           <button type="button" class="btn ghost" id="chResign">Rendirse</button>
           <button type="button" class="btn primary" id="chAgain" hidden>Otra partida</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+
+  <dialog class="sheet chess-dlg" id="damasDlg" aria-label="Damas españolas contra Sergio">
+    <div class="sheet-in">
+      <div class="grab"></div>
+      <button class="x" aria-label="Cerrar">✕</button>
+      <div class="ch-wrap">
+        <div class="ch-top">
+          <h3>Damas</h3>
+          <label class="dm-level">Nivel
+            <select id="dmLevel" aria-label="Nivel de Sergio">
+              <option value="facil">Fácil</option>
+              <option value="medio">Medio</option>
+              <option value="sergio" selected>Sergio</option>
+            </select>
+          </label>
+        </div>
+        <div class="ch-player"><span>Sergio (negras)</span></div>
+        <div class="ch-main">
+          <div class="ch-board dm-board" id="dmBoard" role="group" aria-label="Tablero de damas"></div>
+        </div>
+        <div class="ch-player"><span>Tú (blancas)</span></div>
+        <p class="ch-status" id="dmStatus" aria-live="polite"></p>
+        <ol class="ch-moves" id="dmMoves" aria-label="Jugadas"></ol>
+        <div class="ch-actions">
+          <button type="button" class="btn ghost" id="dmUndo">Deshacer</button>
+          <button type="button" class="btn ghost" id="dmResign">Rendirse</button>
+          <button type="button" class="btn primary" id="dmAgain" hidden>Otra partida</button>
         </div>
       </div>
     </div>
