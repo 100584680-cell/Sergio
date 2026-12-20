@@ -28,9 +28,13 @@
   function capturesFrom(board, pos, captured, path, caps, out) {
     var piece = board[pos], turn = sign(piece);
     var r = (pos / 8) | 0, c = pos % 8, extended = false;
+    // Captura no obligatoria: puede parar la cadena en cualquier punto
+    if (caps.length) out.push({ from: path[0], path: path.slice(), captures: caps.slice() });
     for (var d = 0; d < 4; d++) {
       var dr = DIRS[d][0], dc = DIRS[d][1];
       if (!isKing(piece)) {
+        // Damas españolas: el peón mueve y captura SOLO hacia adelante
+        if (dr !== (turn === 1 ? -1 : 1)) continue;
         var r1 = r + dr, c1 = c + dc, r2 = r + 2 * dr, c2 = c + 2 * dc;
         if (!inside(r2, c2)) continue;
         var mid = r1 * 8 + c1, land = r2 * 8 + c2;
@@ -38,7 +42,9 @@
           extended = true;
           board[pos] = 0; board[land] = piece; captured[mid] = true;
           path.push(land); caps.push(mid);
-          capturesFrom(board, land, captured, path, caps, out);
+          // Si corona en mitad de la cadena, la jugada termina ahí
+          if (r2 === (turn === 1 ? 0 : 7)) out.push({ from: path[0], path: path.slice(), captures: caps.slice() });
+          else capturesFrom(board, land, captured, path, caps, out);
           path.pop(); caps.pop(); delete captured[mid];
           board[land] = 0; board[pos] = piece;
         }
@@ -62,9 +68,7 @@
         }
       }
     }
-    if (!extended && caps.length) {
-      out.push({ from: path[0], path: path.slice(), captures: caps.slice() });
-    }
+    void extended;
   }
 
   function legalMoves(board, turn) {
@@ -74,18 +78,8 @@
       if (!p || sign(p) !== turn) continue;
       capturesFrom(board, i, {}, [i], [], caps);
     }
-    if (caps.length) {
-      // Ley de la cantidad y de la calidad: máximo de piezas, y a igualdad más damas
-      var bestN = 0, bestK = -1;
-      caps.forEach(function (m) {
-        var k = m.captures.filter(function (s) { return isKing(board[s]); }).length;
-        m.kings = k;
-        if (m.captures.length > bestN || (m.captures.length === bestN && k > bestK)) {
-          bestN = m.captures.length; bestK = k;
-        }
-      });
-      return caps.filter(function (m) { return m.captures.length === bestN && m.kings === bestK; });
-    }
+    // Como se juega en España en la práctica: captura NO obligatoria,
+    // sin ley de la cantidad ni de la calidad. Todas las jugadas valen.
     for (i = 0; i < 64; i++) {
       p = board[i];
       if (!p || sign(p) !== turn) continue;
@@ -107,7 +101,7 @@
         });
       }
     }
-    return quiet;
+    return caps.concat(quiet);
   }
 
   function applyMove(board, move) {
@@ -186,8 +180,11 @@
     var moves = legalMoves(board, turn);
     if (!moves.length) return -MATE + ply;
     var stand = turn * evaluate(board);
-    if (!moves[0].captures.length) return stand; // sin captura obligatoria, posición tranquila
-    var best = -Infinity;
+    moves = moves.filter(function (m) { return m.captures.length; });
+    if (!moves.length) return stand;
+    var best = stand; // captura no obligatoria: puede no comer
+    if (best > alpha) alpha = best;
+    if (alpha >= beta) return best;
     orderMoves(board, moves, null);
     for (var i = 0; i < moves.length; i++) {
       var v = -qsearch(applyMove(board, moves[i]), -turn, -beta, -alpha, ply + 1);
