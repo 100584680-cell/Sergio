@@ -2567,3 +2567,16 @@ dialog.chat-dlg { width: min(520px, 100%); max-width: 100%; }
 .skip-link:focus { top: 12px; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---- damas ---- */
+.dm-board .sq.dk { background: #7c4a9e; }
+.dm-board .sq { background: #f0e6f7; display: grid; place-items: center; }
+.dm-board .sq i { color: #7c4a9e; }
+.dm-board .sq.dk i { color: #f0e6f7; }
+.dm-board .sq.cancap { box-shadow: inset 0 0 0 3px #ffd23f; }
+.dm-piece { width: 78%; height: 78%; border-radius: 50%; display: grid; place-items: center; pointer-events: none; box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 -4px 0 rgba(0,0,0,.18), inset 0 0 0 3px rgba(255,255,255,.14); }
+.dm-piece.w { background: #faf7ff; box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 -4px 0 rgba(124,58,237,.25), inset 0 0 0 3px rgba(124,58,237,.35); }
+.dm-piece.b { background: #2a123f; }
+.dm-piece svg { width: 62%; height: 62%; fill: none; stroke: #ffd23f; stroke-width: 2; stroke-linejoin: round; }
+.dm-level { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9rem; }
+.dm-level select { font: inherit; font-weight: 700; padding: 8px 12px; border-radius: 10px; background: var(--bg2); color: var(--ink); border: 1px solid var(--line); }
