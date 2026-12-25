@@ -63,7 +63,7 @@ export async function initDamas() {
     if (over) return;
     if (thinking) statusEl.textContent = rnd(['Sergio está calculando. No se lo tomes a mal.', 'Sergio piensa. Tú puedes rezar.', 'Pensando... bastante más rápido que tú.']);
     else if (legal.some(m => m.captures.length))
-      statusEl.textContent = 'Puedes comer, pero no es obligatorio. Tú eliges.';
+      statusEl.textContent = 'Hay captura: es obligatoria. A comer.';
     else statusEl.textContent = rnd(['Tu turno. Intenta no regalar la dama.', 'Te toca. Aún hay partida (poca).', 'Mueve. Sergio ya ha visto tu plan.']);
   }
   function record(result) {
@@ -162,10 +162,7 @@ export async function initDamas() {
       draw();
       return;
     }
-    if (i === selPath[selPath.length - 1] && selPath.length > 1) {
-      const stop = candidates.find(m => m.path.length === selPath.length);
-      if (stop) { selPath = []; candidates = null; playAnimated(stop, () => afterMove(stop)); return; }
-    }
+    // Cadena obligatoria completa: no se puede parar tocando la ficha.
     const next = candidates.filter(m => m.path[selPath.length] === i);
     if (next.length) {
       selPath.push(i); candidates = next;
@@ -181,7 +178,7 @@ export async function initDamas() {
         const keep = board;
         board = D.applyMove(board, partial);
         draw(); board = keep;
-        statusEl.textContent = complete ? 'Puedes seguir comiendo o tocar tu ficha para parar aquí.' : 'Sigue comiendo, que la captura va encadenada.';
+        statusEl.textContent = 'Sigue comiendo, que la captura va encadenada y es obligatoria.';
       }
       return;
     }

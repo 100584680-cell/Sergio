@@ -28,8 +28,8 @@
   function capturesFrom(board, pos, captured, path, caps, out) {
     var piece = board[pos], turn = sign(piece);
     var r = (pos / 8) | 0, c = pos % 8, extended = false;
-    // Captura no obligatoria: puede parar la cadena en cualquier punto
-    if (caps.length) out.push({ from: path[0], path: path.slice(), captures: caps.slice() });
+    // Captura obligatoria y cadena completa: no se puede parar a mitad.
+    // Solo se emite la jugada cuando ya no queda captura desde aquí.
     for (var d = 0; d < 4; d++) {
       var dr = DIRS[d][0], dc = DIRS[d][1];
       if (!isKing(piece)) {
@@ -68,7 +68,8 @@
         }
       }
     }
-    void extended;
+    if (caps.length && !extended)
+      out.push({ from: path[0], path: path.slice(), captures: caps.slice() });
   }
 
   function legalMoves(board, turn) {
@@ -78,8 +79,10 @@
       if (!p || sign(p) !== turn) continue;
       capturesFrom(board, i, {}, [i], [], caps);
     }
-    // Como se juega en España en la práctica: captura NO obligatoria,
-    // sin ley de la cantidad ni de la calidad. Todas las jugadas valen.
+    // Captura OBLIGATORIA (Daniel, 25 dic 2026): si hay captura, solo valen
+    // capturas. Sin ley de la cantidad ni de la calidad: entre varias
+    // capturas se puede elegir cualquiera, no la que más come.
+    if (caps.length) return caps;
     for (i = 0; i < 64; i++) {
       p = board[i];
       if (!p || sign(p) !== turn) continue;
@@ -182,9 +185,7 @@
     var stand = turn * evaluate(board);
     moves = moves.filter(function (m) { return m.captures.length; });
     if (!moves.length) return stand;
-    var best = stand; // captura no obligatoria: puede no comer
-    if (best > alpha) alpha = best;
-    if (alpha >= beta) return best;
+    var best = -Infinity; // captura obligatoria: no hay stand pat, hay que comer
     orderMoves(board, moves, null);
     for (var i = 0; i < moves.length; i++) {
       var v = -qsearch(applyMove(board, moves[i]), -turn, -beta, -alpha, ply + 1);
